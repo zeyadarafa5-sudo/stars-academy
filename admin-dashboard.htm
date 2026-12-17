@@ -1098,21 +1098,64 @@
         const data = await res.json();
         if (data && data.ok) {
           const current = loadCache();
-          const hasPending = loadQueue().length > 0;
-          const mergeCollection = (cloudArr, localArr) => {
-            if (!Array.isArray(cloudArr)) return localArr || [];
-            if (!hasPending) return cloudArr;
-            if (cloudArr.length === 0 && Array.isArray(localArr) && localArr.length > 0) return localArr;
-            return cloudArr;
+          const pendingQueue = loadQueue();
+          const hasPending = pendingQueue.length > 0;
+
+          const getRowKey = (collection, row) => {
+            if (!row || typeof row !== 'object') return '';
+            if (collection === 'monthlyPayments' && row.playerId && row.month) {
+              return 'm_' + String(row.playerId) + '_' + String(row.month);
+            }
+            if (collection === 'dailyPayments' && row.playerId && row.date) {
+              return 'd_' + String(row.playerId) + '_' + String(row.date);
+            }
+            if (collection === 'attendance' && row.playerId && row.date) {
+              return 'att_' + String(row.playerId) + '_' + String(row.date);
+            }
+            return String(row.id || '');
+          };
+
+          const mergeCollection = (collection, cloudArr, localArr) => {
+            if (!Array.isArray(cloudArr)) return Array.isArray(localArr) ? localArr : [];
+            if (cloudArr.length === 0 && Array.isArray(localArr) && localArr.length > 0 && hasPending) {
+              return localArr;
+            }
+            const map = new Map();
+            cloudArr.forEach((row) => {
+              const key = getRowKey(collection, row);
+              if (key) map.set(key, Object.assign({}, row));
+            });
+
+            // احتفظ بأي تعديلات محلية أحدث أو موجودة في طابور المزامنة
+            const queuedForCol = new Set(
+              pendingQueue.filter((op) => op && op.collection === collection).map((op) => String(op.id || (op.item && op.item.id) || ''))
+            );
+
+            (Array.isArray(localArr) ? localArr : []).forEach((locRow) => {
+              const key = getRowKey(collection, locRow);
+              if (!key) return;
+              const cloudRow = map.get(key);
+              const isQueued = queuedForCol.has(String(locRow.id || '')) || queuedForCol.has(key);
+              const locTime = Date.parse(locRow.updatedAt || '') || 0;
+              const cloudTime = cloudRow ? (Date.parse(cloudRow.updatedAt || '') || 0) : 0;
+
+              if (!cloudRow && (isQueued || String(locRow.id || '').startsWith('local_') || String(locRow.id || '').startsWith('m_') || String(locRow.id || '').startsWith('d_') || String(locRow.id || '').startsWith('att_'))) {
+                map.set(key, Object.assign({}, locRow));
+              } else if (cloudRow && (isQueued || locTime > cloudTime)) {
+                map.set(key, Object.assign({}, cloudRow, locRow, { updatedAt: locRow.updatedAt || new Date().toISOString() }));
+              }
+            });
+
+            return Array.from(map.values());
           };
 
           const merged = {
-            players: mergeCollection(data.players, current.players),
-            monthlyPayments: mergeCollection(data.monthlyPayments, current.monthlyPayments),
-            dailyPayments: mergeCollection(data.dailyPayments, current.dailyPayments),
-            attendance: mergeCollection(data.attendance, current.attendance),
-            schedules: mergeCollection(data.schedules, current.schedules),
-            coaches: mergeCollection(data.coaches, current.coaches)
+            players: mergeCollection('players', data.players, current.players),
+            monthlyPayments: mergeCollection('monthlyPayments', data.monthlyPayments, current.monthlyPayments),
+            dailyPayments: mergeCollection('dailyPayments', data.dailyPayments, current.dailyPayments),
+            attendance: mergeCollection('attendance', data.attendance, current.attendance),
+            schedules: mergeCollection('schedules', data.schedules, current.schedules),
+            coaches: mergeCollection('coaches', data.coaches, current.coaches)
           };
           saveCache(merged);
           return ensurePlayersInBilling(merged);
@@ -1295,26 +1338,32 @@
     };
 
     window.setMonthlyStatus = function (id, playerId, playerName, ageGroup, month, status) {
+      const cleanStatus = String(status || '').trim() === 'دفع' ? 'دفع' : 'لسه';
+      const targetMonth = String(month || document.getElementById('monthlyMonthFilter').value || monthStr()).trim();
       mutateData('monthlyPayments', 'upsert', {
-        id: id || ('m_' + playerId + '_' + month),
-        playerId,
+        id: 'm_' + String(playerId) + '_' + targetMonth,
+        playerId: String(playerId),
         playerName,
         ageGroup,
-        month,
-        status
+        month: targetMonth,
+        status: cleanStatus,
+        updatedAt: new Date().toISOString()
       });
     };
 
     window.markDailyPayment = function (id, playerId, playerName, ageGroup, date, paid) {
+      const isPaid = Boolean(paid === true || String(paid).toLowerCase() === 'true');
+      const targetDate = String(date || document.getElementById('dailyPaymentDate').value || todayStr()).trim();
       const amountVal = Number(document.getElementById('dailyAmountInput').value || 0);
       mutateData('dailyPayments', 'upsert', {
-        id: id || ('d_' + playerId + '_' + date),
-        playerId,
+        id: 'd_' + String(playerId) + '_' + targetDate,
+        playerId: String(playerId),
         playerName,
         ageGroup,
-        date,
-        amount: paid ? amountVal : 0,
-        paid
+        date: targetDate,
+        amount: isPaid ? amountVal : 0,
+        paid: isPaid,
+        updatedAt: new Date().toISOString()
       });
     };
 
