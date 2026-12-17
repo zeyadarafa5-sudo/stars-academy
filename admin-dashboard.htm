@@ -55,7 +55,6 @@
       padding: 0 16px;
     }
 
-    /* شريط الحالة الشبكية والأوفلاين */
     .network-bar {
       background: #0b1410;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -130,7 +129,6 @@
       color: var(--accent-gold);
     }
 
-    /* شاشة تسجيل الدخول */
     .login-screen {
       min-height: calc(100vh - 46px);
       display: flex;
@@ -248,7 +246,6 @@
       display: none;
     }
 
-    /* واجهة لوحة الإدارة */
     .dashboard-shell {
       display: none;
       padding-bottom: 40px;
@@ -296,7 +293,6 @@
     .brand-box .phone {
       font-size: 0.8rem;
       color: var(--text-muted);
-      direction: ltr;
       text-align: right;
     }
 
@@ -499,7 +495,6 @@
   </style>
 </head>
 <body>
-  <!-- شريط حالة الاتصال والمزامنة -->
   <div class="network-bar">
     <div class="container network-bar-inner">
       <div id="connectionStatus" class="status-pill">
@@ -514,11 +509,10 @@
     </div>
   </div>
 
-  <!-- شاشة تسجيل دخول الإدارة -->
   <section id="loginScreen" class="login-screen">
     <div class="login-card">
       <img
-        src="file:///C:/Users/zeyad/OneDrive/Desktop/f890a3b2-0f9b-4732-a3f2-563232c0c4b2.jpg"
+        src="f890a3b2-0f9b-4732-a3f2-563232c0c4b2_2.jpg"
         alt="شعار STARS ACADEMY"
         class="login-logo"
       />
@@ -530,7 +524,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="adminEmail">رقم التليفون للإدارة</label>
-          <input type="text" id="adminEmail" required value="01229663283" placeholder="01229663283" />
+          <input type="text" id="adminEmail" required value="+20 12 29663283" placeholder="+20 12 29663283" />
         </div>
 
         <div class="form-group">
@@ -540,20 +534,18 @@
 
         <button type="submit" class="btn-gold full" style="margin-bottom: 8px;">دخول للوحة الإدارة</button>
         <button type="button" class="btn-outline" style="width: 100%;" id="fillDemoBtn">
-          
+          تعبئة بيانات الدخول التجريبية (+20 12 29663283 / stars123)
         </button>
       </form>
-
     </div>
   </section>
 
-  <!-- لوحة الإدارة الرئيسية -->
   <div id="dashboardShell" class="dashboard-shell">
     <header class="dash-header">
       <div class="container dash-header-inner">
         <div class="brand-box">
           <img
-            src="file:///C:/Users/zeyad/OneDrive/Desktop/f890a3b2-0f9b-4732-a3f2-563232c0c4b2.jpg"
+            src="f890a3b2-0f9b-4732-a3f2-563232c0c4b2_2.jpg"
             alt="شعار STARS ACADEMY"
           />
           <div>
@@ -567,7 +559,6 @@
     </header>
 
     <main class="container">
-      <!-- التبويبات -->
       <div class="tabs-bar" id="tabsBar">
         <button type="button" class="tab-btn active" data-tab="overview">نظرة عامة</button>
         <button type="button" class="tab-btn" data-tab="players">اللاعبون</button>
@@ -576,7 +567,6 @@
         <button type="button" class="tab-btn" data-tab="schedules">مواعيد التمرين</button>
       </div>
 
-      <!-- 1. نظرة عامة -->
       <section id="tab-overview" class="tab-panel active">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -615,7 +605,6 @@
         </div>
       </section>
 
-      <!-- 2. اللاعبون -->
       <section id="tab-players" class="tab-panel">
         <div class="panel-card">
           <h2 class="panel-title">إضافة لاعب جديد</h2>
@@ -660,9 +649,7 @@
         </div>
       </section>
 
-      <!-- 3. الاشتراكات الشهرية والدفع اليومي -->
       <section id="tab-payments" class="tab-panel">
-        <!-- الاشتراكات الشهرية -->
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
             <h2 class="panel-title" style="margin-bottom: 0;">الاشتراكات الشهرية (دفع / لسه)</h2>
@@ -696,7 +683,6 @@
           </div>
         </div>
 
-        <!-- الدفع اليومي مع التاريخ -->
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
             <h2 class="panel-title" style="margin-bottom: 0;">الدفع اليومي (تسجيل بالتاريخ)</h2>
@@ -727,7 +713,6 @@
         </div>
       </section>
 
-      <!-- 4. الحضور والغياب -->
       <section id="tab-attendance" class="tab-panel">
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
@@ -764,7 +749,6 @@
         </div>
       </section>
 
-      <!-- 5. مواعيد التمرين (مزامنة تلقائية مع برنامج الأكاديمية) -->
       <section id="tab-schedules" class="tab-panel">
         <div class="panel-card">
           <h2 class="panel-title">إضافة ميعاد تمرين جديد (يظهر تلقائياً في برنامج الأكاديمية)</h2>
@@ -841,33 +825,9 @@
     };
 
     const ADMIN_CREDENTIALS = {
-      email: '01229663283',
+      email: '+20 12 29663283',
       passwordHash: 'stars123'
     };
-
-    function normalizePhone(val) {
-      return String(val || '').replace(/\s+/g, '').trim();
-    }
-
-    document.getElementById('fillDemoBtn').addEventListener('click', () => {
-      document.getElementById('adminEmail').value = ADMIN_CREDENTIALS.email;
-      document.getElementById('adminPass').value = ADMIN_CREDENTIALS.passwordHash;
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const enteredPhone = normalizePhone(document.getElementById('adminEmail').value);
-      const expectedPhone = normalizePhone(ADMIN_CREDENTIALS.email);
-      const pass = document.getElementById('adminPass').value;
-      const errEl = document.getElementById('loginError');
-
-      if (enteredPhone === expectedPhone && pass === ADMIN_CREDENTIALS.passwordHash) {
-        errEl.style.display = 'none';
-        setLoggedIn(true);
-      } else {
-        errEl.style.display = 'block';
-      }
-    });
 
     const DEFAULT_DATA = {
       players: [],
@@ -881,6 +841,10 @@
       ],
       coaches: []
     };
+
+    function normalizePhone(val) {
+      return String(val || '').replace(/[\s+]+/g, '').trim();
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1134,7 +1098,6 @@
       document.getElementById('kpiDaily').textContent = paidDayCount;
       document.getElementById('kpiSchedules').textContent = cache.schedules.length;
 
-      // أحدث المسجلين
       const recentBody = document.getElementById('recentPlayersBody');
       const latestPlayers = [...cache.players].slice(-6).reverse();
       recentBody.innerHTML = latestPlayers.length
@@ -1148,7 +1111,6 @@
           `).join('')
         : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون مسجلون بعد.</td></tr>';
 
-      // جدول اللاعبين
       const playersBody = document.getElementById('playersTableBody');
       playersBody.innerHTML = cache.players.length
         ? cache.players.map((p) => `
@@ -1164,7 +1126,6 @@
           `).join('')
         : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون.</td></tr>';
 
-      // جدول الاشتراكات الشهرية
       const filteredMonthRows = monthRows.filter((m) => {
         if (mFilterStatus === 'ALL') return true;
         return (m.status || 'لسه') === mFilterStatus;
@@ -1190,7 +1151,6 @@
           }).join('')
         : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد اشتراكات لهذا الشهر.</td></tr>';
 
-      // جدول الدفع اليومي
       const dailyBody = document.getElementById('dailyPaymentsBody');
       dailyBody.innerHTML = dayRows.length
         ? dayRows.map((d) => {
@@ -1212,7 +1172,6 @@
           }).join('')
         : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد سجلات دفع لهذا التاريخ.</td></tr>';
 
-      // جدول الحضور والغياب
       const attDate = document.getElementById('attendanceDate').value || todayStr();
       const attGroup = document.getElementById('attendanceGroup').value;
       const attPlayers = cache.players.filter((p) => attGroup === 'ALL' || p.ageGroup === attGroup);
@@ -1239,7 +1198,6 @@
           }).join('')
         : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون لهذه الفئة.</td></tr>';
 
-      // جدول مواعيد التمرين
       const schBody = document.getElementById('schedulesAdminBody');
       schBody.innerHTML = cache.schedules.length
         ? cache.schedules.map((s) => `
@@ -1257,7 +1215,6 @@
         : '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">لا توجد مواعيد تمرين.</td></tr>';
     }
 
-    // دوال الإجراءات العامة
     window.deletePlayer = function (id) {
       mutateData('players', 'delete', null, id);
     };
@@ -1301,7 +1258,6 @@
       mutateData('schedules', 'delete', null, id);
     };
 
-    // تسجيل الدخول والخروج
     function setLoggedIn(state) {
       if (state) {
         sessionStorage.setItem(STARS_CONFIG.sessionKey, '1');
@@ -1323,11 +1279,12 @@
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('adminEmail').value.trim();
+      const enteredPhone = normalizePhone(document.getElementById('adminEmail').value);
+      const expectedPhone = normalizePhone(ADMIN_CREDENTIALS.email);
       const pass = document.getElementById('adminPass').value;
       const errEl = document.getElementById('loginError');
 
-      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.passwordHash) {
+      if (enteredPhone === expectedPhone && pass === ADMIN_CREDENTIALS.passwordHash) {
         errEl.style.display = 'none';
         setLoggedIn(true);
       } else {
@@ -1337,7 +1294,6 @@
 
     document.getElementById('logoutBtn').addEventListener('click', () => setLoggedIn(false));
 
-    // التبويبات
     document.querySelectorAll('#tabsBar .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
@@ -1348,7 +1304,6 @@
       });
     });
 
-    // إضافة لاعب
     document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('newPlayerName').value.trim();
@@ -1369,7 +1324,6 @@
       e.target.reset();
     });
 
-    // إضافة ميعاد تمرين
     document.getElementById('addScheduleForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const day = document.getElementById('schDay').value;
@@ -1390,7 +1344,6 @@
       e.target.reset();
     });
 
-    // تغييرات الفلاتر والتواريخ
     ['monthlyMonthFilter', 'monthlyStatusFilter', 'dailyPaymentDate', 'attendanceDate', 'attendanceGroup'].forEach((id) => {
       document.getElementById(id).addEventListener('change', renderAll);
     });
@@ -1409,7 +1362,6 @@
 
     window.addEventListener('offline', renderStatus);
 
-    // تهيئة التواريخ الافتراضية
     document.getElementById('monthlyMonthFilter').value = monthStr();
     document.getElementById('dailyPaymentDate').value = todayStr();
     document.getElementById('attendanceDate').value = todayStr();
