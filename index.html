@@ -64,6 +64,7 @@
       padding: 0 16px;
     }
 
+    /* شريط الحالة الشبكية والأوفلاين */
     .network-bar {
       background: #0b1410;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -139,6 +140,7 @@
       color: var(--accent-gold);
     }
 
+    /* الهيدر */
     header {
       position: sticky;
       top: 0;
@@ -245,6 +247,7 @@
       background: rgba(34, 197, 94, 0.24);
     }
 
+    /* القسم الرئيسي Hero */
     .hero {
       padding: 44px 0 32px;
     }
@@ -353,6 +356,7 @@
       direction: ltr;
     }
 
+    /* الأقسام */
     section {
       padding: 36px 0;
     }
@@ -376,6 +380,7 @@
       font-size: 0.94rem;
     }
 
+    /* البرامج التدريبية */
     .programs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -416,6 +421,7 @@
       font-size: 0.9rem;
     }
 
+    /* جدول المواعيد */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -472,6 +478,7 @@
       border-bottom: none;
     }
 
+    /* نموذج التسجيل */
     .form-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -542,6 +549,7 @@
       color: #fde68a;
     }
 
+    /* الفوتر */
     footer {
       margin-top: 32px;
       background: #050907;
@@ -616,6 +624,7 @@
   </style>
 </head>
 <body>
+  <!-- شريط حالة الاتصال والمزامنة -->
   <div class="network-bar">
     <div class="container network-bar-inner">
       <div id="connectionStatus" class="status-pill">
@@ -630,11 +639,12 @@
     </div>
   </div>
 
+  <!-- الهيدر -->
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand">
         <img
-          src="https://scontent-hbe1-1.xx.fbcdn.net/v/t39.30808-1/783971660_4024755544484918_907872203343406779_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1080x1060&ctp=p60x60&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeG6eAvKpymu1Pnncr0PpIRWdCIjaxsHEzt0IiNrGwcTO2TiNmMy6Zh0r2AqabEyl3lXPcopPJwS80s2u-2gqhDc&_nc_ohc=SMs0GyFDnE8Q7kNvwEXlEdn&_nc_oc=AdrQY_rqGXSBm0HDAm7W6xrQxWSTEYqsvkXWK50vRXaLm8Wacl0DnLn_YvdoogmQgUU&_nc_zt=24&_nc_ht=scontent-hbe1-1.xx&_nc_gid=wunDxbqU0xvKD0eRcLr0uw&_nc_ss=7b3a8&oh=00_AQXpoL7Rf1jk5T7NCapujbeqEFJXA6xTj9hFnHyi54sp6Q&oe=6B2A2F9A"
+          src="https://placehold.co/120x120/facc15/070d0a?text=STARS"
           alt="شعار STARS ACADEMY"
           class="brand-logo"
         />
@@ -657,6 +667,7 @@
     </div>
   </header>
 
+  <!-- القسم الرئيسي -->
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
@@ -682,7 +693,7 @@
               <div class="stat-label">حصة تدريبية</div>
             </div>
             <div class="stat-box">
-              <div class="stat-num">انظمة الدفع</div>
+              <div class="stat-num">أنظمة الدفع</div>
               <div class="stat-label">شهري / يومي</div>
             </div>
           </div>
@@ -690,7 +701,7 @@
 
         <div class="hero-card">
           <img
-            src="https://scontent-hbe1-1.xx.fbcdn.net/v/t39.30808-1/783971660_4024755544484918_907872203343406779_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1080x1060&ctp=p60x60&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeG6eAvKpymu1Pnncr0PpIRWdCIjaxsHEzt0IiNrGwcTO2TiNmMy6Zh0r2AqabEyl3lXPcopPJwS80s2u-2gqhDc&_nc_ohc=SMs0GyFDnE8Q7kNvwEXlEdn&_nc_oc=AdrQY_rqGXSBm0HDAm7W6xrQxWSTEYqsvkXWK50vRXaLm8Wacl0DnLn_YvdoogmQgUU&_nc_zt=24&_nc_ht=scontent-hbe1-1.xx&_nc_gid=wunDxbqU0xvKD0eRcLr0uw&_nc_ss=7b3a8&oh=00_AQXpoL7Rf1jk5T7NCapujbeqEFJXA6xTj9hFnHyi54sp6Q&oe=6B2A2F9A"
+            src="https://placehold.co/240x240/facc15/070d0a?text=STARS"
             alt="شعار STARS ACADEMY"
             class="hero-logo-big"
           />
@@ -703,6 +714,7 @@
       </div>
     </section>
 
+    <!-- البرامج التدريبية -->
     <section id="programs">
       <div class="container">
         <div class="section-header">
@@ -747,6 +759,7 @@
       </div>
     </section>
 
+    <!-- جدول المواعيد -->
     <section id="schedules">
       <div class="container">
         <div class="section-header">
@@ -782,6 +795,7 @@
       </div>
     </section>
 
+    <!-- نموذج تسجيل لاعب جديد -->
     <section id="register">
       <div class="container">
         <div class="section-header">
@@ -807,8 +821,8 @@
               </div>
 
               <div class="form-group">
-                <label for="preferredPosition">المركز المفضل *</label>
-                <select id="preferredPosition" name="preferredPosition" required>
+                <label for="playerPosition">المركز المفضل *</label>
+                <select id="playerPosition" name="playerPosition" required>
                   <option value="وسط">وسط</option>
                   <option value="مهاجم">مهاجم</option>
                   <option value="مدافع">مدافع</option>
@@ -834,7 +848,7 @@
                 </select>
               </div>
 
-              <div class="form-group">
+              <div class="form-group full">
                 <label for="playerNotes">ملاحظات إضافية</label>
                 <input type="text" id="playerNotes" name="playerNotes" placeholder="أي ملاحظات صحية أو تدريبية" />
               </div>
@@ -851,11 +865,12 @@
     </section>
   </main>
 
+  <!-- الفوتر -->
   <footer id="contact">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img
-          src="f890a3b2-0f9b-4732-a3f2-563232c0c4b2.jpg"
+          src="https://placehold.co/80x80/facc15/070d0a?text=STARS"
           alt="شعار STARS ACADEMY"
         />
         <span>STARS ACADEMY</span>
@@ -870,7 +885,7 @@
 
   <script>
     const STARS_CONFIG = {
-      webAppUrl: https://script.google.com/macros/s/AKfycbwDhYeXkYzPi9Bu3rYmJB-auwMM-rHhxgj1YB-hjYjmSVNh_r7vJYdKLQLnAYvvCIQh/exec',
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbzacblHFB_se9NJFRtNn1VtT98qwmsRWK2WIVX2kIIKVwADSCyMBkCuDQIgQi8uMQplFg/exec',
       cacheKey: 'stars_academy_cache_v1',
       queueKey: 'stars_academy_offline_queue_v1'
     };
@@ -1063,12 +1078,17 @@
         const data = await res.json();
         if (data && data.ok) {
           const currentCache = loadCache();
+          const hasPending = loadQueue().length > 0;
           const merged = {
-            players: Array.isArray(data.players) && data.players.length ? data.players : currentCache.players,
+            players: Array.isArray(data.players)
+              ? (hasPending && data.players.length === 0 && currentCache.players.length ? currentCache.players : data.players)
+              : currentCache.players,
             monthlyPayments: Array.isArray(data.monthlyPayments) ? data.monthlyPayments : currentCache.monthlyPayments,
             dailyPayments: Array.isArray(data.dailyPayments) ? data.dailyPayments : currentCache.dailyPayments,
             attendance: Array.isArray(data.attendance) ? data.attendance : currentCache.attendance,
-            schedules: Array.isArray(data.schedules) && data.schedules.length ? data.schedules : currentCache.schedules,
+            schedules: Array.isArray(data.schedules)
+              ? (hasPending && data.schedules.length === 0 && currentCache.schedules.length ? currentCache.schedules : data.schedules)
+              : currentCache.schedules,
             coaches: Array.isArray(data.coaches) ? data.coaches : currentCache.coaches
           };
           saveCache(merged);
@@ -1137,6 +1157,7 @@
       renderSchedules();
     }
 
+    // أحداث الفلاتر واختيار الفئة
     document.querySelectorAll('#scheduleFilters .filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#scheduleFilters .filter-btn').forEach((b) => b.classList.remove('active'));
@@ -1155,12 +1176,13 @@
       });
     });
 
+    // إرسال نموذج تسجيل لاعب جديد
     document.getElementById('playerRegisterForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const alertBox = document.getElementById('registerAlert');
       const name = document.getElementById('playerName').value.trim();
       const ageGroup = document.getElementById('ageGroup').value;
-      const position = document.getElementById('preferredPosition').value;
+      const position = document.getElementById('playerPosition').value.trim();
       const phone = document.getElementById('playerPhone').value.trim();
       const guardianPhone = document.getElementById('guardianPhone').value.trim();
       const paymentType = document.getElementById('paymentType').value;
@@ -1203,6 +1225,7 @@
 
     window.addEventListener('offline', renderStatus);
 
+    // التشغيل الأولي
     renderAll();
     pullFromCloud().then(renderAll);
     setInterval(async () => {
