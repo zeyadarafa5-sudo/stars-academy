@@ -1138,10 +1138,11 @@
               const isQueued = queuedForCol.has(String(locRow.id || '')) || queuedForCol.has(key);
               const locTime = Date.parse(locRow.updatedAt || '') || 0;
               const cloudTime = cloudRow ? (Date.parse(cloudRow.updatedAt || '') || 0) : 0;
+              const locIsRecent = locTime > 0 && (Date.now() - locTime) < 120000;
 
               if (!cloudRow && (isQueued || String(locRow.id || '').startsWith('local_') || String(locRow.id || '').startsWith('m_') || String(locRow.id || '').startsWith('d_') || String(locRow.id || '').startsWith('att_'))) {
                 map.set(key, Object.assign({}, locRow));
-              } else if (cloudRow && (isQueued || locTime > cloudTime)) {
+              } else if (cloudRow && (isQueued || locTime > cloudTime || locIsRecent)) {
                 map.set(key, Object.assign({}, cloudRow, locRow, { updatedAt: locRow.updatedAt || new Date().toISOString() }));
               }
             });
