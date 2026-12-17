@@ -808,12 +808,12 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="playerName">اسم اللاعب الثلاثي *</label>
-                <input type="text" id="playerName" name="playerName" required placeholder="مثال: كريم محمود حسن" />
+                <input type="text" id="playerName" required placeholder="مثال: كريم محمود حسن" />
               </div>
 
               <div class="form-group">
                 <label for="ageGroup">الفئة العمرية *</label>
-                <select id="ageGroup" name="ageGroup" required>
+                <select id="ageGroup" required>
                   <option value="براعم (6-9)">براعم (6-9)</option>
                   <option value="ناشئون (10-13)">ناشئون (10-13)</option>
                   <option value="شباب (14-18)">شباب (14-18)</option>
@@ -822,7 +822,7 @@
 
               <div class="form-group">
                 <label for="playerPosition">المركز المفضل *</label>
-                <select id="playerPosition" name="playerPosition" required>
+                <select id="playerPosition" required>
                   <option value="وسط">وسط</option>
                   <option value="مهاجم">مهاجم</option>
                   <option value="مدافع">مدافع</option>
@@ -832,17 +832,17 @@
 
               <div class="form-group">
                 <label for="playerPhone">رقم هاتف اللاعب / التواصل *</label>
-                <input type="tel" id="playerPhone" name="playerPhone" required placeholder="01xxxxxxxxx" />
+                <input type="tel" id="playerPhone" required placeholder="01xxxxxxxxx" />
               </div>
 
               <div class="form-group">
                 <label for="guardianPhone">رقم ولي الأمر</label>
-                <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="01xxxxxxxxx" />
+                <input type="tel" id="guardianPhone" placeholder="01xxxxxxxxx" />
               </div>
 
               <div class="form-group">
                 <label for="paymentType">نظام الدفع المفضل *</label>
-                <select id="paymentType" name="paymentType" required>
+                <select id="paymentType" required>
                   <option value="شهري">شهري</option>
                   <option value="يومي">يومي</option>
                 </select>
@@ -850,7 +850,7 @@
 
               <div class="form-group full">
                 <label for="playerNotes">ملاحظات إضافية</label>
-                <input type="text" id="playerNotes" name="playerNotes" placeholder="أي ملاحظات صحية أو تدريبية" />
+                <input type="text" id="playerNotes" placeholder="أي ملاحظات صحية أو تدريبية" />
               </div>
 
               <div class="form-group full">
@@ -965,34 +965,37 @@
         if (collection === 'players') {
           const month = new Date().toISOString().slice(0, 7);
           const today = new Date().toISOString().slice(0, 10);
+          const pType = String(record.paymentType || 'شهري').trim() === 'يومي' ? 'يومي' : 'شهري';
 
-          cache.monthlyPayments = cache.monthlyPayments || [];
-          if (!cache.monthlyPayments.some((m) => String(m.playerId) === String(record.id) && m.month === month)) {
-            cache.monthlyPayments.push({
-              id: 'm_' + record.id + '_' + month,
-              playerId: record.id,
-              playerName: record.name,
-              ageGroup: record.ageGroup || '',
-              month: month,
-              amount: 0,
-              status: 'لسه',
-              updatedAt: record.updatedAt
-            });
-          }
-
-          cache.dailyPayments = cache.dailyPayments || [];
-          if (!cache.dailyPayments.some((d) => String(d.playerId) === String(record.id) && d.date === today)) {
-            cache.dailyPayments.push({
-              id: 'd_' + record.id + '_' + today,
-              playerId: record.id,
-              playerName: record.name,
-              ageGroup: record.ageGroup || '',
-              date: today,
-              amount: 0,
-              paid: false,
-              notes: '',
-              updatedAt: record.updatedAt
-            });
+          if (pType === 'شهري') {
+            cache.monthlyPayments = cache.monthlyPayments || [];
+            if (!cache.monthlyPayments.some((m) => String(m.playerId) === String(record.id) && m.month === month)) {
+              cache.monthlyPayments.push({
+                id: 'm_' + record.id + '_' + month,
+                playerId: record.id,
+                playerName: record.name,
+                ageGroup: record.ageGroup || '',
+                month: month,
+                amount: 0,
+                status: 'لسه',
+                updatedAt: record.updatedAt
+              });
+            }
+          } else {
+            cache.dailyPayments = cache.dailyPayments || [];
+            if (!cache.dailyPayments.some((d) => String(d.playerId) === String(record.id) && d.date === today)) {
+              cache.dailyPayments.push({
+                id: 'd_' + record.id + '_' + today,
+                playerId: record.id,
+                playerName: record.name,
+                ageGroup: record.ageGroup || '',
+                date: today,
+                amount: 0,
+                paid: false,
+                notes: '',
+                updatedAt: record.updatedAt
+              });
+            }
           }
         }
       }
@@ -1157,7 +1160,6 @@
       renderSchedules();
     }
 
-    // أحداث الفلاتر واختيار الفئة
     document.querySelectorAll('#scheduleFilters .filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#scheduleFilters .filter-btn').forEach((b) => b.classList.remove('active'));
@@ -1176,7 +1178,6 @@
       });
     });
 
-    // إرسال نموذج تسجيل لاعب جديد
     document.getElementById('playerRegisterForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const alertBox = document.getElementById('registerAlert');
@@ -1225,7 +1226,6 @@
 
     window.addEventListener('offline', renderStatus);
 
-    // التشغيل الأولي
     renderAll();
     pullFromCloud().then(renderAll);
     setInterval(async () => {
