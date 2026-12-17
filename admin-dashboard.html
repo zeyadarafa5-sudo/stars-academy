@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة | STARS ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070d0a;
+      --bg-card: #0e1a14;
+      --bg-card-2: #13231b;
+      --accent-green: #16a34a;
+      --accent-green-bright: #22c55e;
+      --accent-gold: #facc15;
+      --accent-gold-dark: #eab308;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(250, 204, 21, 0.22);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #22c55e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(22, 163, 74, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(250, 204, 21, 0.1), transparent 45%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* شريط الحالة الشبكية والأوفلاين */
+    .network-bar {
+      background: #0b1410;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 0;
+      font-size: 0.84rem;
+    }
+
+    .network-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--accent-green-bright);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-pill.offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .queue-badge {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-mini {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* شاشة تسجيل الدخول */
+    .login-screen {
+      min-height: calc(100vh - 46px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--accent-gold);
+      margin: 0 auto 12px;
+      display: block;
+      background: var(--accent-gold);
+    }
+
+    .login-card h1 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .login-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    input, select {
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #070d0a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-gold.full {
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* واجهة لوحة الإدارة */
+    .dashboard-shell {
+      display: none;
+      padding-bottom: 40px;
+    }
+
+    .dashboard-shell.active {
+      display: block;
+    }
+
+    .dash-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 0;
+      margin-bottom: 20px;
+    }
+
+    .dash-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-box img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+    }
+
+    .brand-box .name {
+      font-weight: 900;
+      color: var(--accent-gold);
+      font-size: 1.08rem;
+    }
+
+    .brand-box .phone {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-gold);
+      color: #070d0a;
+      border-color: var(--accent-gold);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-top: 4px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .grid-cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .grid-cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      background: var(--bg-dark);
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-card-2);
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .badge-paid {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .badge-unpaid {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn-sm.green {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-sm.red {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-card);
+      z-index: 99;
+      display: none;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .grid-cols-3, .grid-cols-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط حالة الاتصال والمزامنة -->
+  <div class="network-bar">
+    <div class="container network-bar-inner">
+      <div id="connectionStatus" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="connectionText">متصل بالشبكة</span>
+      </div>
+
+      <div class="bar-actions">
+        <span id="queueBadge" class="queue-badge">مزامنة معلقة: 0</span>
+        <button type="button" class="btn-mini" id="syncNowBtn">مزامنة الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة تسجيل دخول الإدارة -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img
+        src="file:///C:/Users/zeyad/OneDrive/Desktop/f890a3b2-0f9b-4732-a3f2-563232c0c4b2.jpg"
+        alt="شعار STARS ACADEMY"
+        class="login-logo"
+      />
+      <h1>STARS ACADEMY</h1>
+      <p>تسجيل دخول لوحة الإدارة والمدربين</p>
+
+      <div id="loginError" class="error-msg">بيانات الدخول غير صحيحة، حاول مرة أخرى.</div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">رقم التليفون للإدارة</label>
+          <input type="text" id="adminEmail" required value="01229663283" placeholder="01229663283" />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPass">كلمة المرور</label>
+          <input type="password" id="adminPass" required placeholder="أدخل كلمة المرور" />
+        </div>
+
+        <button type="submit" class="btn-gold full" style="margin-bottom: 8px;">دخول للوحة الإدارة</button>
+        <button type="button" class="btn-outline" style="width: 100%;" id="fillDemoBtn">
+          
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- لوحة الإدارة الرئيسية -->
+  <div id="dashboardShell" class="dashboard-shell">
+    <header class="dash-header">
+      <div class="container dash-header-inner">
+        <div class="brand-box">
+          <img
+            src="file:///C:/Users/zeyad/OneDrive/Desktop/f890a3b2-0f9b-4732-a3f2-563232c0c4b2.jpg"
+            alt="شعار STARS ACADEMY"
+          />
+          <div>
+            <div class="name">STARS ACADEMY — لوحة الإدارة</div>
+            <div class="phone">كابتن علي كامل</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- التبويبات -->
+      <div class="tabs-bar" id="tabsBar">
+        <button type="button" class="tab-btn active" data-tab="overview">نظرة عامة</button>
+        <button type="button" class="tab-btn" data-tab="players">اللاعبون</button>
+        <button type="button" class="tab-btn" data-tab="payments">الاشتراكات والدفع</button>
+        <button type="button" class="tab-btn" data-tab="attendance">الحضور والغياب</button>
+        <button type="button" class="tab-btn" data-tab="schedules">مواعيد التمرين</button>
+      </div>
+
+      <!-- 1. نظرة عامة -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي اللاعبين</div>
+            <div class="kpi-val" id="kpiPlayers">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">شهري: دفع / لسه</div>
+            <div class="kpi-val" id="kpiMonthly">0 / 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">مدفوعات اليوم</div>
+            <div class="kpi-val" id="kpiDaily">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">حصص التمرين</div>
+            <div class="kpi-val" id="kpiSchedules">0</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">أحدث اللاعبين المسجلين</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الفئة</th>
+                  <th>التواصل</th>
+                  <th>نظام الدفع</th>
+                </tr>
+              </thead>
+              <tbody id="recentPlayersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. اللاعبون -->
+      <section id="tab-players" class="tab-panel">
+        <div class="panel-card">
+          <h2 class="panel-title">إضافة لاعب جديد</h2>
+          <form id="addPlayerForm" class="grid-cols-4">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newPlayerName">اسم اللاعب *</label>
+              <input type="text" id="newPlayerName" required placeholder="الاسم الثلاثي" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newPlayerGroup">الفئة العمرية</label>
+              <select id="newPlayerGroup">
+                <option value="براعم (6-9)">براعم (6-9)</option>
+                <option value="ناشئون (10-13)">ناشئون (10-13)</option>
+                <option value="شباب (14-18)">شباب (14-18)</option>
+                <option value="حراس مرمى">حراس مرمى</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newPlayerPhone">رقم الهاتف *</label>
+              <input type="tel" id="newPlayerPhone" required placeholder="01xxxxxxxxx" />
+            </div>
+            <button type="submit" class="btn-gold">إضافة لاعب</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">قائمة اللاعبين المسجلين</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الفئة</th>
+                  <th>هاتف اللاعب</th>
+                  <th>ولي الأمر</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="playersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. الاشتراكات الشهرية والدفع اليومي -->
+      <section id="tab-payments" class="tab-panel">
+        <!-- الاشتراكات الشهرية -->
+        <div class="panel-card">
+          <div class="grid-cols-3" style="margin-bottom: 14px;">
+            <h2 class="panel-title" style="margin-bottom: 0;">الاشتراكات الشهرية (دفع / لسه)</h2>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="monthlyMonthFilter">الشهر</label>
+              <input type="month" id="monthlyMonthFilter" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="monthlyStatusFilter">تصفية الحالة</label>
+              <select id="monthlyStatusFilter">
+                <option value="ALL">الكل</option>
+                <option value="دفع">دفع</option>
+                <option value="لسه">لسه</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اللاعب</th>
+                  <th>الفئة</th>
+                  <th>الشهر</th>
+                  <th>الحالة</th>
+                  <th>تحديث سريع</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyPaymentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- الدفع اليومي مع التاريخ -->
+        <div class="panel-card">
+          <div class="grid-cols-3" style="margin-bottom: 14px;">
+            <h2 class="panel-title" style="margin-bottom: 0;">الدفع اليومي (تسجيل بالتاريخ)</h2>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="dailyPaymentDate">اختر تاريخ التمرين / الدفع</label>
+              <input type="date" id="dailyPaymentDate" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="dailyAmountInput">قيمة الحصة اليومية (اختياري)</label>
+              <input type="number" id="dailyAmountInput" placeholder="مثال: 50" min="0" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اللاعب</th>
+                  <th>الفئة</th>
+                  <th>التاريخ المسجل</th>
+                  <th>حالة اليوم</th>
+                  <th>تسجيل الدفع</th>
+                </tr>
+              </thead>
+              <tbody id="dailyPaymentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. الحضور والغياب -->
+      <section id="tab-attendance" class="tab-panel">
+        <div class="panel-card">
+          <div class="grid-cols-3" style="margin-bottom: 14px;">
+            <h2 class="panel-title" style="margin-bottom: 0;">سجل الحضور والغياب</h2>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="attendanceDate">التاريخ</label>
+              <input type="date" id="attendanceDate" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="attendanceGroup">الفئة</label>
+              <select id="attendanceGroup">
+                <option value="ALL">كل الفئات</option>
+                <option value="براعم (6-9)">براعم (6-9)</option>
+                <option value="ناشئون (10-13)">ناشئون (10-13)</option>
+                <option value="شباب (14-18)">شباب (14-18)</option>
+                <option value="حراس مرمى">حراس مرمى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اللاعب</th>
+                  <th>الفئة</th>
+                  <th>الحالة</th>
+                  <th>تسجيل</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. مواعيد التمرين (مزامنة تلقائية مع برنامج الأكاديمية) -->
+      <section id="tab-schedules" class="tab-panel">
+        <div class="panel-card">
+          <h2 class="panel-title">إضافة ميعاد تمرين جديد (يظهر تلقائياً في برنامج الأكاديمية)</h2>
+          <form id="addScheduleForm" class="grid-cols-4">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="schDay">اليوم *</label>
+              <select id="schDay" required>
+                <option value="السبت">السبت</option>
+                <option value="الأحد">الأحد</option>
+                <option value="الاثنين">الاثنين</option>
+                <option value="الثلاثاء">الثلاثاء</option>
+                <option value="الأربعاء">الأربعاء</option>
+                <option value="الخميس">الخميس</option>
+                <option value="الجمعة">الجمعة</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="schTime">الموعد *</label>
+              <input type="text" id="schTime" required placeholder="مثال: 05:00 م" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="schGroup">الفئة *</label>
+              <select id="schGroup" required>
+                <option value="براعم (6-9)">براعم (6-9)</option>
+                <option value="ناشئون (10-13)">ناشئون (10-13)</option>
+                <option value="شباب (14-18)">شباب (14-18)</option>
+                <option value="حراس مرمى">حراس مرمى</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="schField">الملعب *</label>
+              <input type="text" id="schField" required placeholder="الملعب الرئيسي" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="schCoach">المدرب *</label>
+              <input type="text" id="schCoach" required placeholder="اسم الكابتن" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0; grid-column: span 2;">
+              <button type="submit" class="btn-gold full">نشر الميعاد ومزامنته</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">مواعيد التمرين الحالية</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>الموعد</th>
+                  <th>الفئة</th>
+                  <th>الملعب</th>
+                  <th>المدرب</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="schedulesAdminBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STARS_CONFIG = {
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbxm4Qel-rbYc4KawrON7ybiT2Vk-m15nYy70plskyDPHMkdj_x_DEVdIKgpfhi9e92W/exec',
+      cacheKey: 'stars_academy_cache_v1',
+      queueKey: 'stars_academy_offline_queue_v1',
+      sessionKey: 'stars_admin_logged_in_v1'
+    };
+
+    const ADMIN_CREDENTIALS = {
+      email: '01229663283',
+      passwordHash: 'stars123'
+    };
+
+    function normalizePhone(val) {
+      return String(val || '').replace(/\s+/g, '').trim();
+    }
+
+    document.getElementById('fillDemoBtn').addEventListener('click', () => {
+      document.getElementById('adminEmail').value = ADMIN_CREDENTIALS.email;
+      document.getElementById('adminPass').value = ADMIN_CREDENTIALS.passwordHash;
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPhone = normalizePhone(document.getElementById('adminEmail').value);
+      const expectedPhone = normalizePhone(ADMIN_CREDENTIALS.email);
+      const pass = document.getElementById('adminPass').value;
+      const errEl = document.getElementById('loginError');
+
+      if (enteredPhone === expectedPhone && pass === ADMIN_CREDENTIALS.passwordHash) {
+        errEl.style.display = 'none';
+        setLoggedIn(true);
+      } else {
+        errEl.style.display = 'block';
+      }
+    });
+
+    const DEFAULT_DATA = {
+      players: [],
+      monthlyPayments: [],
+      dailyPayments: [],
+      attendance: [],
+      schedules: [
+        { id: 'sch_1', day: 'السبت', time: '04:00 م', ageGroup: 'براعم (6-9)', field: 'الملعب الرئيسي', coach: 'كابتن أحمد' },
+        { id: 'sch_2', day: 'الأحد', time: '05:30 م', ageGroup: 'ناشئون (10-13)', field: 'الملعب الرئيسي', coach: 'كابتن محمود' },
+        { id: 'sch_3', day: 'الاثنين', time: '07:00 م', ageGroup: 'شباب (14-18)', field: 'الملعب الفرعي', coach: 'كابتن طارق' }
+      ],
+      coaches: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function todayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function monthStr() {
+      return new Date().toISOString().slice(0, 7);
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(STARS_CONFIG.cacheKey);
+        if (!raw) {
+          localStorage.setItem(STARS_CONFIG.cacheKey, JSON.stringify(DEFAULT_DATA));
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          players: Array.isArray(parsed.players) ? parsed.players : [],
+          monthlyPayments: Array.isArray(parsed.monthlyPayments) ? parsed.monthlyPayments : [],
+          dailyPayments: Array.isArray(parsed.dailyPayments) ? parsed.dailyPayments : [],
+          attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
+          schedules: Array.isArray(parsed.schedules) ? parsed.schedules : DEFAULT_DATA.schedules,
+          coaches: Array.isArray(parsed.coaches) ? parsed.coaches : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveCache(data) {
+      localStorage.setItem(STARS_CONFIG.cacheKey, JSON.stringify(data));
+    }
+
+    function loadQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(STARS_CONFIG.queueKey));
+        return Array.isArray(q) ? q : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveQueue(q) {
+      localStorage.setItem(STARS_CONFIG.queueKey, JSON.stringify(q));
+    }
+
+    function ensurePlayersInBilling(cache) {
+      const mKey = document.getElementById('monthlyMonthFilter').value || monthStr();
+      const dKey = document.getElementById('dailyPaymentDate').value || todayStr();
+
+      cache.monthlyPayments = cache.monthlyPayments || [];
+      cache.dailyPayments = cache.dailyPayments || [];
+
+      (cache.players || []).forEach((p) => {
+        if (!cache.monthlyPayments.some((m) => String(m.playerId) === String(p.id) && m.month === mKey)) {
+          cache.monthlyPayments.push({
+            id: 'm_' + p.id + '_' + mKey,
+            playerId: p.id,
+            playerName: p.name,
+            ageGroup: p.ageGroup || '',
+            month: mKey,
+            amount: 0,
+            status: 'لسه',
+            updatedAt: new Date().toISOString()
+          });
+        }
+
+        if (!cache.dailyPayments.some((d) => String(d.playerId) === String(p.id) && d.date === dKey)) {
+          cache.dailyPayments.push({
+            id: 'd_' + p.id + '_' + dKey,
+            playerId: p.id,
+            playerName: p.name,
+            ageGroup: p.ageGroup || '',
+            date: dKey,
+            amount: 0,
+            paid: false,
+            notes: '',
+            updatedAt: new Date().toISOString()
+          });
+        }
+      });
+
+      saveCache(cache);
+      return cache;
+    }
+
+    function applyLocalChange(collection, action, item, id) {
+      const cache = loadCache();
+      const list = Array.isArray(cache[collection]) ? cache[collection] : [];
+
+      if (action === 'delete') {
+        cache[collection] = list.filter((row) => String(row.id) !== String(id));
+      } else {
+        const record = Object.assign({}, item, {
+          id: item.id || ('local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+          updatedAt: new Date().toISOString()
+        });
+        const idx = list.findIndex((row) => String(row.id) === String(record.id));
+        if (idx !== -1) {
+          list[idx] = Object.assign({}, list[idx], record);
+        } else {
+          list.push(record);
+        }
+        cache[collection] = list;
+      }
+
+      saveCache(cache);
+      return ensurePlayersInBilling(cache);
+    }
+
+    async function sendOperation(op) {
+      const res = await fetch(STARS_CONFIG.webAppUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(op)
+      });
+      if (!res.ok) throw new Error('Network error');
+      return await res.json();
+    }
+
+    async function mutateData(collection, action, item = {}, id = null) {
+      const recordId = id || (item && item.id) || ('adm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const payloadItem = action === 'delete' ? null : Object.assign({}, item, { id: recordId });
+      applyLocalChange(collection, action, payloadItem || {}, recordId);
+
+      const op = {
+        opId: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        collection,
+        action,
+        item: payloadItem,
+        id: recordId,
+        queuedAt: new Date().toISOString()
+      };
+
+      let queued = false;
+      if (!navigator.onLine) {
+        const q = loadQueue();
+        q.push(op);
+        saveQueue(q);
+        queued = true;
+      } else {
+        try {
+          await sendOperation(op);
+          await pullFromCloud();
+        } catch (err) {
+          const q = loadQueue();
+          q.push(op);
+          saveQueue(q);
+          queued = true;
+        }
+      }
+
+      renderAll();
+      showToast(queued ? 'تم الحفظ محلياً وسيتم رفعه عند عودة الإنترنت.' : 'تم الحفظ والمزامنة بنجاح.');
+    }
+
+    async function flushQueue() {
+      if (!navigator.onLine) return;
+      const q = loadQueue();
+      if (!q.length) return;
+
+      const remaining = [];
+      let flushed = false;
+      for (const op of q) {
+        try {
+          await sendOperation(op);
+          flushed = true;
+        } catch (err) {
+          remaining.push(op);
+        }
+      }
+      saveQueue(remaining);
+      if (flushed) {
+        await pullFromCloud();
+      }
+      renderAll();
+    }
+
+    async function pullFromCloud() {
+      if (!navigator.onLine) return loadCache();
+      try {
+        const res = await fetch(STARS_CONFIG.webAppUrl + '?t=' + Date.now());
+        const data = await res.json();
+        if (data && data.ok) {
+          const current = loadCache();
+          const merged = {
+            players: Array.isArray(data.players) && data.players.length ? data.players : current.players,
+            monthlyPayments: Array.isArray(data.monthlyPayments) ? data.monthlyPayments : current.monthlyPayments,
+            dailyPayments: Array.isArray(data.dailyPayments) ? data.dailyPayments : current.dailyPayments,
+            attendance: Array.isArray(data.attendance) ? data.attendance : current.attendance,
+            schedules: Array.isArray(data.schedules) && data.schedules.length ? data.schedules : current.schedules,
+            coaches: Array.isArray(data.coaches) ? data.coaches : current.coaches
+          };
+          saveCache(merged);
+          return ensurePlayersInBilling(merged);
+        }
+      } catch (err) {
+        // البقاء على الكاش المحلي
+      }
+      return loadCache();
+    }
+
+    function renderStatus() {
+      const pill = document.getElementById('connectionStatus');
+      const text = document.getElementById('connectionText');
+      const badge = document.getElementById('queueBadge');
+      const pending = loadQueue().length;
+
+      if (navigator.onLine) {
+        pill.classList.remove('offline');
+        text.textContent = 'متصل بالشبكة';
+      } else {
+        pill.classList.add('offline');
+        text.textContent = 'وضع أوفلاين';
+      }
+      badge.textContent = 'مزامنة معلقة: ' + pending;
+    }
+
+    function renderAll() {
+      renderStatus();
+      const cache = ensurePlayersInBilling(loadCache());
+      const mKey = document.getElementById('monthlyMonthFilter').value || monthStr();
+      const dKey = document.getElementById('dailyPaymentDate').value || todayStr();
+      const mFilterStatus = document.getElementById('monthlyStatusFilter').value;
+
+      const monthRows = cache.monthlyPayments.filter((m) => m.month === mKey);
+      const paidMonthCount = monthRows.filter((m) => m.status === 'دفع').length;
+      const unpaidMonthCount = monthRows.filter((m) => m.status !== 'دفع').length;
+      const dayRows = cache.dailyPayments.filter((d) => d.date === dKey);
+      const paidDayCount = dayRows.filter((d) => Boolean(d.paid)).length;
+
+      document.getElementById('kpiPlayers').textContent = cache.players.length;
+      document.getElementById('kpiMonthly').textContent = paidMonthCount + ' / ' + unpaidMonthCount;
+      document.getElementById('kpiDaily').textContent = paidDayCount;
+      document.getElementById('kpiSchedules').textContent = cache.schedules.length;
+
+      // أحدث المسجلين
+      const recentBody = document.getElementById('recentPlayersBody');
+      const latestPlayers = [...cache.players].slice(-6).reverse();
+      recentBody.innerHTML = latestPlayers.length
+        ? latestPlayers.map((p) => `
+            <tr>
+              <td><strong>${escapeHtml(p.name)}</strong></td>
+              <td>${escapeHtml(p.ageGroup)}</td>
+              <td style="direction: ltr; text-align: right;">${escapeHtml(p.phone)}</td>
+              <td>${escapeHtml(p.paymentType || 'شهري')}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون مسجلون بعد.</td></tr>';
+
+      // جدول اللاعبين
+      const playersBody = document.getElementById('playersTableBody');
+      playersBody.innerHTML = cache.players.length
+        ? cache.players.map((p) => `
+            <tr>
+              <td><strong>${escapeHtml(p.name)}</strong></td>
+              <td>${escapeHtml(p.ageGroup)}</td>
+              <td>${escapeHtml(p.phone)}</td>
+              <td>${escapeHtml(p.guardianPhone || '-')}</td>
+              <td>
+                <button type="button" class="btn-sm red" onclick="deletePlayer('${escapeHtml(p.id)}')">حذف</button>
+              </td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون.</td></tr>';
+
+      // جدول الاشتراكات الشهرية
+      const filteredMonthRows = monthRows.filter((m) => {
+        if (mFilterStatus === 'ALL') return true;
+        return (m.status || 'لسه') === mFilterStatus;
+      });
+      const monthlyBody = document.getElementById('monthlyPaymentsBody');
+      monthlyBody.innerHTML = filteredMonthRows.length
+        ? filteredMonthRows.map((m) => {
+            const isPaid = m.status === 'دفع';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(m.playerName)}</strong></td>
+                <td>${escapeHtml(m.ageGroup)}</td>
+                <td>${escapeHtml(m.month)}</td>
+                <td><span class="${isPaid ? 'badge-paid' : 'badge-unpaid'}">${isPaid ? 'دفع' : 'لسه'}</span></td>
+                <td>
+                  <div class="action-row">
+                    <button type="button" class="btn-sm green" onclick="setMonthlyStatus('${escapeHtml(m.id)}', '${escapeHtml(m.playerId)}', '${escapeHtml(m.playerName)}', '${escapeHtml(m.ageGroup)}', '${escapeHtml(m.month)}', 'دفع')">دفع</button>
+                    <button type="button" class="btn-sm red" onclick="setMonthlyStatus('${escapeHtml(m.id)}', '${escapeHtml(m.playerId)}', '${escapeHtml(m.playerName)}', '${escapeHtml(m.ageGroup)}', '${escapeHtml(m.month)}', 'لسه')">لسه</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد اشتراكات لهذا الشهر.</td></tr>';
+
+      // جدول الدفع اليومي
+      const dailyBody = document.getElementById('dailyPaymentsBody');
+      dailyBody.innerHTML = dayRows.length
+        ? dayRows.map((d) => {
+            const isPaid = Boolean(d.paid);
+            return `
+              <tr>
+                <td><strong>${escapeHtml(d.playerName)}</strong></td>
+                <td>${escapeHtml(d.ageGroup)}</td>
+                <td>${escapeHtml(d.date || dKey)}</td>
+                <td><span class="${isPaid ? 'badge-paid' : 'badge-unpaid'}">${isPaid ? 'دفع اليوم' : 'لم يدفع'}</span></td>
+                <td>
+                  <div class="action-row">
+                    <button type="button" class="btn-sm green" onclick="markDailyPayment('${escapeHtml(d.id)}', '${escapeHtml(d.playerId)}', '${escapeHtml(d.playerName)}', '${escapeHtml(d.ageGroup)}', '${escapeHtml(dKey)}', true)">تأكيد دفع اليوم</button>
+                    <button type="button" class="btn-sm" onclick="markDailyPayment('${escapeHtml(d.id)}', '${escapeHtml(d.playerId)}', '${escapeHtml(d.playerName)}', '${escapeHtml(d.ageGroup)}', '${escapeHtml(dKey)}', false)">إلغاء</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد سجلات دفع لهذا التاريخ.</td></tr>';
+
+      // جدول الحضور والغياب
+      const attDate = document.getElementById('attendanceDate').value || todayStr();
+      const attGroup = document.getElementById('attendanceGroup').value;
+      const attPlayers = cache.players.filter((p) => attGroup === 'ALL' || p.ageGroup === attGroup);
+      const attBody = document.getElementById('attendanceBody');
+
+      attBody.innerHTML = attPlayers.length
+        ? attPlayers.map((p) => {
+            const rec = cache.attendance.find((a) => String(a.playerId) === String(p.id) && a.date === attDate);
+            const st = rec ? rec.status : 'لم يُسجل';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(p.name)}</strong></td>
+                <td>${escapeHtml(p.ageGroup)}</td>
+                <td>${escapeHtml(st)}</td>
+                <td>
+                  <div class="action-row">
+                    <button type="button" class="btn-sm green" onclick="setAttendance('${escapeHtml(p.id)}', '${escapeHtml(p.name)}', '${escapeHtml(p.ageGroup)}', '${escapeHtml(attDate)}', 'حاضر')">حاضر</button>
+                    <button type="button" class="btn-sm" onclick="setAttendance('${escapeHtml(p.id)}', '${escapeHtml(p.name)}', '${escapeHtml(p.ageGroup)}', '${escapeHtml(attDate)}', 'متأخر')">متأخر</button>
+                    <button type="button" class="btn-sm red" onclick="setAttendance('${escapeHtml(p.id)}', '${escapeHtml(p.name)}', '${escapeHtml(p.ageGroup)}', '${escapeHtml(attDate)}', 'غائب')">غائب</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون لهذه الفئة.</td></tr>';
+
+      // جدول مواعيد التمرين
+      const schBody = document.getElementById('schedulesAdminBody');
+      schBody.innerHTML = cache.schedules.length
+        ? cache.schedules.map((s) => `
+            <tr>
+              <td><strong>${escapeHtml(s.day)}</strong></td>
+              <td>${escapeHtml(s.time)}</td>
+              <td>${escapeHtml(s.ageGroup)}</td>
+              <td>${escapeHtml(s.field)}</td>
+              <td>${escapeHtml(s.coach)}</td>
+              <td>
+                <button type="button" class="btn-sm red" onclick="deleteSchedule('${escapeHtml(s.id)}')">حذف</button>
+              </td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">لا توجد مواعيد تمرين.</td></tr>';
+    }
+
+    // دوال الإجراءات العامة
+    window.deletePlayer = function (id) {
+      mutateData('players', 'delete', null, id);
+    };
+
+    window.setMonthlyStatus = function (id, playerId, playerName, ageGroup, month, status) {
+      mutateData('monthlyPayments', 'upsert', {
+        id: id || ('m_' + playerId + '_' + month),
+        playerId,
+        playerName,
+        ageGroup,
+        month,
+        status
+      });
+    };
+
+    window.markDailyPayment = function (id, playerId, playerName, ageGroup, date, paid) {
+      const amountVal = Number(document.getElementById('dailyAmountInput').value || 0);
+      mutateData('dailyPayments', 'upsert', {
+        id: id || ('d_' + playerId + '_' + date),
+        playerId,
+        playerName,
+        ageGroup,
+        date,
+        amount: paid ? amountVal : 0,
+        paid
+      });
+    };
+
+    window.setAttendance = function (playerId, playerName, ageGroup, date, status) {
+      mutateData('attendance', 'upsert', {
+        id: 'att_' + playerId + '_' + date,
+        playerId,
+        playerName,
+        ageGroup,
+        date,
+        status
+      });
+    };
+
+    window.deleteSchedule = function (id) {
+      mutateData('schedules', 'delete', null, id);
+    };
+
+    // تسجيل الدخول والخروج
+    function setLoggedIn(state) {
+      if (state) {
+        sessionStorage.setItem(STARS_CONFIG.sessionKey, '1');
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboardShell').classList.add('active');
+        renderAll();
+        pullFromCloud().then(renderAll);
+      } else {
+        sessionStorage.removeItem(STARS_CONFIG.sessionKey);
+        document.getElementById('dashboardShell').classList.remove('active');
+        document.getElementById('loginScreen').style.display = 'flex';
+      }
+    }
+
+    document.getElementById('fillDemoBtn').addEventListener('click', () => {
+      document.getElementById('adminEmail').value = ADMIN_CREDENTIALS.email;
+      document.getElementById('adminPass').value = ADMIN_CREDENTIALS.passwordHash;
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      const errEl = document.getElementById('loginError');
+
+      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.passwordHash) {
+        errEl.style.display = 'none';
+        setLoggedIn(true);
+      } else {
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => setLoggedIn(false));
+
+    // التبويبات
+    document.querySelectorAll('#tabsBar .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('#tabsBar .tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+
+    // إضافة لاعب
+    document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newPlayerName').value.trim();
+      const ageGroup = document.getElementById('newPlayerGroup').value;
+      const phone = document.getElementById('newPlayerPhone').value.trim();
+      if (!name || !phone) return;
+
+      mutateData('players', 'upsert', {
+        id: 'p_' + Date.now(),
+        name,
+        ageGroup,
+        phone,
+        guardianPhone: '',
+        paymentType: 'شهري',
+        status: 'نشط',
+        createdAt: new Date().toISOString()
+      });
+      e.target.reset();
+    });
+
+    // إضافة ميعاد تمرين
+    document.getElementById('addScheduleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const day = document.getElementById('schDay').value;
+      const time = document.getElementById('schTime').value.trim();
+      const ageGroup = document.getElementById('schGroup').value;
+      const field = document.getElementById('schField').value.trim();
+      const coach = document.getElementById('schCoach').value.trim();
+      if (!time || !field || !coach) return;
+
+      mutateData('schedules', 'upsert', {
+        id: 'sch_' + Date.now(),
+        day,
+        time,
+        ageGroup,
+        field,
+        coach
+      });
+      e.target.reset();
+    });
+
+    // تغييرات الفلاتر والتواريخ
+    ['monthlyMonthFilter', 'monthlyStatusFilter', 'dailyPaymentDate', 'attendanceDate', 'attendanceGroup'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', renderAll);
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      await flushQueue();
+      await pullFromCloud();
+      renderAll();
+      showToast('تمت المزامنة.');
+    });
+
+    window.addEventListener('online', async () => {
+      renderStatus();
+      await flushQueue();
+    });
+
+    window.addEventListener('offline', renderStatus);
+
+    // تهيئة التواريخ الافتراضية
+    document.getElementById('monthlyMonthFilter').value = monthStr();
+    document.getElementById('dailyPaymentDate').value = todayStr();
+    document.getElementById('attendanceDate').value = todayStr();
+
+    renderStatus();
+    if (sessionStorage.getItem(STARS_CONFIG.sessionKey) === '1') {
+      setLoggedIn(true);
+    }
+
+    setInterval(async () => {
+      if (navigator.onLine && loadQueue().length > 0) {
+        await flushQueue();
+      }
+    }, 15000);
+  </script>
+</body>
+</html>
