@@ -637,7 +637,16 @@
               <label for="newPlayerPhone">رقم الهاتف *</label>
               <input type="tel" id="newPlayerPhone" required placeholder="01xxxxxxxxx" />
             </div>
-            <button type="submit" class="btn-gold">إضافة لاعب</button>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newPlayerPaymentType">نظام الدفع</label>
+              <select id="newPlayerPaymentType">
+                <option value="شهري">شهري</option>
+                <option value="يومي">يومي</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0; grid-column: span 4;">
+              <button type="submit" class="btn-gold full">إضافة لاعب</button>
+            </div>
           </form>
         </div>
 
@@ -835,7 +844,7 @@
 
   <script>
     const STARS_CONFIG = {
-      webAppUrl: 'https://script.google.com/macros/s/AKfycbzacblHFB_se9NJFRtNn1VtT98qwmsRWK2WIVX2kIIKVwADSCyMBkCuDQIgQi8uMQplFg/exec',
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbwD8kYcIEhP1ZBTBPPxI7vX0aUqCKJcfTBMlfqTXja03WnUGAld3bvdNUc3QPIDTzbNGg/exec',
       cacheKey: 'stars_academy_cache_v1',
       queueKey: 'stars_academy_offline_queue_v1',
       sessionKey: 'stars_admin_logged_in_v1'
@@ -925,6 +934,11 @@
       localStorage.setItem(STARS_CONFIG.queueKey, JSON.stringify(q));
     }
 
+    function getPlayerPaymentType(player) {
+      const raw = String((player && player.paymentType) || 'شهري').trim();
+      return raw === 'يومي' ? 'يومي' : 'شهري';
+    }
+
     function ensurePlayersInBilling(cache) {
       const mKey = document.getElementById('monthlyMonthFilter').value || monthStr();
       const dKey = document.getElementById('dailyPaymentDate').value || todayStr();
@@ -932,32 +946,52 @@
       cache.monthlyPayments = cache.monthlyPayments || [];
       cache.dailyPayments = cache.dailyPayments || [];
 
+      const playerTypeById = new Map();
       (cache.players || []).forEach((p) => {
-        if (!cache.monthlyPayments.some((m) => String(m.playerId) === String(p.id) && m.month === mKey)) {
-          cache.monthlyPayments.push({
-            id: 'm_' + p.id + '_' + mKey,
-            playerId: p.id,
-            playerName: p.name,
-            ageGroup: p.ageGroup || '',
-            month: mKey,
-            amount: 0,
-            status: 'لسه',
-            updatedAt: new Date().toISOString()
-          });
-        }
+        playerTypeById.set(String(p.id), getPlayerPaymentType(p));
+      });
 
-        if (!cache.dailyPayments.some((d) => String(d.playerId) === String(p.id) && d.date === dKey)) {
-          cache.dailyPayments.push({
-            id: 'd_' + p.id + '_' + dKey,
-            playerId: p.id,
-            playerName: p.name,
-            ageGroup: p.ageGroup || '',
-            date: dKey,
-            amount: 0,
-            paid: false,
-            notes: '',
-            updatedAt: new Date().toISOString()
-          });
+      // استبعاد أي سجل شهري للاعب نظام دفعه يومي، وأي سجل يومي للاعب نظام دفعه شهري
+      cache.monthlyPayments = cache.monthlyPayments.filter((m) => {
+        const pType = playerTypeById.get(String(m.playerId));
+        return pType === 'شهري';
+      });
+
+      cache.dailyPayments = cache.dailyPayments.filter((d) => {
+        const pType = playerTypeById.get(String(d.playerId));
+        return pType === 'يومي';
+      });
+
+      (cache.players || []).forEach((p) => {
+        const pType = getPlayerPaymentType(p);
+
+        if (pType === 'شهري') {
+          if (!cache.monthlyPayments.some((m) => String(m.playerId) === String(p.id) && m.month === mKey)) {
+            cache.monthlyPayments.push({
+              id: 'm_' + p.id + '_' + mKey,
+              playerId: p.id,
+              playerName: p.name,
+              ageGroup: p.ageGroup || '',
+              month: mKey,
+              amount: 0,
+              status: 'لسه',
+              updatedAt: new Date().toISOString()
+            });
+          }
+        } else if (pType === 'يومي') {
+          if (!cache.dailyPayments.some((d) => String(d.playerId) === String(p.id) && d.date === dKey)) {
+            cache.dailyPayments.push({
+              id: 'd_' + p.id + '_' + dKey,
+              playerId: p.id,
+              playerName: p.name,
+              ageGroup: p.ageGroup || '',
+              date: dKey,
+              amount: 0,
+              paid: false,
+              notes: '',
+              updatedAt: new Date().toISOString()
+            });
+          }
         }
       });
 
@@ -1065,17 +1099,20 @@
         if (data && data.ok) {
           const current = loadCache();
           const hasPending = loadQueue().length > 0;
+          const mergeCollection = (cloudArr, localArr) => {
+            if (!Array.isArray(cloudArr)) return localArr || [];
+            if (!hasPending) return cloudArr;
+            if (cloudArr.length === 0 && Array.isArray(localArr) && localArr.length > 0) return localArr;
+            return cloudArr;
+          };
+
           const merged = {
-            players: Array.isArray(data.players)
-              ? (hasPending && data.players.length === 0 && current.players.length ? current.players : data.players)
-              : current.players,
-            monthlyPayments: Array.isArray(data.monthlyPayments) ? data.monthlyPayments : current.monthlyPayments,
-            dailyPayments: Array.isArray(data.dailyPayments) ? data.dailyPayments : current.dailyPayments,
-            attendance: Array.isArray(data.attendance) ? data.attendance : current.attendance,
-            schedules: Array.isArray(data.schedules)
-              ? (hasPending && data.schedules.length === 0 && current.schedules.length ? current.schedules : data.schedules)
-              : current.schedules,
-            coaches: Array.isArray(data.coaches) ? data.coaches : current.coaches
+            players: mergeCollection(data.players, current.players),
+            monthlyPayments: mergeCollection(data.monthlyPayments, current.monthlyPayments),
+            dailyPayments: mergeCollection(data.dailyPayments, current.dailyPayments),
+            attendance: mergeCollection(data.attendance, current.attendance),
+            schedules: mergeCollection(data.schedules, current.schedules),
+            coaches: mergeCollection(data.coaches, current.coaches)
           };
           saveCache(merged);
           return ensurePlayersInBilling(merged);
@@ -1109,11 +1146,18 @@
       const dKey = document.getElementById('dailyPaymentDate').value || todayStr();
       const mFilterStatus = document.getElementById('monthlyStatusFilter').value;
 
-      const monthRows = cache.monthlyPayments.filter((m) => m.month === mKey);
-      const paidMonthCount = monthRows.filter((m) => m.status === 'دفع').length;
-      const unpaidMonthCount = monthRows.filter((m) => m.status !== 'دفع').length;
-      const dayRows = cache.dailyPayments.filter((d) => d.date === dKey);
-      const paidDayCount = dayRows.filter((d) => Boolean(d.paid)).length;
+      const monthlyPlayerIds = new Set(
+        (cache.players || []).filter((p) => getPlayerPaymentType(p) === 'شهري').map((p) => String(p.id))
+      );
+      const dailyPlayerIds = new Set(
+        (cache.players || []).filter((p) => getPlayerPaymentType(p) === 'يومي').map((p) => String(p.id))
+      );
+
+      const monthRows = cache.monthlyPayments.filter((m) => m.month === mKey && monthlyPlayerIds.has(String(m.playerId)));
+      const paidMonthCount = monthRows.filter((m) => String(m.status || '').trim() === 'دفع').length;
+      const unpaidMonthCount = monthRows.filter((m) => String(m.status || '').trim() !== 'دفع').length;
+      const dayRows = cache.dailyPayments.filter((d) => d.date === dKey && dailyPlayerIds.has(String(d.playerId)));
+      const paidDayCount = dayRows.filter((d) => Boolean(d.paid === true || String(d.paid).toLowerCase() === 'true')).length;
 
       document.getElementById('kpiPlayers').textContent = cache.players.length;
       document.getElementById('kpiMonthly').textContent = paidMonthCount + ' / ' + unpaidMonthCount;
@@ -1343,6 +1387,7 @@
       const name = document.getElementById('newPlayerName').value.trim();
       const ageGroup = document.getElementById('newPlayerGroup').value;
       const phone = document.getElementById('newPlayerPhone').value.trim();
+      const paymentType = document.getElementById('newPlayerPaymentType').value || 'شهري';
       if (!name || !phone) return;
 
       mutateData('players', 'upsert', {
@@ -1352,7 +1397,7 @@
         position: '',
         phone,
         guardianPhone: '',
-        paymentType: 'شهري',
+        paymentType,
         status: 'نشط',
         createdAt: new Date().toISOString()
       });
