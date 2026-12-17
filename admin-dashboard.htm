@@ -55,6 +55,7 @@
       padding: 0 16px;
     }
 
+    /* شريط الحالة الشبكية والأوفلاين */
     .network-bar {
       background: #0b1410;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -129,6 +130,7 @@
       color: var(--accent-gold);
     }
 
+    /* شاشة تسجيل الدخول */
     .login-screen {
       min-height: calc(100vh - 46px);
       display: flex;
@@ -246,6 +248,7 @@
       display: none;
     }
 
+    /* واجهة لوحة الإدارة */
     .dashboard-shell {
       display: none;
       padding-bottom: 40px;
@@ -293,6 +296,7 @@
     .brand-box .phone {
       font-size: 0.8rem;
       color: var(--text-muted);
+      direction: ltr;
       text-align: right;
     }
 
@@ -495,6 +499,7 @@
   </style>
 </head>
 <body>
+  <!-- شريط حالة الاتصال والمزامنة -->
   <div class="network-bar">
     <div class="container network-bar-inner">
       <div id="connectionStatus" class="status-pill">
@@ -509,10 +514,11 @@
     </div>
   </div>
 
+  <!-- شاشة تسجيل دخول الإدارة -->
   <section id="loginScreen" class="login-screen">
     <div class="login-card">
       <img
-        src="https://scontent-hbe1-1.xx.fbcdn.net/v/t39.30808-1/783971660_4024755544484918_907872203343406779_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1080x1060&ctp=p60x60&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeG6eAvKpymu1Pnncr0PpIRWdCIjaxsHEzt0IiNrGwcTO2TiNmMy6Zh0r2AqabEyl3lXPcopPJwS80s2u-2gqhDc&_nc_ohc=SMs0GyFDnE8Q7kNvwEXlEdn&_nc_oc=AdrQY_rqGXSBm0HDAm7W6xrQxWSTEYqsvkXWK50vRXaLm8Wacl0DnLn_YvdoogmQgUU&_nc_zt=24&_nc_ht=scontent-hbe1-1.xx&_nc_gid=wunDxbqU0xvKD0eRcLr0uw&_nc_ss=7b3a8&oh=00_AQXpoL7Rf1jk5T7NCapujbeqEFJXA6xTj9hFnHyi54sp6Q&oe=6B2A2F9A"
+        src="https://placehold.co/180x180/facc15/070d0a?text=STARS"
         alt="شعار STARS ACADEMY"
         class="login-logo"
       />
@@ -524,7 +530,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="adminEmail">رقم التليفون للإدارة</label>
-          <input type="text" id="adminEmail" required value="+20 12 29663283" placeholder="+20 12 29663283" />
+          <input type="text" id="adminEmail" required value="01229663283" placeholder="01229663283" />
         </div>
 
         <div class="form-group">
@@ -534,18 +540,19 @@
 
         <button type="submit" class="btn-gold full" style="margin-bottom: 8px;">دخول للوحة الإدارة</button>
         <button type="button" class="btn-outline" style="width: 100%;" id="fillDemoBtn">
-          تعبئة بيانات الدخول التجريبية (+20 12 29663283 / stars123)
+          تعبئة بيانات الدخول التجريبية
         </button>
       </form>
     </div>
   </section>
 
+  <!-- لوحة الإدارة الرئيسية -->
   <div id="dashboardShell" class="dashboard-shell">
     <header class="dash-header">
       <div class="container dash-header-inner">
         <div class="brand-box">
           <img
-            src="https://scontent-hbe1-1.xx.fbcdn.net/v/t39.30808-1/783971660_4024755544484918_907872203343406779_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1080x1060&ctp=p60x60&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeG6eAvKpymu1Pnncr0PpIRWdCIjaxsHEzt0IiNrGwcTO2TiNmMy6Zh0r2AqabEyl3lXPcopPJwS80s2u-2gqhDc&_nc_ohc=SMs0GyFDnE8Q7kNvwEXlEdn&_nc_oc=AdrQY_rqGXSBm0HDAm7W6xrQxWSTEYqsvkXWK50vRXaLm8Wacl0DnLn_YvdoogmQgUU&_nc_zt=24&_nc_ht=scontent-hbe1-1.xx&_nc_gid=wunDxbqU0xvKD0eRcLr0uw&_nc_ss=7b3a8&oh=00_AQXpoL7Rf1jk5T7NCapujbeqEFJXA6xTj9hFnHyi54sp6Q&oe=6B2A2F9A"
+            src="https://placehold.co/120x120/facc15/070d0a?text=STARS"
             alt="شعار STARS ACADEMY"
           />
           <div>
@@ -559,6 +566,7 @@
     </header>
 
     <main class="container">
+      <!-- التبويبات -->
       <div class="tabs-bar" id="tabsBar">
         <button type="button" class="tab-btn active" data-tab="overview">نظرة عامة</button>
         <button type="button" class="tab-btn" data-tab="players">اللاعبون</button>
@@ -567,6 +575,7 @@
         <button type="button" class="tab-btn" data-tab="schedules">مواعيد التمرين</button>
       </div>
 
+      <!-- 1. نظرة عامة -->
       <section id="tab-overview" class="tab-panel active">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -595,6 +604,7 @@
                 <tr>
                   <th>الاسم</th>
                   <th>الفئة</th>
+                  <th>المركز</th>
                   <th>التواصل</th>
                   <th>نظام الدفع</th>
                 </tr>
@@ -605,6 +615,7 @@
         </div>
       </section>
 
+      <!-- 2. اللاعبون -->
       <section id="tab-players" class="tab-panel">
         <div class="panel-card">
           <h2 class="panel-title">إضافة لاعب جديد</h2>
@@ -638,6 +649,7 @@
                 <tr>
                   <th>الاسم</th>
                   <th>الفئة</th>
+                  <th>المركز</th>
                   <th>هاتف اللاعب</th>
                   <th>ولي الأمر</th>
                   <th>إجراءات</th>
@@ -649,7 +661,9 @@
         </div>
       </section>
 
+      <!-- 3. الاشتراكات الشهرية والدفع اليومي -->
       <section id="tab-payments" class="tab-panel">
+        <!-- الاشتراكات الشهرية -->
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
             <h2 class="panel-title" style="margin-bottom: 0;">الاشتراكات الشهرية (دفع / لسه)</h2>
@@ -683,6 +697,7 @@
           </div>
         </div>
 
+        <!-- الدفع اليومي مع التاريخ -->
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
             <h2 class="panel-title" style="margin-bottom: 0;">الدفع اليومي (تسجيل بالتاريخ)</h2>
@@ -713,6 +728,7 @@
         </div>
       </section>
 
+      <!-- 4. الحضور والغياب -->
       <section id="tab-attendance" class="tab-panel">
         <div class="panel-card">
           <div class="grid-cols-3" style="margin-bottom: 14px;">
@@ -749,6 +765,7 @@
         </div>
       </section>
 
+      <!-- 5. مواعيد التمرين (مزامنة تلقائية مع برنامج الأكاديمية) -->
       <section id="tab-schedules" class="tab-panel">
         <div class="panel-card">
           <h2 class="panel-title">إضافة ميعاد تمرين جديد (يظهر تلقائياً في برنامج الأكاديمية)</h2>
@@ -818,16 +835,20 @@
 
   <script>
     const STARS_CONFIG = {
-      webAppUrl: 'https://script.google.com/macros/s/AKfycbwDhYeXkYzPi9Bu3rYmJB-auwMM-rHhxgj1YB-hjYjmSVNh_r7vJYdKLQLnAYvvCIQh/exec',
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbzacblHFB_se9NJFRtNn1VtT98qwmsRWK2WIVX2kIIKVwADSCyMBkCuDQIgQi8uMQplFg/exec',
       cacheKey: 'stars_academy_cache_v1',
       queueKey: 'stars_academy_offline_queue_v1',
       sessionKey: 'stars_admin_logged_in_v1'
     };
 
     const ADMIN_CREDENTIALS = {
-      email: '+20 12 29663283',
-      passwordHash: 'stars123'
+      phone: '01229663283',
+      password: 'stars123'
     };
+
+    function normalizePhone(val) {
+      return String(val || '').replace(/\s+/g, '').trim();
+    }
 
     const DEFAULT_DATA = {
       players: [],
@@ -841,10 +862,6 @@
       ],
       coaches: []
     };
-
-    function normalizePhone(val) {
-      return String(val || '').replace(/[\s+]+/g, '').trim();
-    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1047,12 +1064,17 @@
         const data = await res.json();
         if (data && data.ok) {
           const current = loadCache();
+          const hasPending = loadQueue().length > 0;
           const merged = {
-            players: Array.isArray(data.players) && data.players.length ? data.players : current.players,
+            players: Array.isArray(data.players)
+              ? (hasPending && data.players.length === 0 && current.players.length ? current.players : data.players)
+              : current.players,
             monthlyPayments: Array.isArray(data.monthlyPayments) ? data.monthlyPayments : current.monthlyPayments,
             dailyPayments: Array.isArray(data.dailyPayments) ? data.dailyPayments : current.dailyPayments,
             attendance: Array.isArray(data.attendance) ? data.attendance : current.attendance,
-            schedules: Array.isArray(data.schedules) && data.schedules.length ? data.schedules : current.schedules,
+            schedules: Array.isArray(data.schedules)
+              ? (hasPending && data.schedules.length === 0 && current.schedules.length ? current.schedules : data.schedules)
+              : current.schedules,
             coaches: Array.isArray(data.coaches) ? data.coaches : current.coaches
           };
           saveCache(merged);
@@ -1098,6 +1120,7 @@
       document.getElementById('kpiDaily').textContent = paidDayCount;
       document.getElementById('kpiSchedules').textContent = cache.schedules.length;
 
+      // أحدث المسجلين
       const recentBody = document.getElementById('recentPlayersBody');
       const latestPlayers = [...cache.players].slice(-6).reverse();
       recentBody.innerHTML = latestPlayers.length
@@ -1105,18 +1128,21 @@
             <tr>
               <td><strong>${escapeHtml(p.name)}</strong></td>
               <td>${escapeHtml(p.ageGroup)}</td>
+              <td>${escapeHtml(p.position || '-')}</td>
               <td style="direction: ltr; text-align: right;">${escapeHtml(p.phone)}</td>
               <td>${escapeHtml(p.paymentType || 'شهري')}</td>
             </tr>
           `).join('')
-        : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون مسجلون بعد.</td></tr>';
+        : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون مسجلون بعد.</td></tr>';
 
+      // جدول اللاعبين
       const playersBody = document.getElementById('playersTableBody');
       playersBody.innerHTML = cache.players.length
         ? cache.players.map((p) => `
             <tr>
               <td><strong>${escapeHtml(p.name)}</strong></td>
               <td>${escapeHtml(p.ageGroup)}</td>
+              <td>${escapeHtml(p.position || '-')}</td>
               <td>${escapeHtml(p.phone)}</td>
               <td>${escapeHtml(p.guardianPhone || '-')}</td>
               <td>
@@ -1124,8 +1150,9 @@
               </td>
             </tr>
           `).join('')
-        : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون.</td></tr>';
+        : '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون.</td></tr>';
 
+      // جدول الاشتراكات الشهرية
       const filteredMonthRows = monthRows.filter((m) => {
         if (mFilterStatus === 'ALL') return true;
         return (m.status || 'لسه') === mFilterStatus;
@@ -1151,6 +1178,7 @@
           }).join('')
         : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد اشتراكات لهذا الشهر.</td></tr>';
 
+      // جدول الدفع اليومي
       const dailyBody = document.getElementById('dailyPaymentsBody');
       dailyBody.innerHTML = dayRows.length
         ? dayRows.map((d) => {
@@ -1172,6 +1200,7 @@
           }).join('')
         : '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">لا توجد سجلات دفع لهذا التاريخ.</td></tr>';
 
+      // جدول الحضور والغياب
       const attDate = document.getElementById('attendanceDate').value || todayStr();
       const attGroup = document.getElementById('attendanceGroup').value;
       const attPlayers = cache.players.filter((p) => attGroup === 'ALL' || p.ageGroup === attGroup);
@@ -1198,6 +1227,7 @@
           }).join('')
         : '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">لا يوجد لاعبون لهذه الفئة.</td></tr>';
 
+      // جدول مواعيد التمرين
       const schBody = document.getElementById('schedulesAdminBody');
       schBody.innerHTML = cache.schedules.length
         ? cache.schedules.map((s) => `
@@ -1215,6 +1245,7 @@
         : '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">لا توجد مواعيد تمرين.</td></tr>';
     }
 
+    // دوال الإجراءات العامة
     window.deletePlayer = function (id) {
       mutateData('players', 'delete', null, id);
     };
@@ -1258,6 +1289,7 @@
       mutateData('schedules', 'delete', null, id);
     };
 
+    // تسجيل الدخول والخروج (مربوط مرة واحدة فقط)
     function setLoggedIn(state) {
       if (state) {
         sessionStorage.setItem(STARS_CONFIG.sessionKey, '1');
@@ -1273,18 +1305,18 @@
     }
 
     document.getElementById('fillDemoBtn').addEventListener('click', () => {
-      document.getElementById('adminEmail').value = ADMIN_CREDENTIALS.email;
-      document.getElementById('adminPass').value = ADMIN_CREDENTIALS.passwordHash;
+      document.getElementById('adminEmail').value = ADMIN_CREDENTIALS.phone;
+      document.getElementById('adminPass').value = ADMIN_CREDENTIALS.password;
     });
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const enteredPhone = normalizePhone(document.getElementById('adminEmail').value);
-      const expectedPhone = normalizePhone(ADMIN_CREDENTIALS.email);
+      const expectedPhone = normalizePhone(ADMIN_CREDENTIALS.phone);
       const pass = document.getElementById('adminPass').value;
       const errEl = document.getElementById('loginError');
 
-      if (enteredPhone === expectedPhone && pass === ADMIN_CREDENTIALS.passwordHash) {
+      if (enteredPhone === expectedPhone && pass === ADMIN_CREDENTIALS.password) {
         errEl.style.display = 'none';
         setLoggedIn(true);
       } else {
@@ -1294,6 +1326,7 @@
 
     document.getElementById('logoutBtn').addEventListener('click', () => setLoggedIn(false));
 
+    // التبويبات
     document.querySelectorAll('#tabsBar .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
@@ -1304,6 +1337,7 @@
       });
     });
 
+    // إضافة لاعب
     document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('newPlayerName').value.trim();
@@ -1315,6 +1349,7 @@
         id: 'p_' + Date.now(),
         name,
         ageGroup,
+        position: '',
         phone,
         guardianPhone: '',
         paymentType: 'شهري',
@@ -1324,6 +1359,7 @@
       e.target.reset();
     });
 
+    // إضافة ميعاد تمرين
     document.getElementById('addScheduleForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const day = document.getElementById('schDay').value;
@@ -1344,6 +1380,7 @@
       e.target.reset();
     });
 
+    // تغييرات الفلاتر والتواريخ
     ['monthlyMonthFilter', 'monthlyStatusFilter', 'dailyPaymentDate', 'attendanceDate', 'attendanceGroup'].forEach((id) => {
       document.getElementById(id).addEventListener('change', renderAll);
     });
@@ -1362,6 +1399,7 @@
 
     window.addEventListener('offline', renderStatus);
 
+    // تهيئة التواريخ الافتراضية
     document.getElementById('monthlyMonthFilter').value = monthStr();
     document.getElementById('dailyPaymentDate').value = todayStr();
     document.getElementById('attendanceDate').value = todayStr();
