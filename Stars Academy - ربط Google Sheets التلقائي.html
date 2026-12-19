@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stars Academy — المدير الفني: زياد عرفة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            pitch: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f5;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .field-mode-bg {
+      background: radial-gradient(circle at top, #14532d 0%, #052e16 100%);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-pitch-900 text-white shadow-md border-b border-pitch-700">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Stars Academy Logo (SVG) -->
+        <div class="w-12 h-12 rounded-full overflow-hidden shadow-md border-2 border-amber-400 bg-[#ffd217] shrink-0">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <circle cx="100" cy="100" r="98" fill="#ffd217" />
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#111111" stroke-width="2.5" />
+            <circle cx="100" cy="100" r="64" fill="none" stroke="#111111" stroke-width="2" />
+            <defs>
+              <path id="topArc" d="M 28,100 A 72,72 0 1,1 172,100" />
+              <path id="botArc" d="M 176,100 A 76,76 0 1,1 24,100" />
+            </defs>
+            <text fill="#111111" font-family="Arial Black, sans-serif" font-size="16" font-weight="900" letter-spacing="1.5">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+            </text>
+            <text fill="#111111" font-family="Arial Black, sans-serif" font-size="15" font-weight="900" letter-spacing="1.5">
+              <textPath href="#botArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+            </text>
+            <!-- Stars -->
+            <path d="M80 48 Q82 78 106 80 Q82 82 80 112 Q78 82 54 80 Q78 78 80 48 Z" fill="#111111"/>
+            <path d="M105 42 Q106 54 116 55 Q106 56 105 68 Q104 56 94 55 Q104 54 105 42 Z" fill="#111111"/>
+            <path d="M40 94 Q41 102 48 103 Q41 104 40 112 Q39 104 32 103 Q39 102 40 94 Z" fill="#111111"/>
+            <path d="M168 94 Q169 102 176 103 Q169 104 168 112 Q167 104 160 103 Q167 102 168 94 Z" fill="#111111"/>
+            <!-- Player Silhouette -->
+            <g fill="#111111">
+              <circle cx="112" cy="76" r="8"/>
+              <path d="M109 85 L118 85 L125 93 L145 96 L144 101 L122 99 L117 118 L131 124 L138 116 L142 120 L132 132 L113 125 L103 145 L92 149 L89 144 L99 138 L104 118 L96 103 L82 106 L81 101 L101 94 Z"/>
+            </g>
+            <!-- Ball -->
+            <circle cx="82" cy="136" r="7" fill="#ffd217" stroke="#111111" stroke-width="2"/>
+            <circle cx="82" cy="136" r="2.5" fill="#111111"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold leading-tight tracking-wide text-amber-300">Stars Academy</h1>
+          <p class="text-xs text-white font-bold">المدير الفني: زياد عرفة</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="backupBadge" class="hidden text-xs bg-amber-400/20 text-amber-200 border border-amber-300/40 px-2.5 py-1 rounded-full font-semibold">
+          ⚠️ تذكير: صدّر نسخة احتياطية
+        </span>
+        <span id="syncStatusBadge" class="text-xs bg-white/10 text-emerald-200 border border-white/15 px-2.5 py-1 rounded-full font-bold">
+          ☁️ محلي فقط
+        </span>
+        <button onclick="openCloudModal()" class="text-xs sm:text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 px-3 py-2 rounded-xl font-extrabold transition">
+          ☁️ مزامنة
+        </button>
+        <button onclick="openBackupModal()" class="text-xs sm:text-sm bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl font-bold transition">
+          💾 نسخ احتياطي
+        </button>
+        <button onclick="toggleFieldMode()" class="text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl font-extrabold shadow transition">
+          🏟️ وضع الملعب
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- Summary Card for December (شهر 12) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-pitch-600"></span>
+          <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">ملخص شهر 12 (ديسمبر)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyWhatsAppSummary()" class="text-xs sm:text-sm bg-pitch-50 hover:bg-pitch-100 text-pitch-800 border border-pitch-200 px-3 py-1.5 rounded-xl font-bold transition">
+            📋 نسخ ملخص واتساب
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+          <div class="text-xs font-bold text-emerald-700">إجمالي المحصّل (ج.م)</div>
+          <div id="statCollected" class="text-2xl font-extrabold text-emerald-900 mt-1 tabular-nums">0 ج.م</div>
+          <div id="statCollectedBreakdown" class="text-[11px] font-bold text-emerald-700/90 mt-1">شهري: 0 ج.م • يومي: 0 ج.م</div>
+        </div>
+        <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5">
+          <div class="text-xs font-bold text-rose-700">المتبقي / المتأخر (ج.م)</div>
+          <div id="statPending" class="text-2xl font-extrabold text-rose-900 mt-1 tabular-nums">0 ج.م</div>
+          <div id="statPendingBreakdown" class="text-[11px] font-bold text-rose-700/90 mt-1">شهري: 0 ج.م • يومي: 0 ج.م</div>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+          <div class="text-xs font-bold text-amber-800">عدد اللاعبين اللي عليهم فلوس</div>
+          <div id="statDebtors" class="text-2xl font-extrabold text-amber-950 mt-1 tabular-nums">0 لاعب</div>
+          <div id="statDebtorsBreakdown" class="text-[11px] font-bold text-amber-900/80 mt-1">شهري: 0 • يومي: 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+      <button id="tabBtn-exercises" onclick="switchTab('exercises')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition bg-pitch-700 text-white shadow">
+        📅 التدريبات اليومية
+      </button>
+      <button id="tabBtn-attendance" onclick="switchTab('attendance')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
+        📋 الحضور والغياب
+      </button>
+      <button id="tabBtn-players" onclick="switchTab('players')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
+        💰 اللاعبون والاشتراكات
+      </button>
+      <button id="tabBtn-matches" onclick="switchTab('matches')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
+        🏟️ المباريات
+      </button>
+    </nav>
+
+    <!-- TAB 1: STRUCTURED DAILY TRAINING SESSIONS -->
+    <section id="tab-exercises" class="space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">وحدات التدريب اليومية الكاملة</h3>
+            <p class="text-xs text-slate-500">كل يوم ليه تمرين كامل (بدني • تكتيكي • انضباط) — بدون تقسيم عمري أو مستوى.</p>
+          </div>
+          <button onclick="openExerciseModal()" class="bg-pitch-700 hover:bg-pitch-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">
+            + إضافة وحدة تدريب
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="exerciseSearch" oninput="renderExercises()" type="text" placeholder="ابحث باسم التمرين أو التفاصيل..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+          <select id="exerciseDayFilter" onchange="renderExercises()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pitch-600 font-bold">
+            <option value="all">كل أيام الأسبوع</option>
+            <option value="السبت">يوم السبت</option>
+            <option value="الأحد">يوم الأحد</option>
+            <option value="الاثنين">يوم الاثنين</option>
+            <option value="الثلاثاء">يوم الثلاثاء</option>
+            <option value="الأربعاء">يوم الأربعاء</option>
+            <option value="الخميس">يوم الخميس</option>
+            <option value="الجمعة">يوم الجمعة</option>
+          </select>
+          <button id="favFilterBtn" onclick="toggleFavFilter()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">
+            ⭐ المفضلة فقط
+          </button>
+        </div>
+      </div>
+
+      <div id="exercisesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 2: ATTENDANCE (SPLIT MONTHLY / DAILY) -->
+    <section id="tab-attendance" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">تسجيل الحضور والغياب</h3>
+            <p class="text-xs text-slate-500">تم فصل الشهري عن اليومي. الغائب أو بعذر في اليومي لا يُحتسب عليه أي مبلغ.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="attendanceDate" type="date" min="2026-12-01" onchange="renderAttendance()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+            <button id="confirmDayBtn" onclick="quickDayCheck()" class="bg-pitch-700 hover:bg-pitch-800 text-white px-4 py-2 rounded-xl text-sm font-extrabold shadow transition">
+              ✅ تأكيد حضور اليوم
+            </button>
+          </div>
+        </div>
+
+        <!-- Attendance Sub-tabs -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl">
+          <button id="attSubBtn-monthly" onclick="switchAttendanceSubTab('monthly')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-700 text-white shadow">
+            حضور الشهري
+          </button>
+          <button id="attSubBtn-daily" onclick="switchAttendanceSubTab('daily')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70">
+            حضور اليومي
+          </button>
+        </div>
+
+        <div id="attendanceBanner" class="hidden text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+      </div>
+
+      <div id="attendanceList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: PLAYERS & PAYMENTS (SPLIT MONTHLY / DAILY) -->
+    <section id="tab-players" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">اللاعبون والاشتراكات</h3>
+            <p class="text-xs text-slate-500">البيانات: الاسم، المركز، السن — حسابات الشهري واليومي مفصولة تمامًا (ج.م).</p>
+          </div>
+          <button onclick="openPlayerModal()" class="bg-pitch-700 hover:bg-pitch-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">
+            + إضافة لاعب
+          </button>
+        </div>
+
+        <!-- Subscriptions Sub-tabs -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl">
+          <button id="paySubBtn-monthly" onclick="switchPaymentsSubTab('monthly')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-700 text-white shadow">
+            الاشتراكات الشهرية
+          </button>
+          <button id="paySubBtn-daily" onclick="switchPaymentsSubTab('daily')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70">
+            الاشتراكات اليومية
+          </button>
+        </div>
+
+        <!-- Sub-summary for active payment tab -->
+        <div id="paymentSubSummary" class="grid grid-cols-3 gap-2.5"></div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="playerSearch" oninput="renderPlayers()" type="text" placeholder="ابحث بالاسم أو المركز..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+          <button id="debtFilterBtn" onclick="toggleDebtFilter()" class="rounded-xl border border-rose-300 bg-rose-50 text-rose-800 px-3.5 py-2 text-sm font-extrabold hover:bg-rose-100 transition">
+            🚨 عليهم فلوس بس
+          </button>
+        </div>
+      </div>
+
+      <div id="playersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: TRAINING MATCHES -->
+    <section id="tab-matches" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">المباريات التدريبية الأسبوعية</h3>
+            <p class="text-xs text-slate-500">سجّل كل مباراة بملعب تفاعلي للتشكيلتين + تقييم الـ 11 لاعبًا لكل فريق.</p>
+          </div>
+          <button onclick="openMatchModal()" class="bg-pitch-700 hover:bg-pitch-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">
+            + إضافة مباراة
+          </button>
+        </div>
+      </div>
+
+      <div id="matchesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- FULL SESSION VIEW MODAL (PITCH FRIENDLY) -->
+  <div id="sessionViewModal" class="hidden fixed inset-0 z-50 field-mode-bg text-white overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-4xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div>
+          <div id="svDayBadge" class="inline-block text-xs font-extrabold bg-amber-400 text-slate-950 px-3 py-1 rounded-full mb-1">يوم السبت</div>
+          <h2 id="svTitle" class="text-2xl sm:text-3xl font-extrabold">تمرين رقم 1</h2>
+          <p id="svMeta" class="text-xs text-pitch-100 mt-1">إجمالي المدة: 60 دقيقة</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="svFavBtn" onclick="toggleFavoriteFromView()" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl font-extrabold text-lg">☆</button>
+          <button onclick="closeModal('sessionViewModal')" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-xl font-extrabold text-sm">✕ إغلاق</button>
+        </div>
+      </div>
+
+      <!-- Built-in Workout Timer inside Session View -->
+      <div class="bg-black/35 border border-white/15 rounded-3xl p-4 sm:p-5 text-center space-y-3">
+        <div id="svTimerDisplay" class="text-5xl sm:text-6xl font-extrabold tabular-nums tracking-wider text-amber-300">05:00</div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="setTimer(300)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-xs sm:text-sm">5 د</button>
+          <button onclick="setTimer(600)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-xs sm:text-sm">10 د</button>
+          <button onclick="setTimer(900)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-xs sm:text-sm">15 د</button>
+          <button onclick="setTimer(1200)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-xs sm:text-sm">20 د</button>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <button id="svTimerToggleBtn" onclick="toggleTimer()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2.5 rounded-2xl font-extrabold text-sm shadow-lg">▶ تشغيل</button>
+          <button onclick="resetTimer()" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-2xl font-bold text-sm">↺ تصفير</button>
+        </div>
+      </div>
+
+      <!-- Structured Sections: Physical, Tactical, Discipline, Notes -->
+      <div id="svSections" class="grid grid-cols-1 gap-3.5"></div>
+
+      <!-- Quick Actions inside Session View -->
+      <div class="bg-black/30 border border-white/15 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-white/80">تقييم التمرين:</span>
+          <button id="svRatePassed" onclick="rateActiveSession('passed')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">✔ ناجح</button>
+          <button id="svRateRetry" onclick="rateActiveSession('retry')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/25 text-amber-200 border border-amber-400/40">↻ محتاج إعادة</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="duplicateActiveSession()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">تكرار</button>
+          <button onclick="editActiveSession()" class="px-3 py-2 rounded-xl bg-blue-500/30 hover:bg-blue-500/50 text-xs font-bold">تعديل</button>
+          <button onclick="deleteActiveSession()" class="px-3 py-2 rounded-xl bg-rose-500/30 hover:bg-rose-500/50 text-xs font-bold">حذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- EXERCISE (FULL DAILY SESSION) MODAL -->
+  <div id="exerciseModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 space-y-3 shadow-2xl my-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="exerciseModalTitle" class="font-extrabold text-lg text-slate-800">إضافة وحدة تدريب كاملة</h3>
+        <button onclick="closeModal('exerciseModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <form onsubmit="saveExercise(event)" class="space-y-3.5">
+        <input type="hidden" id="exId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">عنوان الوحدة</label>
+            <input id="exName" required type="text" placeholder="مثال: تمرين رقم 1" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">يوم الأسبوع</label>
+            <select id="exDay" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+              <option value="الجمعة">الجمعة</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Physical Part -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-2">
+          <div class="font-extrabold text-xs text-emerald-900">💪 الجزء البدني</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="exPhysDur" type="number" min="0" value="20" placeholder="المدة (د)" class="rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-sm" />
+            <input id="exPhysTools" type="text" placeholder="الأدوات (أقماع، سلالم...)" class="sm:col-span-2 rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-sm" />
+          </div>
+          <textarea id="exPhysDetails" rows="2" placeholder="تفاصيل الجزء البدني..." class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-sm"></textarea>
+        </div>
+
+        <!-- Tactical Part -->
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-3 space-y-2">
+          <div class="font-extrabold text-xs text-blue-900">🧠 الجزء التكتيكي</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="exTactDur" type="number" min="0" value="25" placeholder="المدة (د)" class="rounded-xl border border-blue-200 bg-white px-3 py-1.5 text-sm" />
+            <input id="exTactTools" type="text" placeholder="الأدوات (كور، سترات، مرمى...)" class="sm:col-span-2 rounded-xl border border-blue-200 bg-white px-3 py-1.5 text-sm" />
+          </div>
+          <textarea id="exTactDetails" rows="2" placeholder="تفاصيل الجزء التكتيكي..." class="w-full rounded-xl border border-blue-200 bg-white px-3 py-1.5 text-sm"></textarea>
+        </div>
+
+        <!-- Discipline Part -->
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-3 space-y-2">
+          <div class="font-extrabold text-xs text-amber-900">🎯 جزء الانضباط / التنظيم</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="exDiscDur" type="number" min="0" value="15" placeholder="المدة (د)" class="rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-sm" />
+            <input id="exDiscTools" type="text" placeholder="الأدوات..." class="sm:col-span-2 rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-sm" />
+          </div>
+          <textarea id="exDiscDetails" rows="2" placeholder="تفاصيل الانضباط والتمركز والالتزام..." class="w-full rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-sm"></textarea>
+        </div>
+
+        <!-- Warm-up / Cool-down / Notes -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">إحماء / ختام / ملاحظات عامة (اختياري)</label>
+          <textarea id="exNotes" rows="2" placeholder="ملاحظات سريعة لليوم..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+        </div>
+
+        <!-- Exercise Images -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-extrabold text-slate-700">🖼️ صور توضيحية للتمرين (نظري + صور)</label>
+            <label class="cursor-pointer bg-pitch-700 hover:bg-pitch-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+              + إضافة صورة
+              <input id="exImageInput" type="file" accept="image/*" multiple onchange="handleExerciseImages(event)" class="hidden" />
+            </label>
+          </div>
+          <div id="exImagesPreview" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+          <p class="text-[11px] text-slate-500">يتم حفظ الصور محليًا مع التمرين لعرضها في الملعب بدون إنترنت.</p>
+        </div>
+
+        <!-- Tactical Pitch Board (Interactive Drill Drawer) -->
+        <div class="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-extrabold text-emerald-950">🏟️ لوحة رسم التمرين (ملعب تفاعلي)</label>
+            <span class="text-[11px] font-bold text-emerald-800">اختر أداة واضغط/اسحب داخل الملعب</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="tbTool-move" onclick="setTacticalTool('move')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white shadow">✋ تحريك</button>
+            <button type="button" id="tbTool-blue" onclick="setTacticalTool('blue')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-blue-700 border border-blue-200">🔵 لاعب</button>
+            <button type="button" id="tbTool-red" onclick="setTacticalTool('red')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-rose-700 border border-rose-200">🔴 خصم</button>
+            <button type="button" id="tbTool-cone" onclick="setTacticalTool('cone')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-orange-700 border border-orange-200">🔺 قمع</button>
+            <button type="button" id="tbTool-ball" onclick="setTacticalTool('ball')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-800 border border-slate-300">⚽ كرة</button>
+            <button type="button" id="tbTool-arrow" onclick="setTacticalTool('arrow')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300">↗️ سهم</button>
+            <button type="button" onclick="undoTacticalBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300">↶ تراجع</button>
+            <button type="button" onclick="clearTacticalBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-700 hover:bg-rose-200">🗑️ مسح</button>
+          </div>
+
+          <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-emerald-700 shadow-inner bg-emerald-600 select-none touch-none">
+            <canvas id="tacticalCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+          <p class="text-[11px] text-emerald-900/80">تُحفظ الرسمة تلقائيًا مع التمرين وتظهر بحجم كبير في وضع الملعب.</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('exerciseModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-pitch-700 text-white text-sm font-extrabold">حفظ الوحدة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAYER MODAL -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="playerModalTitle" class="font-extrabold text-lg text-slate-800">إضافة لاعب</h3>
+        <button onclick="closeModal('playerModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <form onsubmit="savePlayer(event)" class="space-y-3">
+        <input type="hidden" id="plId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">الاسم</label>
+          <input id="plName" required type="text" placeholder="اسم اللاعب" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المركز</label>
+            <input id="plPosition" required type="text" placeholder="مثال: وسط، جناح، دفاع" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">السن</label>
+            <input id="plAge" required type="number" min="5" max="45" value="12" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">نظام الدفع</label>
+            <select id="plBillingType" onchange="toggleBillingFields()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="monthly">شهري</option>
+              <option value="daily">يومي (حصة بحصة)</option>
+            </select>
+          </div>
+          <div>
+            <label id="plAmountLabel" class="block text-xs font-bold text-slate-600 mb-1">قيمة الاشتراك الشهري (ج.م)</label>
+            <input id="plAmount" required type="number" min="0" value="400" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div id="monthlyStatusBox">
+          <label class="block text-xs font-bold text-slate-600 mb-1">حالة الدفع (شهر 12)</label>
+          <select id="plMonthlyStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="paid">مدفوع</option>
+            <option value="partial">جزئي</option>
+            <option value="unpaid">متأخر / لم يدفع</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('playerModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-pitch-700 text-white text-sm font-extrabold">حفظ اللاعب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BACKUP MODAL -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-800">النسخ الاحتياطي والاستعادة</h3>
+        <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        جميع بياناتك محفوظة محليًا على جهازك من بداية شهر 12. صدّر نسخة احتياطية بانتظام لحفظها عند نقل الجهاز.
+      </p>
+      <div class="grid grid-cols-1 gap-2.5">
+        <button onclick="exportJSON()" class="w-full bg-pitch-700 hover:bg-pitch-800 text-white py-2.5 rounded-xl font-extrabold text-sm">
+          ⬇️ تصدير نسخة احتياطية (JSON)
+        </button>
+        <button onclick="exportCSV()" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-2.5 rounded-xl font-extrabold text-sm">
+          📊 تصدير كشف اللاعبين (CSV)
+        </button>
+        <label class="w-full border-2 border-dashed border-slate-300 hover:border-pitch-600 text-slate-700 py-2.5 rounded-xl font-bold text-sm text-center cursor-pointer">
+          ⬆️ استيراد ملف JSON
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+        <button onclick="resetDemoData()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 py-2 rounded-xl font-bold text-xs">
+          🔄 إعادة ضبط البيانات التجريبية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCH MODAL (Add / Edit Match + Tactical Pitch + 11 Players per Team) -->
+  <div id="matchModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 space-y-4 shadow-2xl my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="matchModalTitle" class="font-extrabold text-lg text-slate-800">إضافة مباراة تدريبية</h3>
+        <button onclick="closeModal('matchModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <form onsubmit="saveMatch(event)" class="space-y-4">
+        <input type="hidden" id="mtId" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">اسم / عنوان المباراة</label>
+            <input id="mtTitle" required type="text" placeholder="مثال: مباراة الأسبوع الأول" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">التاريخ</label>
+            <input id="mtDate" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">النتيجة (أزرق - أحمر)</label>
+            <div class="flex items-center gap-2">
+              <input id="mtScoreA" type="number" min="0" value="0" class="w-full rounded-xl border border-blue-300 bg-blue-50 px-3 py-2 text-sm font-extrabold text-center" />
+              <span class="font-extrabold text-slate-500">-</span>
+              <input id="mtScoreB" type="number" min="0" value="0" class="w-full rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-sm font-extrabold text-center" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-blue-700 mb-1">اسم الفريق الأول (الأزرق)</label>
+            <input id="mtTeamAName" type="text" value="الفريق الأزرق" class="w-full rounded-xl border border-blue-200 px-3 py-1.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-rose-700 mb-1">اسم الفريق الثاني (الأحمر)</label>
+            <input id="mtTeamBName" type="text" value="الفريق الأحمر" class="w-full rounded-xl border border-rose-200 px-3 py-1.5 text-sm font-bold" />
+          </div>
+        </div>
+
+        <!-- Match Tactical Pitch -->
+        <div class="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-extrabold text-emerald-950">🏟️ ملعب المباراة والتشكيلتين</label>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="setMatchBoardTool('move')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-700 text-white" id="mtTool-move">✋ تحريك</button>
+              <button type="button" onclick="setMatchBoardTool('blue')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-blue-700 border border-blue-200" id="mtTool-blue">🔵 لاعب أزرق</button>
+              <button type="button" onclick="setMatchBoardTool('red')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-rose-700 border border-rose-200" id="mtTool-red">🔴 لاعب أحمر</button>
+              <button type="button" onclick="setMatchBoardTool('ball')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-800 border border-slate-300" id="mtTool-ball">⚽ كرة</button>
+              <button type="button" onclick="setMatchBoardTool('arrow')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300" id="mtTool-arrow">↗️ سهم</button>
+              <button type="button" onclick="loadDefaultMatchFormation()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300">⚡ توزيع 11 × 11</button>
+  <!-- CLOUD SYNC (GOOGLE SHEETS) MODAL -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl my-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-800">☁️ الربط مع Google Sheets</h3>
+        <button onclick="closeModal('cloudModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        ضع رابط <strong>Web App</strong> الخاص بـ Google Apps Script لفتح البرنامج وتحديث بياناته من الموبايل والكمبيوتر أونلاين.
+      </p>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-700">رابط Google Apps Script Web App</label>
+        <input id="cloudWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold" />
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 pt-1">
+          <input id="cloudAutoSync" type="checkbox" class="rounded" />
+          مزامنة تلقائية عند حفظ أي تعديل
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button onclick="saveCloudConfig()" class="bg-slate-800 hover:bg-slate-900 text-white py-2.5 rounded-xl font-extrabold text-xs">
+          حفظ الرابط
+        </button>
+        <button onclick="pullFromCloud()" class="bg-sky-600 hover:bg-sky-700 text-white py-2.5 rounded-xl font-extrabold text-xs">
+          ⬇️ سحب من الشيت
+        </button>
+        <button onclick="pushToCloud()" class="bg-pitch-700 hover:bg-pitch-800 text-white py-2.5 rounded-xl font-extrabold text-xs">
+          ⬆️ رفع إلى الشيت
+        </button>
+      </div>
+      <div id="cloudLastSyncText" class="text-[11px] font-bold text-slate-500">آخر مزامنة: لم تتم بعد</div>
+    </div>
+  </div>
+
+  <!-- UNDO / TOAST BAR -->
+  <div id="toastBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-4 text-sm font-bold border border-white/15">
+    <span id="toastText">تم التحديث</span>
+    <button id="toastUndoBtn" onclick="performUndo()" class="bg-amber-400 text-slate-950 px-3 py-1 rounded-xl font-extrabold text-xs">
+      تراجع
+    </button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'coach_app_dec_v2';
+    const CLOUD_CONFIG_KEY = 'stars_academy_cloud_v1';
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycby6q7MatP-dyTaDYiznz-EsRpEEbNTQd6MSHvlR09gfSYpH8IArD75jG2JxYNVMPn_0mQ/exec';
+    let cloudConfig = loadCloudConfig();
+    let state = loadState();
+    let undoStack = null;
+    let toastTimer = null;
+    let favOnly = false;
+    let debtOnly = false;
+    let attendanceSubTab = 'monthly'; // 'monthly' | 'daily'
+    let paymentsSubTab = 'monthly';   // 'monthly' | 'daily'
+    let activeSessionId = null;
+    let tempExerciseImages = [];
+    let tempTacticalData = null;
+
+    // Tactical board state
+    let tbTool = 'move';
+    let tbItems = [];
+    let tbLines = [];
+    let tbHistory = [];
+    let tbDraggingIdx = -1;
+    let tbDrawingLine = null;
+    let tbCanvasInitialized = false;
+
+    // Match board state
+    let mtTool = 'move';
+    let mtItems = [];
+    let mtLines = [];
+    let mtDraggingIdx = -1;
+    let mtDrawingLine = null;
+    let mtCanvasInitialized = false;
+    let tempLineupA = [];
+    let tempLineupB = [];
+
+    // Timer state
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function defaultState() {
+      return {
+        lastBackupAt: null,
+        sessionIds: ['ex-1'],
+        exercises: [
+          {
+            id: 'ex-1',
+            name: 'تمرين رقم 1',
+            day: 'السبت',
+            physical: {
+              duration: 20,
+              tools: 'أقماع، سلالم رشاقة',
+              details: 'جري متدرج السرعة + رشاقة وتغيير اتجاه مع فواصل راحة قصيرة.'
+            },
+            tactical: {
+              duration: 25,
+              tools: 'كور، سترات، مرمى',
+              details: 'بناء الهجمة من الخلف تحت الضغط والتحول السريع للأطراف.'
+            },
+            discipline: {
+              duration: 15,
+              tools: 'أقماع تحديد',
+              details: 'الالتزام بالمراكز أثناء التحرك، التواصل الصوتي، وتنفيذ التعليمات فورًا.'
+            },
+            notes: 'إحماء 5 دقايق في البداية وإطالات خفيفة في الختام.',
+            favorite: true,
+            rating: 'passed'
+          },
+          {
+            id: 'ex-2',
+            name: 'تمرين رقم 2',
+            day: 'الأحد',
+            physical: {
+              duration: 15,
+              tools: 'أقماع، كرتان',
+              details: 'قوة انفجارية قصيرة وسبرينتات 10–15 متر.'
+            },
+            tactical: {
+              duration: 30,
+              tools: 'مرمى، أقماع، كور',
+              details: 'إنهاء الهجمة من العرضيات والتسديد من خارج المنطقة.'
+            },
+            discipline: {
+              duration: 15,
+              tools: 'سترات',
+              details: 'التركيز في الطابور، احترام وقت التمرين، والالتزام بالقرار الأول.'
+            },
+            notes: 'التركيز على جودة اللمسة الأخيرة.',
+            favorite: true,
+            rating: 'retry'
+          },
+          {
+            id: 'ex-3',
+            name: 'تمرين رقم 3',
+            day: 'الاثنين',
+            physical: {
+              duration: 20,
+              tools: 'حبال مقاومة خفيفة، أقماع',
+              details: 'تحمل سرعة مع تغييرات اتجاه متتالية.'
+            },
+            tactical: {
+              duration: 25,
+              tools: 'كور، سترات',
+              details: 'روندو 4 ضد 2 ثم تقسيمة مصغرة للضغط العالي.'
+            },
+            discipline: {
+              duration: 15,
+              tools: 'بدون أدوات',
+              details: 'الهدوء عند فقدان الكرة والرجوع السريع للتغطية الدفاعية.'
+            },
+            notes: '',
+            favorite: false,
+            rating: null
+          }
+        ],
+        players: [
+          {
+            id: 'pl-1',
+            name: 'كريم حسن',
+            position: 'وسط',
+            age: 13,
+            billingType: 'monthly',
+            amount: 400,
+            monthlyStatus: 'paid',
+            lastPaymentDate: '2026-12-03',
+            unpaidSessions: 0,
+            paidSessions: 0,
+            collectedTotal: 400
+          },
+          {
+            id: 'pl-2',
+            name: 'يوسف محمود',
+            position: 'مهاجم',
+            age: 12,
+            billingType: 'monthly',
+            amount: 400,
+            monthlyStatus: 'unpaid',
+            lastPaymentDate: null,
+            unpaidSessions: 0,
+            paidSessions: 0,
+            collectedTotal: 0
+          },
+          {
+            id: 'pl-3',
+            name: 'عمر طارق',
+            position: 'جناح',
+            age: 14,
+            billingType: 'daily',
+            amount: 60,
+            monthlyStatus: 'paid',
+            lastPaymentDate: '2026-12-10',
+            unpaidSessions: 2,
+            paidSessions: 3,
+            collectedTotal: 180
+          },
+          {
+            id: 'pl-4',
+            name: 'آدم سامي',
+            position: 'مدافع',
+            age: 13,
+            billingType: 'monthly',
+            amount: 400,
+            monthlyStatus: 'partial',
+            lastPaymentDate: '2026-12-08',
+            unpaidSessions: 0,
+            paidSessions: 0,
+            collectedTotal: 200
+          }
+        ],
+        attendance: {
+          '2026-12-05': { 'pl-1': 'present', 'pl-2': 'present', 'pl-3': 'present', 'pl-4': 'absent' },
+          '2026-12-10': { 'pl-1': 'present', 'pl-2': 'late', 'pl-3': 'present', 'pl-4': 'present' },
+          '2026-12-15': { 'pl-1': 'present', 'pl-2': 'absent', 'pl-3': 'late', 'pl-4': 'present' }
+        },
+        matches: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return { ...defaultState(), ...parsed };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+      return defaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state to localStorage:', e);
+      }
+      if (cloudConfig.url && cloudConfig.autoSync) {
+        pushToCloud(true);
+      }
+    }
+
+    function loadCloudConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY));
+        if (saved && typeof saved === 'object') {
+          return {
+            url: saved.url || DEFAULT_CLOUD_URL,
+            autoSync: saved.autoSync !== undefined ? !!saved.autoSync : true,
+            lastSync: saved.lastSync || null
+          };
+        }
+      } catch (e) {}
+      return { url: DEFAULT_CLOUD_URL, autoSync: true, lastSync: null };
+    }
+
+    function saveCloudConfigToStorage() {
+      try {
+        localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+      } catch (e) {}
+      updateCloudBadge();
+    }
+
+    function updateCloudBadge() {
+      const badge = document.getElementById('syncStatusBadge');
+      const lastEl = document.getElementById('cloudLastSyncText');
+      if (badge) {
+        if (cloudConfig.url) {
+          badge.textContent = cloudConfig.autoSync ? '☁️ متصل (تلقائي)' : '☁️ مربوط بالشيت';
+          badge.className = 'text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 px-2.5 py-1 rounded-full font-bold';
+        } else {
+          badge.textContent = '☁️ محلي فقط';
+          badge.className = 'text-xs bg-white/10 text-emerald-200 border border-white/15 px-2.5 py-1 rounded-full font-bold';
+        }
+      }
+      if (lastEl) {
+        lastEl.textContent = cloudConfig.lastSync
+          ? `آخر مزامنة: ${new Date(cloudConfig.lastSync).toLocaleString('ar-EG')}`
+          : 'آخر مزامنة: لم تتم بعد';
+      }
+    }
+
+    function openCloudModal() {
+      document.getElementById('cloudWebhookUrl').value = cloudConfig.url || '';
+      document.getElementById('cloudAutoSync').checked = !!cloudConfig.autoSync;
+      updateCloudBadge();
+      document.getElementById('cloudModal').classList.remove('hidden');
+    }
+
+    function saveCloudConfig() {
+      cloudConfig.url = (document.getElementById('cloudWebhookUrl').value || '').trim();
+      cloudConfig.autoSync = document.getElementById('cloudAutoSync').checked;
+      saveCloudConfigToStorage();
+      showToast('تم حفظ إعدادات المزامنة', false);
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!cloudConfig.url) {
+        if (!silent) showToast('أدخل رابط Google Apps Script أولاً', false);
+        return;
+      }
+      try {
+        await fetch(cloudConfig.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'save', payload: state, updatedAt: Date.now() })
+        });
+        cloudConfig.lastSync = Date.now();
+        saveCloudConfigToStorage();
+        if (!silent) showToast('تم رفع البيانات إلى Google Sheets', false);
+      } catch (err) {
+        if (!silent) showToast('تعذر الرفع — تحقق من الرابط', false);
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!cloudConfig.url) {
+        showToast('أدخل رابط Google Apps Script أولاً', false);
+        return;
+      }
+      try {
+        const res = await fetch(cloudConfig.url, { method: 'GET' });
+        const data = await res.json();
+        if (data && Array.isArray(data.players) && Array.isArray(data.exercises)) {
+          pushUndo('تم سحب البيانات من الشيت');
+          state = { ...defaultState(), ...data };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          cloudConfig.lastSync = Date.now();
+          saveCloudConfigToStorage();
+          renderAll();
+          showToast('تمت المزامنة وسحب أحدث البيانات', false);
+        } else {
+          showToast('لا توجد بيانات صالحة في الشيت بعد', false);
+        }
+      } catch (err) {
+        showToast('تعذر السحب — تأكد أن صلاحية Web App هي Anyone', false);
+      }
+    }
+
+    function copyWhatsAppSummary() {
+      let mCol = 0, mPen = 0, dCol = 0, dPen = 0;
+      state.players.forEach(p => {
+        const pen = calcPlayerPending(p);
+        if (p.billingType === 'daily') {
+          dCol += p.collectedTotal || 0;
+          dPen += pen;
+        } else {
+          mCol += p.collectedTotal || 0;
+          mPen += pen;
+        }
+      });
+      const text = `📊 ملخص شهر 12 (دفتر المدرب)\n` +
+        `✅ إجمالي المحصّل: ${mCol + dCol} ج.م (شهري: ${mCol} | يومي: ${dCol})\n` +
+        `🚨 إجمالي المتأخر: ${mPen + dPen} ج.م (شهري: ${mPen} | يومي: ${dPen})`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('تم نسخ ملخص واتساب', false);
+        }).catch(() => showToast('تعذر النسخ التلقائي', false));
+      } else {
+        showToast('تم تجهيز الملخص', false);
+      }
+    }
+
+    function toggleFieldMode() {
+      if (state.exercises.length) {
+        openSessionView(state.exercises[0].id);
+      } else {
+        showToast('لا توجد وحدات تدريب بعد', false);
+      }
+    }
+
+    function renderFieldSession() {
+      if (activeSessionId) {
+        const modal = document.getElementById('sessionViewModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          openSessionView(activeSessionId);
+        }
+      }
+    }
+
+    function resetTimer() {
+      setTimer(300);
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 300);
+      } catch (e) {}
+    }
+
+    function getSessionTotalDuration(ex) {
+      if (ex.physical || ex.tactical || ex.discipline) {
+        return (Number(ex.physical?.duration) || 0) +
+               (Number(ex.tactical?.duration) || 0) +
+               (Number(ex.discipline?.duration) || 0);
+      }
+      return Number(ex.duration) || 0;
+    }
+
+    function calcPlayerPending(p) {
+      if (!p) return 0;
+      if (p.billingType === 'daily') {
+        return (Number(p.unpaidSessions) || 0) * (Number(p.amount) || 0);
+      }
+      const amt = Number(p.amount) || 0;
+      const collected = Number(p.collectedTotal) || 0;
+      if (p.monthlyStatus === 'paid') return 0;
+      if (p.monthlyStatus === 'partial') return Math.max(0, amt - collected);
+      return amt;
+    }
+
+    function getAttendancePercentage(playerId) {
+      const records = Object.values(state.attendance || {});
+      let total = 0, attended = 0;
+      records.forEach(day => {
+        const st = day?.[playerId];
+        if (st) {
+          total++;
+          if (st === 'present' || st === 'late') attended++;
+        }
+      });
+      return total ? Math.round((attended / total) * 100) : 0;
+    }
+
+    function setAttendance(date, playerId, status) {
+      const p = state.players.find(x => x.id === playerId);
+      const prevStatus = state.attendance?.[date]?.[playerId] || null;
+      pushUndo('تم تحديث الحضور');
+      if (!state.attendance[date]) state.attendance[date] = {};
+      state.attendance[date][playerId] = status;
+
+      if (p && p.billingType === 'daily') {
+        const wasCounted = prevStatus === 'present' || prevStatus === 'late';
+        const isCounted = status === 'present' || status === 'late';
+        if (!wasCounted && isCounted) {
+          p.unpaidSessions = (p.unpaidSessions || 0) + 1;
+        } else if (wasCounted && !isCounted && (p.unpaidSessions || 0) > 0) {
+          p.unpaidSessions -= 1;
+        }
+      }
+      saveState();
+      renderSummary();
+      renderAttendance();
+      renderPlayers();
+    }
+
+    function quickDayCheck() {
+      const date = document.getElementById('attendanceDate').value || '2026-12-19';
+      pushUndo(`تأكيد حضور يوم ${date}`);
+      if (!state.attendance[date]) state.attendance[date] = {};
+      let addedDaily = 0;
+      state.players.forEach(p => {
+        if (p.billingType === attendanceSubTab && !state.attendance[date][p.id]) {
+          state.attendance[date][p.id] = 'present';
+          if (p.billingType === 'daily') {
+            p.unpaidSessions = (p.unpaidSessions || 0) + 1;
+            addedDaily++;
+          }
+        }
+      });
+      saveState();
+      renderSummary();
+      renderAttendance();
+      renderPlayers();
+      const banner = document.getElementById('attendanceBanner');
+      if (banner) {
+        banner.textContent = `تم تأكيد حضور اليوم (${date})${addedDaily ? ` وإضافة حصة مستحقة لـ ${addedDaily} لاعب يومي` : ''}.`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      ['exercises', 'attendance', 'players', 'matches'].forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        const btn = document.getElementById('tabBtn-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          btn.className = t === tab
+            ? 'tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition bg-pitch-700 text-white shadow'
+            : 'tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    function toggleFavFilter() {
+      favOnly = !favOnly;
+      const btn = document.getElementById('favFilterBtn');
+      if (btn) {
+        btn.className = favOnly
+          ? 'rounded-xl border border-amber-400 bg-amber-100 text-amber-950 px-3 py-2 text-sm font-extrabold transition'
+          : 'rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 transition';
+      }
+      renderExercises();
+    }
+
+    function toggleDebtFilter() {
+      debtOnly = !debtOnly;
+      const btn = document.getElementById('debtFilterBtn');
+      if (btn) {
+        btn.className = debtOnly
+          ? 'rounded-xl border border-rose-600 bg-rose-600 text-white px-3.5 py-2 text-sm font-extrabold transition'
+          : 'rounded-xl border border-rose-300 bg-rose-50 text-rose-800 px-3.5 py-2 text-sm font-extrabold hover:bg-rose-100 transition';
+      }
+      renderPlayers();
+    }
+
+    function toggleFavorite(id) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      ex.favorite = !ex.favorite;
+      saveState();
+      renderExercises();
+    }
+
+    function rateExercise(id, rating) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      ex.rating = ex.rating === rating ? null : rating;
+      saveState();
+      renderExercises();
+    }
+
+    function duplicateExercise(id) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      pushUndo('تم تكرار وحدة التدريب');
+      const copy = JSON.parse(JSON.stringify(ex));
+      copy.id = 'ex-' + Date.now();
+      copy.name = `${ex.name} (نسخة)`;
+      state.exercises.unshift(copy);
+      saveState();
+      renderExercises();
+    }
+
+    function deleteExercise(id) {
+      pushUndo('تم حذف وحدة التدريب');
+      state.exercises = state.exercises.filter(e => e.id !== id);
+      saveState();
+      renderExercises();
+    }
+
+    function pushUndo(msg) {
+      undoStack = JSON.parse(JSON.stringify(state));
+      showToast(msg, true);
+    }
+
+    function performUndo() {
+      if (!undoStack) return;
+      state = undoStack;
+      undoStack = null;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById('toastBar').classList.add('hidden');
+      renderAll();
+    }
+
+    function showToast(msg, canUndo = true) {
+      const bar = document.getElementById('toastBar');
+      const txt = document.getElementById('toastText');
+      const btn = document.getElementById('toastUndoBtn');
+      if (!bar || !txt) return;
+      txt.textContent = msg;
+      if (btn) btn.classList.toggle('hidden', !canUndo || !undoStack);
+      bar.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => bar.classList.add('hidden'), 4500);
+    }
+
+    function renderSummary() {
+      let mCollected = 0, mPending = 0, mDebtors = 0;
+      let dCollected = 0, dPending = 0, dDebtors = 0;
+
+      state.players.forEach(p => {
+        const pending = calcPlayerPending(p);
+        if (p.billingType === 'daily') {
+          dCollected += p.collectedTotal || 0;
+          dPending += pending;
+          if (pending > 0) dDebtors++;
+        } else {
+          mCollected += p.collectedTotal || 0;
+          mPending += pending;
+          if (pending > 0) mDebtors++;
+        }
+      });
+
+      const totalCollected = mCollected + dCollected;
+      const totalPending = mPending + dPending;
+      const totalDebtors = mDebtors + dDebtors;
+
+      document.getElementById('statCollected').textContent = `${totalCollected.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('statCollectedBreakdown').textContent = `شهري: ${mCollected} ج.م • يومي: ${dCollected} ج.م`;
+      document.getElementById('statPending').textContent = `${totalPending.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('statPendingBreakdown').textContent = `شهري: ${mPending} ج.م • يومي: ${dPending} ج.م`;
+      document.getElementById('statDebtors').textContent = `${totalDebtors} لاعب`;
+      document.getElementById('statDebtorsBreakdown').textContent = `شهري: ${mDebtors} • يومي: ${dDebtors}`;
+
+      const badge = document.getElementById('backupBadge');
+      const daysSince = state.lastBackupAt
+        ? (Date.now() - state.lastBackupAt) / (1000 * 60 * 60 * 24)
+        : 999;
+      badge.classList.toggle('hidden', daysSince < 7);
+    }
+
+    // EXERCISES (STRUCTURED DAILY SESSIONS)
+    function renderExercises() {
+      const q = (document.getElementById('exerciseSearch').value || '').trim().toLowerCase();
+      const dayFilter = document.getElementById('exerciseDayFilter').value;
+      const list = document.getElementById('exercisesList');
+
+      const filtered = state.exercises.filter(ex => {
+        if (favOnly && !ex.favorite) return false;
+        if (dayFilter !== 'all' && ex.day !== dayFilter) return false;
+        if (q) {
+          const hay = `${ex.name} ${ex.day} ${ex.physical?.details || ''} ${ex.tactical?.details || ''} ${ex.discipline?.details || ''} ${ex.notes || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 font-bold border border-slate-200">لا توجد وحدات تدريب مطابقة.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(ex => {
+        const totalDur = getSessionTotalDuration(ex);
+        const ratingBadge = ex.rating === 'passed'
+          ? `<span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-extrabold">✔ ناجح</span>`
+          : ex.rating === 'retry'
+          ? `<span class="text-xs bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full font-extrabold">↻ محتاج إعادة</span>`
+          : `<span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-full font-bold">بدون تقييم</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3 hover:border-pitch-500 transition">
+            <div onclick="openSessionView('${ex.id}')" class="cursor-pointer space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs bg-pitch-700 text-white px-2.5 py-0.5 rounded-full font-extrabold">يوم ${escapeHtml(ex.day || '—')}</span>
+                    <h4 class="font-extrabold text-slate-900 text-lg">${escapeHtml(ex.name)}</h4>
+                    ${ratingBadge}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-1 font-bold">⏱ إجمالي المدة: ${totalDur} دقيقة</div>
+                </div>
+                <button onclick="event.stopPropagation(); toggleFavorite('${ex.id}')" class="text-xl leading-none p-1" title="مفضلة">
+                  ${ex.favorite ? '⭐' : '☆'}
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <div class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg text-center">💪 بدني: ${ex.physical?.duration || 0} د</div>
+                <div class="bg-blue-50 text-blue-800 px-2 py-1 rounded-lg text-center">🧠 تكتيكي: ${ex.tactical?.duration || 0} د</div>
+                <div class="bg-amber-50 text-amber-900 px-2 py-1 rounded-lg text-center">🎯 انضباط: ${ex.discipline?.duration || 0} د</div>
+              </div>
+              ${ex.images && ex.images.length ? `<div class="text-[11px] font-bold text-slate-600">🖼️ يحتوي على ${ex.images.length} صورة توضيحية</div>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <button onclick="openSessionView('${ex.id}')" class="text-xs px-3.5 py-1.5 rounded-xl bg-pitch-700 hover:bg-pitch-800 text-white font-extrabold">
+                فتح التمرين كامل
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="duplicateExercise('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">تكرار</button>
+                <button onclick="openExerciseModal('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 font-bold text-blue-700">تعديل</button>
+                <button onclick="deleteExercise('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-bold text-rose-700">حذف</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSessionView(id) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      activeSessionId = id;
+      const totalDur = getSessionTotalDuration(ex);
+
+      document.getElementById('svDayBadge').textContent = `يوم ${ex.day || '—'}`;
+      document.getElementById('svTitle').textContent = ex.name;
+      document.getElementById('svMeta').textContent = `إجمالي المدة: ${totalDur} دقيقة`;
+      document.getElementById('svFavBtn').textContent = ex.favorite ? '⭐' : '☆';
+
+      document.getElementById('svRatePassed').className = ex.rating === 'passed'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950'
+        : 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
+      document.getElementById('svRateRetry').className = ex.rating === 'retry'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950'
+        : 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/25 text-amber-200 border border-amber-400/40';
+
+      const sectionCard = (icon, title, bgCls, part) => `
+        <div class="${bgCls} border border-white/15 rounded-3xl p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold">${icon} ${title}</h3>
+            <span class="text-xs font-extrabold bg-black/30 px-3 py-1 rounded-full">⏱ ${part?.duration || 0} دقيقة</span>
+          </div>
+          ${part?.tools ? `<div class="text-xs font-bold text-amber-300">🎒 الأدوات: ${escapeHtml(part.tools)}</div>` : ''}
+          <p class="text-sm sm:text-base text-white/90 leading-relaxed">${escapeHtml(part?.details || 'لا توجد تفاصيل مسجلة.')}</p>
+        </div>
+      `;
+
+      let html =
+        sectionCard('💪', 'الجزء البدني', 'bg-emerald-900/50', ex.physical) +
+        sectionCard('🧠', 'الجزء التكتيكي', 'bg-blue-900/50', ex.tactical) +
+        sectionCard('🎯', 'جزء الانضباط / التنظيم', 'bg-amber-900/40', ex.discipline);
+
+      if (ex.notes) {
+        html += `
+          <div class="bg-white/10 border border-white/15 rounded-3xl p-4 space-y-1">
+            <h3 class="text-sm font-extrabold text-amber-300">📝 إحماء / ختام / ملاحظات</h3>
+            <p class="text-sm text-white/90">${escapeHtml(ex.notes)}</p>
+          </div>
+        `;
+      }
+
+      if (ex.images && ex.images.length) {
+        html += `
+          <div class="bg-white/10 border border-white/15 rounded-3xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-amber-300">🖼️ الصور التوضيحية للتمرين</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ex.images.map(src => `
+                <a href="${src}" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl border border-white/20 bg-black/30">
+                  <img src="${src}" alt="صورة التمرين" class="w-full h-56 object-contain bg-black/40" />
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (ex.tacticalImage) {
+        html += `
+          <div class="bg-white/10 border border-white/15 rounded-3xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-amber-300">🏟️ الرسم التكتيكي للتمرين</h3>
+            <div class="overflow-hidden rounded-2xl border-2 border-emerald-400/50 bg-emerald-900">
+              <img src="${ex.tacticalImage}" alt="الرسم التكتيكي" class="w-full h-auto object-contain" />
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('svSections').innerHTML = html;
+      document.getElementById('sessionViewModal').classList.remove('hidden');
+    }
+
+    function toggleFavoriteFromView() {
+      if (!activeSessionId) return;
+      toggleFavorite(activeSessionId);
+      openSessionView(activeSessionId);
+    }
+
+    function rateActiveSession(rating) {
+      if (!activeSessionId) return;
+      rateExercise(activeSessionId, rating);
+      openSessionView(activeSessionId);
+    }
+
+    function duplicateActiveSession() {
+      if (!activeSessionId) return;
+      duplicateExercise(activeSessionId);
+      closeModal('sessionViewModal');
+    }
+
+    function editActiveSession() {
+      if (!activeSessionId) return;
+      closeModal('sessionViewModal');
+      openExerciseModal(activeSessionId);
+    }
+
+    function deleteActiveSession() {
+      if (!activeSessionId) return;
+      deleteExercise(activeSessionId);
+      closeModal('sessionViewModal');
+    }
+
+    function openExerciseModal(id = null) {
+      document.getElementById('exerciseModal').classList.remove('hidden');
+      if (id) {
+        const ex = state.exercises.find(e => e.id === id);
+        if (!ex) return;
+        document.getElementById('exerciseModalTitle').textContent = 'تعديل وحدة تدريب';
+        document.getElementById('exId').value = ex.id;
+        document.getElementById('exName').value = ex.name;
+        document.getElementById('exDay').value = ex.day || 'السبت';
+        document.getElementById('exPhysDur').value = ex.physical?.duration ?? 20;
+        document.getElementById('exPhysTools').value = ex.physical?.tools || '';
+        document.getElementById('exPhysDetails').value = ex.physical?.details || '';
+        document.getElementById('exTactDur').value = ex.tactical?.duration ?? 25;
+        document.getElementById('exTactTools').value = ex.tactical?.tools || '';
+        document.getElementById('exTactDetails').value = ex.tactical?.details || '';
+        document.getElementById('exDiscDur').value = ex.discipline?.duration ?? 15;
+        document.getElementById('exDiscTools').value = ex.discipline?.tools || '';
+        document.getElementById('exDiscDetails').value = ex.discipline?.details || '';
+        document.getElementById('exNotes').value = ex.notes || '';
+        tempExerciseImages = Array.isArray(ex.images) ? [...ex.images] : [];
+        tempTacticalData = ex.tacticalData ? JSON.parse(JSON.stringify(ex.tacticalData)) : { items: [], lines: [] };
+      } else {
+        document.getElementById('exerciseModalTitle').textContent = 'إضافة وحدة تدريب كاملة';
+        document.getElementById('exId').value = '';
+        document.getElementById('exName').value = `تمرين رقم ${state.exercises.length + 1}`;
+        document.getElementById('exDay').value = 'السبت';
+        document.getElementById('exPhysDur').value = 20;
+        document.getElementById('exPhysTools').value = '';
+        document.getElementById('exPhysDetails').value = '';
+        document.getElementById('exTactDur').value = 25;
+        document.getElementById('exTactTools').value = '';
+        document.getElementById('exTactDetails').value = '';
+        document.getElementById('exDiscDur').value = 15;
+        document.getElementById('exDiscTools').value = '';
+        document.getElementById('exDiscDetails').value = '';
+        document.getElementById('exNotes').value = '';
+        tempExerciseImages = [];
+        tempTacticalData = { items: [], lines: [] };
+      }
+      renderExerciseImagesPreview();
+      setTimeout(() => initTacticalBoard(tempTacticalData), 50);
+    }
+
+    // ==========================================
+    // INTERACTIVE TACTICAL PITCH BOARD
+    // ==========================================
+    function initTacticalBoard(data) {
+      const canvas = document.getElementById('tacticalCanvas');
+      if (!canvas) return;
+      tbItems = Array.isArray(data?.items) ? JSON.parse(JSON.stringify(data.items)) : [];
+      tbLines = Array.isArray(data?.lines) ? JSON.parse(JSON.stringify(data.lines)) : [];
+      tbHistory = [];
+      tbDraggingIdx = -1;
+      tbDrawingLine = null;
+      setTacticalTool('move');
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          drawTacticalBoard();
+        }
+      };
+      resize();
+
+      if (!tbCanvasInitialized) {
+        tbCanvasInitialized = true;
+        window.addEventListener('resize', resize);
+
+        const getPos = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: (clientX - rect.left) / rect.width,
+            y: (clientY - rect.top) / rect.height
+          };
+        };
+
+        const onDown = (e) => {
+          e.preventDefault();
+          const pos = getPos(e);
+          if (tbTool === 'move') {
+            tbDraggingIdx = findNearestTbItem(pos.x, pos.y);
+            if (tbDraggingIdx !== -1) pushTbHistory();
+          } else if (tbTool === 'arrow') {
+            pushTbHistory();
+            tbDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+            drawTacticalBoard();
+          } else {
+            pushTbHistory();
+            tbItems.push({ type: tbTool, x: pos.x, y: pos.y });
+            drawTacticalBoard();
+          }
+        };
+
+        const onMove = (e) => {
+          if (tbDraggingIdx === -1 && !tbDrawingLine) return;
+          e.preventDefault();
+          const pos = getPos(e);
+          const cx = Math.max(0.03, Math.min(0.97, pos.x));
+          const cy = Math.max(0.04, Math.min(0.96, pos.y));
+          if (tbDraggingIdx !== -1) {
+            tbItems[tbDraggingIdx].x = cx;
+            tbItems[tbDraggingIdx].y = cy;
+            drawTacticalBoard();
+          } else if (tbDrawingLine) {
+            tbDrawingLine.x2 = cx;
+            tbDrawingLine.y2 = cy;
+            drawTacticalBoard();
+          }
+        };
+
+        const onUp = () => {
+          if (tbDrawingLine) {
+            const dx = tbDrawingLine.x2 - tbDrawingLine.x1;
+            const dy = tbDrawingLine.y2 - tbDrawingLine.y1;
+            if (Math.hypot(dx, dy) > 0.03) {
+              tbLines.push(tbDrawingLine);
+            }
+            tbDrawingLine = null;
+            drawTacticalBoard();
+          }
+          tbDraggingIdx = -1;
+        };
+
+        canvas.addEventListener('mousedown', onDown);
+        canvas.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+
+        canvas.addEventListener('touchstart', onDown, { passive: false });
+        canvas.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onUp);
+      }
+    }
+
+    function setTacticalTool(tool) {
+      tbTool = tool;
+      document.querySelectorAll('.tb-tool-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-emerald-700', 'bg-emerald-700', 'text-white');
+      });
+      const active = document.getElementById('tbTool-' + tool);
+      if (active) {
+        active.classList.add('ring-2', 'ring-offset-1', 'ring-emerald-700');
+      }
+    }
+
+    function pushTbHistory() {
+      tbHistory.push(JSON.stringify({ items: tbItems, lines: tbLines }));
+      if (tbHistory.length > 25) tbHistory.shift();
+    }
+
+    function undoTacticalBoard() {
+      if (!tbHistory.length) return;
+      const prev = JSON.parse(tbHistory.pop());
+      tbItems = prev.items || [];
+      tbLines = prev.lines || [];
+      drawTacticalBoard();
+    }
+
+    function clearTacticalBoard() {
+      if (!tbItems.length && !tbLines.length) return;
+      pushTbHistory();
+      tbItems = [];
+      tbLines = [];
+      drawTacticalBoard();
+    }
+
+    function findNearestTbItem(nx, ny) {
+      let bestIdx = -1;
+      let bestDist = 0.065;
+      tbItems.forEach((it, idx) => {
+        const d = Math.hypot(it.x - nx, it.y - ny);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function drawArrowOnCtx(ctx, x1, y1, x2, y2, color) {
+      const headLen = 12;
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTacticalBoard() {
+      const canvas = document.getElementById('tacticalCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (!w || !h) return;
+
+      // Striped grass pitch background
+      const stripes = 8;
+      for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#15803d' : '#16a34a';
+        ctx.fillRect((w / stripes) * i, 0, w / stripes + 1, h);
+      }
+
+      // Pitch lines
+      const pad = 12;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+      // Center line & circle
+      ctx.beginPath();
+      ctx.moveTo(w / 2, pad);
+      ctx.lineTo(w / 2, h - pad);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Penalty boxes
+      const bw = w * 0.14;
+      const bh = h * 0.44;
+      ctx.strokeRect(pad, (h - bh) / 2, bw, bh);
+      ctx.strokeRect(w - pad - bw, (h - bh) / 2, bw, bh);
+
+      // Draw saved arrows
+      tbLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047'));
+      if (tbDrawingLine) {
+        drawArrowOnCtx(ctx, tbDrawingLine.x1 * w, tbDrawingLine.y1 * h, tbDrawingLine.x2 * w, tbDrawingLine.y2 * h, '#fde047');
+      }
+
+      // Draw items (players, cones, balls)
+      tbItems.forEach(it => {
+        const x = it.x * w;
+        const y = it.y * h;
+        ctx.save();
+        if (it.type === 'blue' || it.type === 'red') {
+          ctx.beginPath();
+          ctx.arc(x, y, 11, 0, Math.PI * 2);
+          ctx.fillStyle = it.type === 'blue' ? '#2563eb' : '#e11d48';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        } else if (it.type === 'cone') {
+          ctx.beginPath();
+          ctx.moveTo(x, y - 10);
+          ctx.lineTo(x - 9, y + 8);
+          ctx.lineTo(x + 9, y + 8);
+          ctx.closePath();
+          ctx.fillStyle = '#f97316';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        } else if (it.type === 'ball') {
+          ctx.beginPath();
+          ctx.arc(x, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    function handleExerciseImages(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          tempExerciseImages.push(reader.result);
+          renderExerciseImagesPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function removeTempImage(idx) {
+      tempExerciseImages.splice(idx, 1);
+      renderExerciseImagesPreview();
+    }
+
+    function renderExerciseImagesPreview() {
+      const box = document.getElementById('exImagesPreview');
+      if (!box) return;
+      if (!tempExerciseImages.length) {
+        box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-2">لا توجد صور مضافة بعد</div>`;
+        return;
+      }
+      box.innerHTML = tempExerciseImages.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-300 bg-white">
+          <img src="${src}" alt="معاينة" class="w-full h-20 object-cover" />
+          <button type="button" onclick="removeTempImage(${idx})" class="absolute top-1 left-1 bg-rose-600 text-white rounded-full w-5 h-5 text-[10px] font-bold flex items-center justify-center shadow">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function saveExercise(e) {
+      e.preventDefault();
+      pushUndo('تم حفظ وحدة التدريب');
+      const id = document.getElementById('exId').value;
+      const tCanvas = document.getElementById('tacticalCanvas');
+      const hasTactical = tbItems.length > 0 || tbLines.length > 0;
+      const tacticalImage = (hasTactical && tCanvas) ? tCanvas.toDataURL('image/png') : null;
+      const tacticalData = { items: JSON.parse(JSON.stringify(tbItems)), lines: JSON.parse(JSON.stringify(tbLines)) };
+
+      const payload = {
+        name: document.getElementById('exName').value.trim(),
+        day: document.getElementById('exDay').value,
+        physical: {
+          duration: Number(document.getElementById('exPhysDur').value) || 0,
+          tools: document.getElementById('exPhysTools').value.trim(),
+          details: document.getElementById('exPhysDetails').value.trim()
+        },
+        tactical: {
+          duration: Number(document.getElementById('exTactDur').value) || 0,
+          tools: document.getElementById('exTactTools').value.trim(),
+          details: document.getElementById('exTactDetails').value.trim()
+        },
+        discipline: {
+          duration: Number(document.getElementById('exDiscDur').value) || 0,
+          tools: document.getElementById('exDiscTools').value.trim(),
+          details: document.getElementById('exDiscDetails').value.trim()
+        },
+        notes: document.getElementById('exNotes').value.trim(),
+        images: [...tempExerciseImages],
+        tacticalData,
+        tacticalImage
+      };
+
+      if (id) {
+        const idx = state.exercises.findIndex(x => x.id === id);
+        if (idx !== -1) state.exercises[idx] = { ...state.exercises[idx], ...payload };
+      } else {
+        state.exercises.unshift({
+          id: 'ex-' + Date.now(),
+          ...payload,
+          favorite: false,
+          rating: null
+        });
+      }
+      saveState();
+      closeModal('exerciseModal');
+      renderExercises();
+      renderFieldSession();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      const txt = `${m}:${s}`;
+      const el1 = document.getElementById('timerDisplay');
+      const el2 = document.getElementById('svTimerDisplay');
+      if (el1) el1.textContent = txt;
+      if (el2) el2.textContent = txt;
+    }
+
+    function setTimer(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = sec;
+      const b1 = document.getElementById('timerToggleBtn');
+      const b2 = document.getElementById('svTimerToggleBtn');
+      if (b1) b1.textContent = '▶ تشغيل';
+      if (b2) b2.textContent = '▶ تشغيل';
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      const b1 = document.getElementById('timerToggleBtn');
+      const b2 = document.getElementById('svTimerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (b1) b1.textContent = '▶ تشغيل';
+        if (b2) b2.textContent = '▶ تشغيل';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 300;
+        if (b1) b1.textContent = '⏸ إيقاف';
+        if (b2) b2.textContent = '⏸ إيقاف';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            if (b1) b1.textContent = '▶ تشغيل';
+            if (b2) b2.textContent = '▶ تشغيل';
+            playChime();
+            showToast('انتهى وقت التمرين ⏰', false);
+          }
+        }, 1000);
+      }
+    }
+
+    // ATTENDANCE (SPLIT MONTHLY / DAILY)
+    function switchAttendanceSubTab(sub) {
+      attendanceSubTab = sub;
+      const mBtn = document.getElementById('attSubBtn-monthly');
+      const dBtn = document.getElementById('attSubBtn-daily');
+      if (sub === 'monthly') {
+        mBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-700 text-white shadow';
+        dBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70';
+      } else {
+        dBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-500 text-slate-950 shadow';
+        mBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70';
+      }
+      renderAttendance();
+    }
+
+    function renderAttendance() {
+      const dateInput = document.getElementById('attendanceDate');
+      if (!dateInput.value) dateInput.value = '2026-12-19';
+      const date = dateInput.value;
+      const dayRec = state.attendance[date] || {};
+      const list = document.getElementById('attendanceList');
+
+      const filtered = state.players.filter(p => p.billingType === attendanceSubTab);
+
+      if (!filtered.length) {
+        const label = attendanceSubTab === 'daily' ? 'اليومي' : 'الشهري';
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-500 font-bold border border-slate-200">لا يوجد لاعبون في نظام ${label}.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const status = dayRec[p.id] || null;
+        const pct = getAttendancePercentage(p.id);
+        const billingTag = p.billingType === 'daily'
+          ? `<span class="text-xs bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg font-bold">يومي (${p.amount} ج.م)</span>`
+          : `<span class="text-xs bg-blue-50 text-blue-800 px-2 py-0.5 rounded-lg font-bold">شهري</span>`;
+
+        const btnClass = (val, activeCls) =>
+          `px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${status === val ? activeCls : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-slate-900">${escapeHtml(p.name)}</span>
+                <span class="text-xs text-slate-500 font-bold">(${escapeHtml(p.position)} • ${p.age} سنة)</span>
+                ${billingTag}
+              </div>
+              <div class="text-xs text-pitch-700 font-extrabold mt-1">نسبة الحضور: ${pct}%</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="setAttendance('${date}','${p.id}','present')" class="${btnClass('present','bg-emerald-600 text-white')}">حاضر</button>
+              <button onclick="setAttendance('${date}','${p.id}','late')" class="${btnClass('late','bg-amber-400 text-slate-950')}">متأخر</button>
+              <button onclick="setAttendance('${date}','${p.id}','excused')" class="${btnClass('excused','bg-sky-600 text-white')}">بعذر</button>
+              <button onclick="setAttendance('${date}','${p.id}','absent')" class="${btnClass('absent','bg-rose-600 text-white')}">غايب</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // PLAYERS & PAYMENTS (SPLIT MONTHLY / DAILY)
+    function switchPaymentsSubTab(sub) {
+      paymentsSubTab = sub;
+      const mBtn = document.getElementById('paySubBtn-monthly');
+      const dBtn = document.getElementById('paySubBtn-daily');
+      if (sub === 'monthly') {
+        mBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-700 text-white shadow';
+        dBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70';
+      } else {
+        dBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-500 text-slate-950 shadow';
+        mBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-white/70';
+      }
+      renderPlayers();
+    }
+
+    function renderPlayers() {
+      const q = (document.getElementById('playerSearch').value || '').trim().toLowerCase();
+      const list = document.getElementById('playersList');
+      const subPlayers = state.players.filter(p => p.billingType === paymentsSubTab);
+
+      // Sub-summary for active payment tab
+      let subCollected = 0, subPending = 0, subDebtors = 0;
+      subPlayers.forEach(p => {
+        subCollected += p.collectedTotal || 0;
+        const pend = calcPlayerPending(p);
+        subPending += pend;
+        if (pend > 0) subDebtors++;
+      });
+
+      document.getElementById('paymentSubSummary').innerHTML = `
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-center">
+          <div class="text-[11px] font-bold text-emerald-700">محصّل ${paymentsSubTab === 'daily' ? 'اليومي' : 'الشهري'}</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-900 tabular-nums">${subCollected} ج.م</div>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-center">
+          <div class="text-[11px] font-bold text-rose-700">متأخر ${paymentsSubTab === 'daily' ? 'اليومي' : 'الشهري'}</div>
+          <div class="text-sm sm:text-base font-extrabold text-rose-900 tabular-nums">${subPending} ج.م</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-center">
+          <div class="text-[11px] font-bold text-amber-800">عليهم فلوس</div>
+          <div class="text-sm sm:text-base font-extrabold text-amber-950 tabular-nums">${subDebtors} لاعب</div>
+        </div>
+      `;
+
+      const filtered = subPlayers.filter(p => {
+        const pending = calcPlayerPending(p);
+        if (debtOnly && pending <= 0) return false;
+        if (q && !`${p.name} ${p.position}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 font-bold border border-slate-200">لا يوجد لاعبون مطابقون في هذا القسم.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const pending = calcPlayerPending(p);
+        const hasDebt = pending > 0;
+        const pct = getAttendancePercentage(p.id);
+
+        const alertBox = hasDebt
+          ? `<div class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-xl flex items-center justify-between">
+               <span>🚨 عليه متأخرات: ${pending} ج.م</span>
+               ${p.billingType === 'daily' ? `<span>(${p.unpaidSessions} حصة)</span>` : ''}
+             </div>`
+          : `<div class="text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl">
+               ✅ خالص الحساب
+             </div>`;
+
+        const payAction = p.billingType === 'daily'
+          ? `<button onclick="payDailySession('${p.id}')" class="bg-pitch-700 hover:bg-pitch-800 text-white text-xs px-3 py-1.5 rounded-xl font-extrabold">تسجيل دفع حصة</button>`
+          : `<button onclick="markMonthlyPaid('${p.id}')" class="bg-pitch-700 hover:bg-pitch-800 text-white text-xs px-3 py-1.5 rounded-xl font-extrabold">تسجيل دفع الشهر</button>`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${hasDebt ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'} p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(p.name)}</h4>
+                <p class="text-xs text-slate-500 font-bold">المركز: ${escapeHtml(p.position)} • السن: ${p.age} • حضور: ${pct}%</p>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl ${p.billingType === 'daily' ? 'bg-amber-100 text-amber-900' : 'bg-blue-50 text-blue-800'}">
+                ${p.billingType === 'daily' ? `يومي (${p.amount} ج.م)` : `شهري (${p.amount} ج.م)`}
+              </span>
+            </div>
+
+            ${alertBox}
+
+            <div class="text-xs text-slate-600 flex items-center justify-between font-bold">
+              <span>المحصّل: ${(p.collectedTotal || 0)} ج.م</span>
+              <span>آخر دفع: ${p.lastPaymentDate || '—'}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              ${payAction}
+              <div class="flex items-center gap-1.5">
+                <button onclick="openPlayerModal('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">تعديل</button>
+                <button onclick="deletePlayer('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-bold text-rose-700">حذف</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPlayerModal(id = null) {
+      document.getElementById('playerModal').classList.remove('hidden');
+      if (id) {
+        const p = state.players.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('playerModalTitle').textContent = 'تعديل لاعب';
+        document.getElementById('plId').value = p.id;
+        document.getElementById('plName').value = p.name;
+        document.getElementById('plPosition').value = p.position;
+        document.getElementById('plAge').value = p.age;
+        document.getElementById('plBillingType').value = p.billingType;
+        document.getElementById('plAmount').value = p.amount;
+        document.getElementById('plMonthlyStatus').value = p.monthlyStatus || 'unpaid';
+      } else {
+        document.getElementById('playerModalTitle').textContent = 'إضافة لاعب';
+        document.getElementById('plId').value = '';
+        document.getElementById('plName').value = '';
+        document.getElementById('plPosition').value = '';
+        document.getElementById('plAge').value = 12;
+        document.getElementById('plBillingType').value = 'monthly';
+        document.getElementById('plAmount').value = 400;
+        document.getElementById('plMonthlyStatus').value = 'unpaid';
+      }
+      toggleBillingFields();
+    }
+
+    function toggleBillingFields() {
+      const type = document.getElementById('plBillingType').value;
+      document.getElementById('plAmountLabel').textContent =
+        type === 'daily' ? 'قيمة الحصة اليومية (ج.م)' : 'قيمة الاشتراك الشهري (ج.م)';
+      document.getElementById('monthlyStatusBox').classList.toggle('hidden', type === 'daily');
+    }
+
+    function savePlayer(e) {
+      e.preventDefault();
+      pushUndo('تم حفظ بيانات اللاعب');
+      const id = document.getElementById('plId').value;
+      const billingType = document.getElementById('plBillingType').value;
+      const amount = Number(document.getElementById('plAmount').value) || 0;
+      const monthlyStatus = document.getElementById('plMonthlyStatus').value;
+
+      const payload = {
+        name: document.getElementById('plName').value.trim(),
+        position: document.getElementById('plPosition').value.trim(),
+        age: Number(document.getElementById('plAge').value) || 12,
+        billingType,
+        amount,
+        monthlyStatus
+      };
+
+      if (id) {
+        const idx = state.players.findIndex(x => x.id === id);
+        if (idx !== -1) state.players[idx] = { ...state.players[idx], ...payload };
+      } else {
+        state.players.unshift({
+          id: 'pl-' + Date.now(),
+          ...payload,
+          lastPaymentDate: monthlyStatus === 'paid' ? '2026-12-19' : null,
+          unpaidSessions: 0,
+          paidSessions: 0,
+          collectedTotal: monthlyStatus === 'paid' ? amount : 0
+        });
+      }
+      saveState();
+      closeModal('playerModal');
+      renderAll();
+    }
+
+    function markMonthlyPaid(id) {
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      pushUndo(`تم تسجيل دفع شهر 12 لـ ${p.name}`);
+      const remaining = calcPlayerPending(p);
+      p.monthlyStatus = 'paid';
+      p.collectedTotal = (p.collectedTotal || 0) + remaining;
+      p.lastPaymentDate = '2026-12-19';
+      saveState();
+      renderAll();
+    }
+
+    function payDailySession(id) {
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      pushUndo(`تم تسجيل دفع حصة لـ ${p.name}`);
+      if ((p.unpaidSessions || 0) > 0) {
+        p.unpaidSessions -= 1;
+        p.paidSessions = (p.paidSessions || 0) + 1;
+        p.collectedTotal = (p.collectedTotal || 0) + (p.amount || 0);
+        p.lastPaymentDate = '2026-12-19';
+      } else {
+        p.collectedTotal = (p.collectedTotal || 0) + (p.amount || 0);
+        p.lastPaymentDate = '2026-12-19';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function deletePlayer(id) {
+      pushUndo('تم حذف اللاعب');
+      state.players = state.players.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // BACKUP & RESTORE
+    function openBackupModal() {
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function exportJSON() {
+      state.lastBackupAt = Date.now();
+      saveState();
+      renderSummary();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, 'coach-dec-backup.json');
+      showToast('تم تصدير النسخة الاحتياطية JSON', false);
+    }
+
+    function exportCSV() {
+      const headers = ['الاسم', 'المركز', 'السن', 'النظام', 'القيمة', 'المحصّل', 'المتبقي'];
+      const rows = state.players.map(p => [
+        p.name,
+        p.position,
+        p.age,
+        p.billingType === 'daily' ? 'يومي' : 'شهري',
+        p.amount,
+        p.collectedTotal || 0,
+        calcPlayerPending(p)
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), 'players-dec.csv');
+      showToast('تم تصدير ملف CSV', false);
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.players) || !Array.isArray(parsed.exercises)) {
+            showToast('ملف غير صالح', false);
+            return;
+          }
+          pushUndo('تم استيراد نسخة احتياطية');
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+        } catch (err) {
+          showToast('خطأ أثناء قراءة الملف', false);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      pushUndo('تمت إعادة ضبط البيانات');
+      state = defaultState();
+      saveState();
+      renderAll();
+      closeModal('backupModal');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // TRAINING MATCHES & 11v11 LINEUP RATINGS
+    // ==========================================
+    function createEmptyLineup(prefix) {
+      return Array.from({ length: 11 }, (_, i) => ({
+        num: i + 1,
+        name: `${prefix} ${i + 1}`,
+        rating: ''
+      }));
+    }
+
+    function renderMatches() {
+      const list = document.getElementById('matchesList');
+      if (!list) return;
+      const matches = Array.isArray(state.matches) ? state.matches : [];
+      if (!matches.length) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 font-bold border border-slate-200">لا توجد مباريات مسجلة بعد. اضغط «+ إضافة مباراة» لتسجيل أول مباراة.</div>`;
+        return;
+      }
+      list.innerHTML = matches.map(m => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(m.title)}</h4>
+              <p class="text-xs text-slate-500 font-bold">📅 ${escapeHtml(m.date || '—')}</p>
+            </div>
+            <div class="text-sm font-extrabold bg-slate-900 text-white px-3 py-1 rounded-xl tabular-nums">
+              ${Number(m.scoreA) || 0} - ${Number(m.scoreB) || 0}
+            </div>
+          </div>
+          ${m.boardImage ? `<div class="rounded-xl overflow-hidden border border-emerald-300 bg-emerald-800"><img src="${m.boardImage}" alt="ملعب المباراة" class="w-full h-36 object-cover" /></div>` : ''}
+          <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+            <span class="text-blue-700">🔵 ${escapeHtml(m.teamAName || 'الفريق الأزرق')} (11)</span>
+            <span class="text-rose-700">🔴 ${escapeHtml(m.teamBName || 'الفريق الأحمر')} (11)</span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+            <button onclick="openMatchModal('${m.id}')" class="text-xs px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 font-extrabold text-blue-700">فتح / تقييم اللاعبين</button>
+            <button onclick="deleteMatch('${m.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-bold text-rose-700">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openMatchModal(id = null) {
+      document.getElementById('matchModal').classList.remove('hidden');
+      const matches = Array.isArray(state.matches) ? state.matches : [];
+      if (id) {
+        const m = matches.find(x => x.id === id);
+        if (!m) return;
+        document.getElementById('matchModalTitle').textContent = 'تعديل وتقييم المباراة';
+        document.getElementById('mtId').value = m.id;
+        document.getElementById('mtTitle').value = m.title || '';
+        document.getElementById('mtDate').value = m.date || '2026-12-19';
+        document.getElementById('mtScoreA').value = m.scoreA ?? 0;
+        document.getElementById('mtScoreB').value = m.scoreB ?? 0;
+        document.getElementById('mtTeamAName').value = m.teamAName || 'الفريق الأزرق';
+        document.getElementById('mtTeamBName').value = m.teamBName || 'الفريق الأحمر';
+        document.getElementById('mtNotes').value = m.notes || '';
+        tempLineupA = Array.isArray(m.lineupA) ? JSON.parse(JSON.stringify(m.lineupA)) : createEmptyLineup('لاعب أزرق');
+        tempLineupB = Array.isArray(m.lineupB) ? JSON.parse(JSON.stringify(m.lineupB)) : createEmptyLineup('لاعب أحمر');
+        mtItems = Array.isArray(m.boardData?.items) ? JSON.parse(JSON.stringify(m.boardData.items)) : [];
+        mtLines = Array.isArray(m.boardData?.lines) ? JSON.parse(JSON.stringify(m.boardData.lines)) : [];
+      } else {
+        document.getElementById('matchModalTitle').textContent = 'إضافة مباراة تدريبية';
+        document.getElementById('mtId').value = '';
+        document.getElementById('mtTitle').value = `مباراة تدريبية #${matches.length + 1}`;
+        document.getElementById('mtDate').value = '2026-12-19';
+        document.getElementById('mtScoreA').value = 0;
+        document.getElementById('mtScoreB').value = 0;
+        document.getElementById('mtTeamAName').value = 'الفريق الأزرق';
+        document.getElementById('mtTeamBName').value = 'الفريق الأحمر';
+        document.getElementById('mtNotes').value = '';
+        tempLineupA = createEmptyLineup('لاعب أزرق');
+        tempLineupB = createEmptyLineup('لاعب أحمر');
+        mtItems = [];
+        mtLines = [];
+      }
+      renderMatchLineups();
+      setTimeout(() => initMatchBoard(), 50);
+    }
+
+    function renderMatchLineups() {
+      const renderTeam = (elId, lineup, teamKey) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = lineup.map((p, idx) => `
+          <div class="flex items-center gap-1.5 bg-white rounded-xl border border-slate-200 p-1.5">
+            <span class="w-6 h-6 rounded-lg ${teamKey === 'A' ? 'bg-blue-600' : 'bg-rose-600'} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${p.num}</span>
+            <input type="text" value="${escapeHtml(p.name)}" onchange="updateMatchPlayer('${teamKey}', ${idx}, 'name', this.value)" placeholder="اسم اللاعب" class="flex-1 min-w-0 text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-pitch-600" />
+            <select onchange="updateMatchPlayer('${teamKey}', ${idx}, 'rating', this.value)" class="text-xs font-bold border border-slate-200 rounded-lg px-1.5 py-1 bg-slate-50">
+              <option value="" ${p.rating === '' ? 'selected' : ''}>التقييم</option>
+              <option value="ممتاز" ${p.rating === 'ممتاز' ? 'selected' : ''}>⭐ ممتاز</option>
+              <option value="جيد جدًا" ${p.rating === 'جيد جدًا' ? 'selected' : ''}>👍 جيد جدًا</option>
+              <option value="جيد" ${p.rating === 'جيد' ? 'selected' : ''}>جيد</option>
+              <option value="يحتاج تطوير" ${p.rating === 'يحتاج تطوير' ? 'selected' : ''}>⚠️ يحتاج تطوير</option>
+            </select>
+          </div>
+        `).join('');
+      };
+      renderTeam('mtLineupA', tempLineupA, 'A');
+      renderTeam('mtLineupB', tempLineupB, 'B');
+    }
+
+    function updateMatchPlayer(teamKey, idx, field, val) {
+      const arr = teamKey === 'A' ? tempLineupA : tempLineupB;
+      if (arr[idx]) arr[idx][field] = val;
+    }
+
+    function loadDefaultMatchFormation() {
+      mtItems = [
+        // Team A (Blue) - left half
+        { type: 'blue', x: 0.08, y: 0.50 },
+        { type: 'blue', x: 0.18, y: 0.20 }, { type: 'blue', x: 0.18, y: 0.40 }, { type: 'blue', x: 0.18, y: 0.60 }, { type: 'blue', x: 0.18, y: 0.80 },
+        { type: 'blue', x: 0.30, y: 0.28 }, { type: 'blue', x: 0.30, y: 0.50 }, { type: 'blue', x: 0.30, y: 0.72 },
+        { type: 'blue', x: 0.42, y: 0.25 }, { type: 'blue', x: 0.44, y: 0.50 }, { type: 'blue', x: 0.42, y: 0.75 },
+        // Team B (Red) - right half
+        { type: 'red', x: 0.92, y: 0.50 },
+        { type: 'red', x: 0.82, y: 0.20 }, { type: 'red', x: 0.82, y: 0.40 }, { type: 'red', x: 0.82, y: 0.60 }, { type: 'red', x: 0.82, y: 0.80 },
+        { type: 'red', x: 0.70, y: 0.28 }, { type: 'red', x: 0.70, y: 0.50 }, { type: 'red', x: 0.70, y: 0.72 },
+        { type: 'red', x: 0.58, y: 0.25 }, { type: 'red', x: 0.56, y: 0.50 }, { type: 'red', x: 0.58, y: 0.75 },
+        { type: 'ball', x: 0.50, y: 0.50 }
+      ];
+      mtLines = [];
+      drawMatchBoard();
+    }
+
+    function setMatchBoardTool(tool) {
+      mtTool = tool;
+      document.querySelectorAll('.mt-tool-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-emerald-700');
+      });
+      const active = document.getElementById('mtTool-' + tool);
+      if (active) active.classList.add('ring-2', 'ring-offset-1', 'ring-emerald-700');
+    }
+
+    function clearMatchBoard() {
+      mtItems = [];
+      mtLines = [];
+      drawMatchBoard();
+    }
+
+    function initMatchBoard() {
+      const canvas = document.getElementById('matchCanvas');
+      if (!canvas) return;
+      setMatchBoardTool('move');
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          drawMatchBoard();
+        }
+      };
+      resize();
+
+      if (!mtCanvasInitialized) {
+        mtCanvasInitialized = true;
+        window.addEventListener('resize', resize);
+        const getPos = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: (cx - rect.left) / rect.width, y: (cy - rect.top) / rect.height };
+        };
+        const onDown = (e) => {
+          e.preventDefault();
+          const pos = getPos(e);
+          if (mtTool === 'move') {
+            let best = -1, dist = 0.06;
+            mtItems.forEach((it, i) => {
+              const d = Math.hypot(it.x - pos.x, it.y - pos.y);
+              if (d < dist) { dist = d; best = i; }
+            });
+            mtDraggingIdx = best;
+          } else if (mtTool === 'arrow') {
+            mtDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+            drawMatchBoard();
+          } else {
+            mtItems.push({ type: mtTool, x: pos.x, y: pos.y });
+            drawMatchBoard();
+          }
+        };
+        const onMove = (e) => {
+          if (mtDraggingIdx === -1 && !mtDrawingLine) return;
+          e.preventDefault();
+          const pos = getPos(e);
+          const x = Math.max(0.03, Math.min(0.97, pos.x));
+          const y = Math.max(0.04, Math.min(0.96, pos.y));
+          if (mtDraggingIdx !== -1) {
+            mtItems[mtDraggingIdx].x = x;
+            mtItems[mtDraggingIdx].y = y;
+            drawMatchBoard();
+          } else if (mtDrawingLine) {
+            mtDrawingLine.x2 = x;
+            mtDrawingLine.y2 = y;
+            drawMatchBoard();
+          }
+        };
+        const onUp = () => {
+          if (mtDrawingLine) {
+            if (Math.hypot(mtDrawingLine.x2 - mtDrawingLine.x1, mtDrawingLine.y2 - mtDrawingLine.y1) > 0.03) {
+              mtLines.push(mtDrawingLine);
+            }
+            mtDrawingLine = null;
+            drawMatchBoard();
+          }
+          mtDraggingIdx = -1;
+        };
+        canvas.addEventListener('mousedown', onDown);
+        canvas.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        canvas.addEventListener('touchstart', onDown, { passive: false });
+        canvas.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onUp);
+      }
+    }
+
+    function drawMatchBoard() {
+      const canvas = document.getElementById('matchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      if (!w || !h) return;
+
+      const stripes = 8;
+      for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#15803d' : '#16a34a';
+        ctx.fillRect((w / stripes) * i, 0, w / stripes + 1, h);
+      }
+      const pad = 12;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.beginPath(); ctx.moveTo(w / 2, pad); ctx.lineTo(w / 2, h - pad); ctx.stroke();
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.14, 0, Math.PI * 2); ctx.stroke();
+      const bw = w * 0.14, bh = h * 0.44;
+      ctx.strokeRect(pad, (h - bh) / 2, bw, bh);
+      ctx.strokeRect(w - pad - bw, (h - bh) / 2, bw, bh);
+
+      mtLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047'));
+      if (mtDrawingLine) drawArrowOnCtx(ctx, mtDrawingLine.x1 * w, mtDrawingLine.y1 * h, mtDrawingLine.x2 * w, mtDrawingLine.y2 * h, '#fde047');
+
+      mtItems.forEach(it => {
+        const x = it.x * w, y = it.y * h;
+        ctx.save();
+        if (it.type === 'blue' || it.type === 'red') {
+          ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = it.type === 'blue' ? '#2563eb' : '#e11d48';
+          ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+        } else if (it.type === 'ball') {
+          ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    function saveMatch(e) {
+      e.preventDefault();
+      if (!Array.isArray(state.matches)) state.matches = [];
+      pushUndo('تم حفظ المباراة');
+      const id = document.getElementById('mtId').value;
+      const canvas = document.getElementById('matchCanvas');
+      const boardImage = (mtItems.length || mtLines.length) && canvas ? canvas.toDataURL('image/png') : null;
+      const payload = {
+        title: document.getElementById('mtTitle').value.trim(),
+        date: document.getElementById('mtDate').value,
+        scoreA: Number(document.getElementById('mtScoreA').value) || 0,
+        scoreB: Number(document.getElementById('mtScoreB').value) || 0,
+        teamAName: document.getElementById('mtTeamAName').value.trim() || 'الفريق الأزرق',
+        teamBName: document.getElementById('mtTeamBName').value.trim() || 'الفريق الأحمر',
+        notes: document.getElementById('mtNotes').value.trim(),
+        lineupA: JSON.parse(JSON.stringify(tempLineupA)),
+        lineupB: JSON.parse(JSON.stringify(tempLineupB)),
+        boardData: { items: JSON.parse(JSON.stringify(mtItems)), lines: JSON.parse(JSON.stringify(mtLines)) },
+        boardImage
+      };
+      if (id) {
+        const idx = state.matches.findIndex(x => x.id === id);
+        if (idx !== -1) state.matches[idx] = { ...state.matches[idx], ...payload };
+      } else {
+        state.matches.unshift({ id: 'mt-' + Date.now(), ...payload });
+      }
+      saveState();
+      closeModal('matchModal');
+      renderMatches();
+    }
+
+    function deleteMatch(id) {
+      if (!Array.isArray(state.matches)) return;
+      pushUndo('تم حذف المباراة');
+      state.matches = state.matches.filter(m => m.id !== id);
+      saveState();
+      renderMatches();
+    }
+
+    function renderAll() {
+      updateCloudBadge();
+      renderSummary();
+      renderExercises();
+      renderAttendance();
+      renderPlayers();
+      renderMatches();
+      renderFieldSession();
+      updateTimerDisplay();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      if (cloudConfig.url) {
+        pullFromCloud();
+      }
+    });
+  </script>
+</body>
+</html>
