@@ -100,6 +100,9 @@
         <button onclick="openBackupModal()" class="text-xs sm:text-sm bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl font-bold transition">
           💾 نسخ احتياطي
         </button>
+        <button onclick="copyWhatsAppSummary()" class="text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-2 rounded-xl font-extrabold shadow transition">
+          📲 فاتورة واتساب
+        </button>
         <button onclick="toggleFieldMode()" class="text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl font-extrabold shadow transition">
           🏟️ وضع الملعب
         </button>
@@ -115,11 +118,6 @@
         <div class="flex items-center gap-2">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-pitch-600"></span>
           <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">ملخص شهر 12 (ديسمبر)</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="copyWhatsAppSummary()" class="text-xs sm:text-sm bg-pitch-50 hover:bg-pitch-100 text-pitch-800 border border-pitch-200 px-3 py-1.5 rounded-xl font-bold transition">
-            📋 نسخ ملخص واتساب
-          </button>
         </div>
       </div>
 
@@ -143,7 +141,7 @@
     </section>
 
     <!-- Navigation Tabs -->
-    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
       <button id="tabBtn-exercises" onclick="switchTab('exercises')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition bg-pitch-700 text-white shadow">
         📅 التدريبات اليومية
       </button>
@@ -155,6 +153,12 @@
       </button>
       <button id="tabBtn-matches" onclick="switchTab('matches')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
         🏟️ المباريات
+      </button>
+      <button id="tabBtn-matchlist" onclick="switchTab('matchlist')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
+        📝 قائمة المباراة
+      </button>
+      <button id="tabBtn-tournaments" onclick="switchTab('tournaments')" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100">
+        🏆 البطولات
       </button>
     </nav>
 
@@ -276,6 +280,112 @@
       </div>
 
       <div id="matchesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 5: MATCH LIST (SQUAD SELECTION & WHATSAPP TABLE) -->
+    <section id="tab-matchlist" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">📝 قائمة المباراة (اختيار اللاعبين)</h3>
+            <p class="text-xs text-slate-500">اختر اللاعبين المشاركين في مباراة الغد وشارك القائمة على هيئة جدول منسق لجروب الواتساب.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mlSelectedCount" class="text-xs bg-pitch-100 text-pitch-800 px-3 py-1.5 rounded-xl font-extrabold">المختارون: 0 لاعب</span>
+            <button onclick="openMatchListShareModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+              📲 مشاركة قائمة اللاعبين واتساب
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="mlTitle" type="text" value="قائمة مباراة الغد" placeholder="عنوان المباراة" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+          <input id="mlDate" type="date" value="2026-12-20" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+          <input id="mlTime" type="text" value="الساعة 4:00 عصرًا" placeholder="موعد التجمع / الملعب" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="mlSearch" oninput="renderMatchList()" type="text" placeholder="ابحث عن لاعب بالاسم أو المركز..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pitch-600" />
+          <button onclick="selectAllMatchList()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl font-bold">تحديد الكل</button>
+          <button onclick="clearMatchList()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-2 rounded-xl font-bold">إلغاء التحديد</button>
+        </div>
+      </div>
+
+      <div id="matchListPlayers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 6: TOURNAMENTS (RANDOM 6v6 TEAM GENERATOR) -->
+    <section id="tab-tournaments" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">🏆 البطولات والدورات العشوائية (6 × 6)</h3>
+            <p class="text-xs text-slate-500">اختر اللاعبين المشاركين وسيقوم البرنامج بتقسيمهم عشوائيًا إلى فرق خماسية (5 لاعبين + حارس = 6 لكل فريق).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="generateRandomTournament()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+              🎲 تقسيم الفرق عشوائيًا
+            </button>
+            <button onclick="shareTournamentWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+              📲 مشاركة البطولة
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 items-center">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-slate-700 whitespace-nowrap">النظام:</label>
+            <select id="tnFormat" onchange="renderTournamentResults()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-extrabold bg-white">
+              <option value="league">⚽ دوري (الكل × الكل)</option>
+              <option value="cup">🏆 كأس (خروج المغلوب)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-slate-700 whitespace-nowrap">عدد الفرق:</label>
+            <input id="tnNumTeams" type="number" min="2" max="12" value="2" class="w-20 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-extrabold text-center" />
+            <span class="text-[11px] font-bold text-slate-500">(تلقائي)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-slate-700 whitespace-nowrap">حجم الفريق:</label>
+            <input id="tnTeamSize" type="number" min="2" max="11" value="6" class="w-20 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-extrabold text-center" />
+            <span class="text-[11px] font-bold text-slate-500">(اختياري)</span>
+          </div>
+          <div class="text-xs font-extrabold text-pitch-800 bg-pitch-50 border border-pitch-200 px-3 py-2 rounded-xl text-center">
+            اللاعبون المختارون: <span id="tnSelectedCount">0</span> لاعب
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <button onclick="selectAllTournamentPlayers()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl font-bold">تحديد الكل</button>
+            <button onclick="clearTournamentPlayers()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-2 rounded-xl font-bold">مسح</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Players checklist for tournament -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+        <div class="font-extrabold text-xs text-slate-700">اختر اللاعبين المشاركين في البطولة:</div>
+        <div id="tnPlayersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Optional Tournament Rules & Prizes -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-800">📜 قوانين وجوائز البطولة (اختياري)</div>
+          <span class="text-[11px] font-bold text-slate-500">تظهر في الجدول والمشاركة عند تعبئتها فقط</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">⚖️ قوانين البطولة (طرد، تحكيم، وقت...)</label>
+            <textarea id="tnRules" rows="3" placeholder="مثال: الكارت الأحمر إيقاف مباراة، مدة الشوط 10 دقائق، التحكيم نهائي..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">🏅 الجوائز (الأول، الثاني، الثالث)</label>
+            <textarea id="tnPrizes" rows="3" placeholder="مثال: الأول: كأس + ميداليات، الثاني: ميداليات، الثالث: شهادة تقدير..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Teams & Fixtures -->
+      <div id="tnTeamsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="tnFixturesContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5"></div>
     </section>
 
   </main>
@@ -418,7 +528,8 @@
             <button type="button" id="tbTool-red" onclick="setTacticalTool('red')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-rose-700 border border-rose-200">🔴 خصم</button>
             <button type="button" id="tbTool-cone" onclick="setTacticalTool('cone')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-orange-700 border border-orange-200">🔺 قمع</button>
             <button type="button" id="tbTool-ball" onclick="setTacticalTool('ball')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-800 border border-slate-300">⚽ كرة</button>
-            <button type="button" id="tbTool-arrow" onclick="setTacticalTool('arrow')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300">↗️ سهم</button>
+            <button type="button" id="tbTool-arrow" onclick="setTacticalTool('arrow')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300">↗️ سهم منقط (كرة)</button>
+            <button type="button" id="tbTool-solidArrow" onclick="setTacticalTool('solidArrow')" class="tb-tool-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-emerald-900 border border-emerald-300">➜ سهم متصل (لاعب)</button>
             <button type="button" onclick="undoTacticalBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300">↶ تراجع</button>
             <button type="button" onclick="clearTacticalBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-700 hover:bg-rose-200">🗑️ مسح</button>
           </div>
@@ -453,7 +564,12 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">المركز</label>
-            <input id="plPosition" required type="text" placeholder="مثال: وسط، جناح، دفاع" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <select id="plPosition" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold">
+              <option value="حراسة المرمى">🧤 حراسة المرمى</option>
+              <option value="الدفاع">🛡️ الدفاع</option>
+              <option value="الوسط">⚙️ الوسط</option>
+              <option value="الهجوم">⚡ الهجوم</option>
+            </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">السن</label>
@@ -566,8 +682,10 @@
               <button type="button" onclick="setMatchBoardTool('blue')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-blue-700 border border-blue-200" id="mtTool-blue">🔵 لاعب أزرق</button>
               <button type="button" onclick="setMatchBoardTool('red')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-rose-700 border border-rose-200" id="mtTool-red">🔴 لاعب أحمر</button>
               <button type="button" onclick="setMatchBoardTool('ball')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-800 border border-slate-300" id="mtTool-ball">⚽ كرة</button>
-              <button type="button" onclick="setMatchBoardTool('arrow')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300" id="mtTool-arrow">↗️ سهم</button>
-              <button type="button" onclick="loadDefaultMatchFormation()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300">⚡ توزيع 11 × 11</button>
+              <button type="button" onclick="setMatchBoardTool('arrow')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-amber-800 border border-amber-300" id="mtTool-arrow">↗️ سهم منقط (كرة)</button>
+              <button type="button" onclick="setMatchBoardTool('solidArrow')" class="mt-tool-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-emerald-900 border border-emerald-300" id="mtTool-solidArrow">➜ سهم متصل (لاعب)</button>
+              <button type="button" onclick="loadDefaultMatchFormation(5)" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-400 text-slate-950 hover:bg-sky-300">⚡ توزيع 5 × 5 (خماسي)</button>
+              <button type="button" onclick="loadDefaultMatchFormation(11)" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300">⚡ توزيع 11 × 11</button>
               <button type="button" onclick="clearMatchBoard()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-100 text-rose-700 hover:bg-rose-200">🗑️ مسح</button>
             </div>
           </div>
@@ -577,14 +695,14 @@
           </div>
         </div>
 
-        <!-- 11 Players per Team -->
+        <!-- Players per Team (11v11 or 5v5) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-3 space-y-2">
-            <div class="font-extrabold text-xs text-blue-900">🔵 تشكيلة الفريق الأول (11 لاعبًا)</div>
+            <div id="mtLineupATitle" class="font-extrabold text-xs text-blue-900">🔵 تشكيلة الفريق الأول (11 لاعبًا)</div>
             <div id="mtLineupA" class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5"></div>
           </div>
           <div class="rounded-2xl border border-rose-200 bg-rose-50/60 p-3 space-y-2">
-            <div class="font-extrabold text-xs text-rose-900">🔴 تشكيلة الفريق الثاني (11 لاعبًا)</div>
+            <div id="mtLineupBTitle" class="font-extrabold text-xs text-rose-900">🔴 تشكيلة الفريق الثاني (11 لاعبًا)</div>
             <div id="mtLineupB" class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5"></div>
           </div>
         </div>
@@ -615,8 +733,6 @@
       <div class="space-y-2">
         <label class="block text-xs font-bold text-slate-700">رابط Google Apps Script Web App</label>
         <input id="cloudWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold" />
-        <label class="block text-xs font-bold text-slate-700 pt-1">مرحلة الاستيراد التلقائي من شيت التسجيل</label>
-        <input id="cloudStageFilter" type="text" value="الأشبال" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold" />
         <label class="flex items-center gap-2 text-xs font-bold text-slate-700 pt-1">
           <input id="cloudAutoSync" type="checkbox" class="rounded" />
           مزامنة تلقائية عند حفظ أي تعديل
@@ -637,6 +753,87 @@
     </div>
   </div>
 
+  <!-- INVOICE REPORT MODAL (TABLE VIEW FOR BOARD / WHATSAPP) -->
+  <div id="invoiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">🧾 فاتورة وتقرير الاشتراكات — Stars Academy</h3>
+          <p class="text-xs text-slate-500 font-bold">جدول منسق لمجلس الإدارة (الشهري واليومي)</p>
+        </div>
+        <button onclick="closeModal('invoiceModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="shareInvoiceImage()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📲 مشاركة الفاتورة كصورة (واتساب)
+        </button>
+        <button onclick="printInvoicePDF()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📄 حفظ / طباعة كـ PDF
+        </button>
+        <button onclick="sendWhatsAppTextReport()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          💬 إرسال النص عبر واتساب
+        </button>
+      </div>
+
+      <div id="invoicePreviewContainer" class="border border-slate-200 rounded-2xl overflow-hidden bg-white"></div>
+    </div>
+  </div>
+
+  <!-- MATCH LIST TABLE PREVIEW MODAL -->
+  <div id="matchListModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">📝 قائمة المباراة — Stars Academy</h3>
+          <p class="text-xs text-slate-500 font-bold">شارك القائمة على جروب الواتساب كصورة أو PDF أو نص.</p>
+        </div>
+        <button onclick="closeModal('matchListModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="shareMatchListImage()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📲 مشاركة القائمة كصورة (واتساب)
+        </button>
+        <button onclick="printMatchListPDF()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📄 حفظ / طباعة كـ PDF
+        </button>
+        <button onclick="sendMatchListWhatsAppText()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          💬 إرسال النص عبر واتساب
+        </button>
+      </div>
+
+      <div id="matchListPreviewContainer" class="border border-slate-200 rounded-2xl overflow-hidden bg-white"></div>
+    </div>
+  </div>
+
+  <!-- TOURNAMENT TABLE PREVIEW MODAL -->
+  <div id="tournamentModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">🏆 جدول البطولة والمواجهات — Stars Academy</h3>
+          <p class="text-xs text-slate-500 font-bold">كل فريق بأسماء لاعبيه وجدول مباريات الدورة أسفل الفرق.</p>
+        </div>
+        <button onclick="closeModal('tournamentModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="shareTournamentImage()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📲 مشاركة البطولة كصورة (واتساب)
+        </button>
+        <button onclick="printTournamentPDF()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          📄 حفظ / طباعة كـ PDF
+        </button>
+        <button onclick="sendTournamentWhatsAppText()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow transition">
+          💬 إرسال النص عبر واتساب
+        </button>
+      </div>
+
+      <div id="tournamentPreviewContainer" class="border border-slate-200 rounded-2xl overflow-hidden bg-white"></div>
+    </div>
+  </div>
+
   <!-- UNDO / TOAST BAR -->
   <div id="toastBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-4 text-sm font-bold border border-white/15">
     <span id="toastText">تم التحديث</span>
@@ -650,493 +847,135 @@
     const CLOUD_CONFIG_KEY = 'stars_academy_cloud_v1';
     const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycby6q7MatP-dyTaDYiznz-EsRpEEbNTQd6MSHvlR09gfSYpH8IArD75jG2JxYNVMPn_0mQ/exec';
     let cloudConfig = loadCloudConfig();
-    let state = loadState();
-    let undoStack = null;
-    let toastTimer = null;
-    let favOnly = false;
-    let debtOnly = false;
-    let attendanceSubTab = 'monthly'; // 'monthly' | 'daily'
-    let paymentsSubTab = 'monthly';   // 'monthly' | 'daily'
-    let activeSessionId = null;
-    let tempExerciseImages = [];
-    let tempTacticalData = null;
 
-    // Tactical board state
-    let tbTool = 'move';
-    let tbItems = [];
-    let tbLines = [];
-    let tbHistory = [];
-    let tbDraggingIdx = -1;
-    let tbDrawingLine = null;
-    let tbCanvasInitialized = false;
-
-    // Match board state
-    let mtTool = 'move';
-    let mtItems = [];
-    let mtLines = [];
-    let mtDraggingIdx = -1;
-    let mtDrawingLine = null;
-    let mtCanvasInitialized = false;
-    let tempLineupA = [];
-    let tempLineupB = [];
-
-    // Timer state
-    let timerSeconds = 300;
-    let timerInterval = null;
+    const DAYS_OF_WEEK = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
 
     function defaultState() {
+      const sampleExercises = Array.from({ length: 15 }, (_, idx) => {
+        const num = idx + 1;
+        const day = DAYS_OF_WEEK[idx % DAYS_OF_WEEK.length];
+        return {
+          id: 'ex-sample-' + num,
+          name: `تمرين رقم ${num}`,
+          day,
+          physical: {
+            duration: 20,
+            tools: 'أقماع، سلالم أرضية، حواجز قصيرة',
+            details: `إحماء حركي ثم سرعات استجابة وتغيير اتجاه لوحدة يوم ${day} رقم ${num}.`
+          },
+          tactical: {
+            duration: 25,
+            tools: 'كور، سترات، مرمى صغير',
+            details: `استلام تحت ضغط، تمرير بيني، وإنهاء هجمات في الثلث الأخير لتمرين رقم ${num}.`
+          },
+          discipline: {
+            duration: 15,
+            tools: 'صافرة، لوحة تنظيم',
+            details: `الالتزام بالارتداد الدفاعي السريع، التواصل الصوتي، واحترام قرارات التحكيم.`
+          },
+          notes: 'إطالات خفيفة في الختام ومراجعة الأخطاء الفردية.',
+          images: [],
+          tacticalData: { items: [], lines: [] },
+          tacticalImage: null,
+          favorite: num <= 3,
+          rating: null
+        };
+      });
+
       return {
-        lastBackupAt: null,
-        sessionIds: ['ex-1'],
-        exercises: [
-          {
-            id: 'ex-1',
-            name: 'تمرين رقم 1 — بناء الهجمة والضغط',
-            day: 'السبت',
-            physical: {
-              duration: 20,
-              tools: 'أقماع، سلالم رشاقة',
-              details: 'جري متدرج السرعة + رشاقة وتغيير اتجاه مع فواصل راحة قصيرة.'
-            },
-            tactical: {
-              duration: 25,
-              tools: 'كور، سترات، مرمى',
-              details: 'بناء الهجمة من الخلف تحت الضغط والتحول السريع للأطراف.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'أقماع تحديد',
-              details: 'الالتزام بالمراكز أثناء التحرك، التواصل الصوتي، وتنفيذ التعليمات فورًا.'
-            },
-            notes: 'إحماء 5 دقايق في البداية وإطالات خفيفة في الختام.',
-            favorite: true,
-            rating: 'passed'
-          },
-          {
-            id: 'ex-2',
-            name: 'تمرين رقم 2 — إنهاء الهجمات والعرضيات',
-            day: 'الأحد',
-            physical: {
-              duration: 15,
-              tools: 'أقماع، كرتان',
-              details: 'قوة انفجارية قصيرة وسبرينتات 10–15 متر.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'مرمى، أقماع، كور',
-              details: 'إنهاء الهجمة من العرضيات والتسديد من خارج المنطقة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'سترات',
-              details: 'التركيز في الطابور، احترام وقت التمرين، والالتزام بالقرار الأول.'
-            },
-            notes: 'التركيز على جودة اللمسة الأخيرة.',
-            favorite: true,
-            rating: 'retry'
-          },
-          {
-            id: 'ex-3',
-            name: 'تمرين رقم 3 — روندو وتحولات سريعة',
-            day: 'الاثنين',
-            physical: {
-              duration: 20,
-              tools: 'حبال مقاومة خفيفة، أقماع',
-              details: 'تحمل سرعة مع تغييرات اتجاه متتالية.'
-            },
-            tactical: {
-              duration: 25,
-              tools: 'كور، سترات',
-              details: 'روندو 4 ضد 2 ثم تقسيمة مصغرة للضغط العالي.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'الهدوء عند فقدان الكرة والرجوع السريع للتغطية الدفاعية.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-4',
-            name: 'تمرين رقم 4 — التمرير تحت الضغط',
-            day: 'الثلاثاء',
-            physical: {
-              duration: 15,
-              tools: 'أقماع، حواجز منخفضة',
-              details: 'قفز مزدوج + انطلاقات قصيرة 12 متر.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، سترات',
-              details: 'تمريرات أرضية دقيقة من لمسة ولمستين في مساحات ضيقة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'عدم تأخير التمرير والطلب الواضح للكرة بالصوت.'
-            },
-            notes: 'تجنب التمريرات العشوائية في العمق.',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-5',
-            name: 'تمرين رقم 5 — التمركز الدفاعي والرقابة',
-            day: 'الأربعاء',
-            physical: {
-              duration: 20,
-              tools: 'أقماع',
-              details: 'مشي جانبي دفاعي + ارتداد سريع للخلف.'
-            },
-            tactical: {
-              duration: 25,
-              tools: 'سترات، مرمى صغير',
-              details: 'غلق زوايا التمرير وتأمين العمق أمام المهاجمين.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'الثبات في الخط الدفاعي وعدم كسر مصيدة التسلل.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-6',
-            name: 'تمرين رقم 6 — الهجمات المرتدة الخاطفة',
-            day: 'الخميس',
-            physical: {
-              duration: 15,
-              tools: 'أقماع، أعلام',
-              details: 'سباقات سرعة قصوى 20 متر مع راحة كاملة.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، مرمى',
-              details: 'انتقال من الدفاع للهجوم في 3 تمريرات مع استغلال المساحات.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'سترات',
-              details: 'الانضباط في الزيادة العددية دون ترك المساحة خلف الظهير.'
-            },
-            notes: 'مناسب للتحضير قبل مباراة نهاية الأسبوع.',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-7',
-            name: 'تمرين رقم 7 — الكرات الثابتة والتغطية',
-            day: 'الجمعة',
-            physical: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'إطالات ديناميكية وقفز عمودي لتقدير الكرات الهوائية.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، مرمى، دمى/أقماع',
-              details: 'ركلات ركنية وحرة هجومية ودفاعية مع توزيع المراقبة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'الالتزام الصارم بمكان كل لاعب قبل صافرة التنفيذ.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-8',
-            name: 'تمرين رقم 8 — الاستلام والتدوير',
-            day: 'السبت',
-            physical: {
-              duration: 15,
-              tools: 'سلالم رشاقة، أقماع',
-              details: 'توازن قدمي + دوران سريع 180 درجة.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، سترات',
-              details: 'الاستلام بالقدم البعيدة وتغيير اللعب من اليمين لليسار.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'فحص الملعب قبل وصول الكرة والالتزام بالمسافة.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-9',
-            name: 'تمرين رقم 9 — الضغط العالي الجماعي',
-            day: 'الأحد',
-            physical: {
-              duration: 20,
-              tools: 'أقماع',
-              details: 'تكرار ضغط قصير (5 ثوانٍ عمل / 15 ثانية راحة).'
-            },
-            tactical: {
-              duration: 25,
-              tools: 'سترات، كور',
-              details: 'توجيه الخصم للخط الجانبي ومصيدة الضغط المشترك.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'تحرك الخطوط معًا ككتلة واحدة دون فجوات.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-10',
-            name: 'تمرين رقم 10 — اللعب في المساحات الضيقة',
-            day: 'الاثنين',
-            physical: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'رشاقة قصيرة وتوقف سريع.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، مرمى صغير',
-              details: 'مباريات 5 ضد 5 بحد أقصى 3 لمسات للتسجيل.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'سترات',
-              details: 'الروح الرياضية وضبط النفس عند الاحتكاك.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-11',
-            name: 'تمرين رقم 11 — المراوغة 1 ضد 1 والاختراق',
-            day: 'الثلاثاء',
-            physical: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'خدع قدمية وتسارع مفاجئ بعد المراوغة.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، مرمى',
-              details: 'مواجهات 1 ضد 1 على الأجنحة والاختراق لداخل المنطقة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'سترات',
-              details: 'عدم المبالغة في الاستعراض وفقدان الكرة بلا داعي.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-12',
-            name: 'تمرين رقم 12 — التحمل الخاص بكرة القدم',
-            day: 'الأربعاء',
-            physical: {
-              duration: 25,
-              tools: 'أقماع، كور',
-              details: 'جري إيقاعي بالكرة وتناوب سرعات حول المربعات.'
-            },
-            tactical: {
-              duration: 20,
-              tools: 'كور، سترات',
-              details: 'حفظ الكرة تحت الإرهاق واتخاذ قرارات بسيطة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'الصبر الذهني وعدم التوتر في الدقائق الأخيرة.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-13',
-            name: 'تمرين رقم 13 — الترابط بين الوسط والهجوم',
-            day: 'الخميس',
-            physical: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'انطلاقات قطرية قصيرة.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، سترات، مرمى',
-              details: 'التمريرات البينية والثنائيات (1-2) لكسر التكتل.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'توقيت التحرك خلف المدافعين دون تسلل.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-14',
-            name: 'تمرين رقم 14 — التهديف من أنصاف الفرص',
-            day: 'الجمعة',
-            physical: {
-              duration: 15,
-              tools: 'أقماع',
-              details: 'توازن واتزان جسمي قبل التسديد.'
-            },
-            tactical: {
-              duration: 30,
-              tools: 'كور، مرمى، حراس',
-              details: 'تسديد مباشر بعد الاستلام من زوايا مختلفة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'التركيز على المرمى والهدوء أمام الحارس.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          },
-          {
-            id: 'ex-15',
-            name: 'تمرين رقم 15 — تقسيمة ختامية وتطبيق خططي',
-            day: 'السبت',
-            physical: {
-              duration: 10,
-              tools: 'أقماع',
-              details: 'إحماء خفيف وتنشيط عضلي.'
-            },
-            tactical: {
-              duration: 35,
-              tools: 'سترات، كور، مرمى',
-              details: 'تقسيمة كاملة بتطبيق خطة اللعب والمهام المحددة.'
-            },
-            discipline: {
-              duration: 15,
-              tools: 'بدون أدوات',
-              details: 'الالتزام بالخطة حتى الصافرة النهائية وتقييم الأداء.'
-            },
-            notes: '',
-            favorite: false,
-            rating: null
-          }
-        ],
+        exercises: sampleExercises,
         players: [
-          {
-            id: 'pl-1',
-            name: 'كريم حسن',
-            position: 'وسط',
-            age: 13,
-            billingType: 'monthly',
-            amount: 400,
-            monthlyStatus: 'paid',
-            lastPaymentDate: '2026-12-03',
-            unpaidSessions: 0,
-            paidSessions: 0,
-            collectedTotal: 400
-          },
-          {
-            id: 'pl-2',
-            name: 'يوسف محمود',
-            position: 'مهاجم',
-            age: 12,
-            billingType: 'monthly',
-            amount: 400,
-            monthlyStatus: 'unpaid',
-            lastPaymentDate: null,
-            unpaidSessions: 0,
-            paidSessions: 0,
-            collectedTotal: 0
-          },
-          {
-            id: 'pl-3',
-            name: 'عمر طارق',
-            position: 'جناح',
-            age: 14,
-            billingType: 'daily',
-            amount: 60,
-            monthlyStatus: 'paid',
-            lastPaymentDate: '2026-12-10',
-            unpaidSessions: 2,
-            paidSessions: 3,
-            collectedTotal: 180
-          },
-          {
-            id: 'pl-4',
-            name: 'آدم سامي',
-            position: 'مدافع',
-            age: 13,
-            billingType: 'monthly',
-            amount: 400,
-            monthlyStatus: 'partial',
-            lastPaymentDate: '2026-12-08',
-            unpaidSessions: 0,
-            paidSessions: 0,
-            collectedTotal: 200
-          }
+          { id: 'pl-1', name: 'كريم حسن', position: 'وسط', age: 13, billingType: 'monthly', amount: 400, monthlyStatus: 'paid', lastPaymentDate: '2026-12-05', unpaidSessions: 0, paidSessions: 0, collectedTotal: 400 },
+          { id: 'pl-2', name: 'ياسين محمود', position: 'مهاجم', age: 12, billingType: 'monthly', amount: 400, monthlyStatus: 'unpaid', lastPaymentDate: null, unpaidSessions: 0, paidSessions: 0, collectedTotal: 0 },
+          { id: 'pl-3', name: 'عمر طارق', position: 'مدافع', age: 14, billingType: 'daily', amount: 60, monthlyStatus: 'unpaid', lastPaymentDate: '2026-12-10', unpaidSessions: 2, paidSessions: 3, collectedTotal: 180 },
+          { id: 'pl-4', name: 'آدم شريف', position: 'جناح', age: 12, billingType: 'daily', amount: 60, monthlyStatus: 'unpaid', lastPaymentDate: null, unpaidSessions: 1, paidSessions: 0, collectedTotal: 0 }
         ],
         attendance: {
-          '2026-12-05': { 'pl-1': 'present', 'pl-2': 'present', 'pl-3': 'present', 'pl-4': 'absent' },
-          '2026-12-10': { 'pl-1': 'present', 'pl-2': 'late', 'pl-3': 'present', 'pl-4': 'present' },
-          '2026-12-15': { 'pl-1': 'present', 'pl-2': 'absent', 'pl-3': 'late', 'pl-4': 'present' }
+          '2026-12-19': { 'pl-1': 'present', 'pl-3': 'present' }
         },
-        matches: []
+        matches: [],
+        lastBackupAt: Date.now()
       };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            return { ...defaultState(), ...parsed };
-          }
-        }
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          exercises: Array.isArray(parsed.exercises) && parsed.exercises.length ? parsed.exercises : base.exercises,
+          players: Array.isArray(parsed.players) ? parsed.players : base.players,
+          attendance: parsed.attendance && typeof parsed.attendance === 'object' ? parsed.attendance : base.attendance,
+          matches: Array.isArray(parsed.matches) ? parsed.matches : base.matches
+        };
       } catch (e) {
-        console.warn('Could not load state from localStorage:', e);
+        return defaultState();
       }
-      return defaultState();
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn('Could not save state to localStorage:', e);
+        showToast('تعذر الحفظ المحلي (قد تكون المساحة ممتلئة)', false);
       }
-      if (cloudConfig.url && cloudConfig.autoSync) {
+      if (cloudConfig && cloudConfig.url && cloudConfig.autoSync) {
         pushToCloud(true);
       }
     }
 
+    let state = loadState();
+    let undoStack = null;
+    let toastTimer = null;
+    let favOnly = false;
+    let debtOnly = false;
+    let attendanceSubTab = 'monthly';
+    let paymentsSubTab = 'monthly';
+    let activeSessionId = null;
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    let tempExerciseImages = [];
+    let tempTacticalData = { items: [], lines: [] };
+    let tbItems = [];
+    let tbLines = [];
+    let tbHistory = [];
+    let tbTool = 'move';
+    let tbDraggingIdx = -1;
+    let tbDrawingLine = null;
+    let tbCanvasInitialized = false;
+
+    let tempLineupA = [];
+    let tempLineupB = [];
+    let currentMatchSize = 11;
+    let mtItems = [];
+    let mtLines = [];
+    let mtTool = 'move';
+    let mtDraggingIdx = -1;
+    let mtDrawingLine = null;
+    let mtCanvasInitialized = false;
+
     function loadCloudConfig() {
       try {
-        const saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY));
-        if (saved && typeof saved === 'object') {
+        const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
           return {
-            url: saved.url || DEFAULT_CLOUD_URL,
-            stageFilter: saved.stageFilter || 'الأشبال',
-            autoSync: saved.autoSync !== undefined ? !!saved.autoSync : true,
-            lastSync: saved.lastSync || null
+            url: parsed.url || DEFAULT_CLOUD_URL,
+            autoSync: parsed.autoSync !== undefined ? !!parsed.autoSync : true,
+            lastSync: parsed.lastSync || null
           };
         }
       } catch (e) {}
-      return { url: DEFAULT_CLOUD_URL, stageFilter: 'الأشبال', autoSync: true, lastSync: null };
+      return {
+        url: DEFAULT_CLOUD_URL,
+        autoSync: true,
+        lastSync: null
+      };
     }
 
     function saveCloudConfigToStorage() {
@@ -1150,7 +989,10 @@
       const badge = document.getElementById('syncStatusBadge');
       const lastEl = document.getElementById('cloudLastSyncText');
       if (badge) {
-        if (cloudConfig.url) {
+        if (!navigator.onLine) {
+          badge.textContent = '📴 أوفلاين (الحفظ محلي)';
+          badge.className = 'text-xs bg-amber-500/25 text-amber-200 border border-amber-400/40 px-2.5 py-1 rounded-full font-bold';
+        } else if (cloudConfig.url) {
           badge.textContent = cloudConfig.autoSync ? '☁️ متصل (تلقائي)' : '☁️ مربوط بالشيت';
           badge.className = 'text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 px-2.5 py-1 rounded-full font-bold';
         } else {
@@ -1167,7 +1009,6 @@
 
     function openCloudModal() {
       document.getElementById('cloudWebhookUrl').value = cloudConfig.url || '';
-      document.getElementById('cloudStageFilter').value = cloudConfig.stageFilter || 'الأشبال';
       document.getElementById('cloudAutoSync').checked = !!cloudConfig.autoSync;
       updateCloudBadge();
       document.getElementById('cloudModal').classList.remove('hidden');
@@ -1175,7 +1016,6 @@
 
     function saveCloudConfig() {
       cloudConfig.url = (document.getElementById('cloudWebhookUrl').value || '').trim();
-      cloudConfig.stageFilter = (document.getElementById('cloudStageFilter').value || 'الأشبال').trim();
       cloudConfig.autoSync = document.getElementById('cloudAutoSync').checked;
       saveCloudConfigToStorage();
       showToast('تم حفظ إعدادات المزامنة', false);
@@ -1186,18 +1026,22 @@
         if (!silent) showToast('أدخل رابط Google Apps Script أولاً', false);
         return;
       }
+      if (!navigator.onLine) {
+        if (!silent) showToast('أنت في وضع الأوفلاين — سيتم الرفع عند عودة الإنترنت', false);
+        return;
+      }
       try {
         await fetch(cloudConfig.url, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'save', payload: state, updatedAt: Date.now() })
+          body: JSON.stringify({ payload: state })
         });
         cloudConfig.lastSync = Date.now();
         saveCloudConfigToStorage();
-        if (!silent) showToast('تم رفع البيانات إلى Google Sheets', false);
+        if (!silent) showToast('تم رفع البيانات إلى Google Sheets بنجاح', false);
       } catch (err) {
-        if (!silent) showToast('تعذر الرفع — تحقق من الرابط', false);
+        if (!silent) showToast('تعذر الرفع إلى الشيت — تحقق من الاتصال', false);
       }
     }
 
@@ -1207,9 +1051,7 @@
         return;
       }
       try {
-        const stageParam = encodeURIComponent(cloudConfig.stageFilter || 'الأشبال');
-        const sep = cloudConfig.url.includes('?') ? '&' : '?';
-        const res = await fetch(`${cloudConfig.url}${sep}stage=${stageParam}`, { method: 'GET' });
+        const res = await fetch(cloudConfig.url, { method: 'GET' });
         const data = await res.json();
         if (data && Array.isArray(data.players) && Array.isArray(data.exercises)) {
           pushUndo('تم سحب البيانات من الشيت');
@@ -1218,7 +1060,7 @@
           cloudConfig.lastSync = Date.now();
           saveCloudConfigToStorage();
           renderAll();
-          showToast('تمت المزامنة وسحب لاعبي الأشبال فقط', false);
+          showToast('تمت المزامنة وسحب البيانات من الشيت', false);
         } else {
           showToast('لا توجد بيانات صالحة في الشيت بعد', false);
         }
@@ -1228,27 +1070,303 @@
     }
 
     function copyWhatsAppSummary() {
+      renderInvoicePreview();
+      const modal = document.getElementById('invoiceModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function getInvoiceData() {
       let mCol = 0, mPen = 0, dCol = 0, dPen = 0;
+      const monthlyRows = [];
+      const dailyRows = [];
+
       state.players.forEach(p => {
         const pen = calcPlayerPending(p);
+        const col = Number(p.collectedTotal) || 0;
+        const row = {
+          name: p.name,
+          position: p.position || '—',
+          amount: Number(p.amount) || 0,
+          collected: col,
+          pending: pen,
+          unpaidSessions: p.unpaidSessions || 0,
+          status: pen > 0 ? 'لم يدفع / متبقي' : 'تم الدفع'
+        };
         if (p.billingType === 'daily') {
-          dCol += p.collectedTotal || 0;
+          dCol += col;
           dPen += pen;
+          dailyRows.push(row);
         } else {
-          mCol += p.collectedTotal || 0;
+          mCol += col;
           mPen += pen;
+          monthlyRows.push(row);
         }
       });
-      const text = `📊 ملخص شهر 12 (دفتر المدرب)\n` +
-        `✅ إجمالي المحصّل: ${mCol + dCol} ج.م (شهري: ${mCol} | يومي: ${dCol})\n` +
-        `🚨 إجمالي المتأخر: ${mPen + dPen} ج.م (شهري: ${mPen} | يومي: ${dPen})`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('تم نسخ ملخص واتساب', false);
-        }).catch(() => showToast('تعذر النسخ التلقائي', false));
-      } else {
-        showToast('تم تجهيز الملخص', false);
+
+      return {
+        date: new Date().toLocaleDateString('ar-EG'),
+        mCol, mPen, dCol, dPen,
+        totalCol: mCol + dCol,
+        totalPen: mPen + dPen,
+        monthlyRows,
+        dailyRows
+      };
+    }
+
+    function buildInvoiceHtml(data) {
+      const renderRows = (rows, isDaily) => {
+        if (!rows.length) {
+          return `<tr><td colspan="${isDaily ? 6 : 5}" style="padding:12px;text-align:center;color:#64748b;font-weight:700;">لا يوجد لاعبون</td></tr>`;
+        }
+        return rows.map((r, i) => `
+          <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
+            <td style="padding:8px 10px;font-weight:800;color:#0f172a;">${escapeHtml(r.name)}</td>
+            <td style="padding:8px 10px;color:#475569;">${escapeHtml(r.position)}</td>
+            ${isDaily ? `<td style="padding:8px 10px;text-align:center;font-weight:700;">${r.unpaidSessions}</td>` : ''}
+            <td style="padding:8px 10px;text-align:center;color:#15803d;font-weight:800;">${r.collected} ج.م</td>
+            <td style="padding:8px 10px;text-align:center;color:${r.pending > 0 ? '#be123c' : '#64748b'};font-weight:800;">${r.pending} ج.م</td>
+            <td style="padding:8px 10px;text-align:center;">
+              <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:${r.pending > 0 ? '#ffe4e6' : '#dcfce7'};color:${r.pending > 0 ? '#be123c' : '#15803d'};">
+                ${r.status}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      };
+
+      return `
+        <div dir="rtl" style="font-family:'Cairo',sans-serif;color:#0f172a;background:#fff;">
+          <div style="background:#14532d;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:#fcd34d;">⭐ Stars Academy</div>
+              <div style="font-size:12px;font-weight:700;">المدير الفني: زياد عرفة — تقرير وفاتورة الاشتراكات</div>
+            </div>
+            <div style="text-align:left;font-size:12px;font-weight:700;">
+              <div>📅 التاريخ: ${data.date}</div>
+              <div>🗓️ شهر 12 (ديسمبر)</div>
+            </div>
+          </div>
+
+          <div style="padding:16px 20px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;">
+              <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px;text-align:center;">
+                <div style="font-size:11px;font-weight:700;color:#15803d;">إجمالي المحصّل</div>
+                <div style="font-size:18px;font-weight:800;color:#14532d;">${data.totalCol} ج.م</div>
+              </div>
+              <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:10px;text-align:center;">
+                <div style="font-size:11px;font-weight:700;color:#be123c;">إجمالي المتبقي</div>
+                <div style="font-size:18px;font-weight:800;color:#881337;">${data.totalPen} ج.م</div>
+              </div>
+              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px;text-align:center;">
+                <div style="font-size:11px;font-weight:700;color:#92400e;">إجمالي اللاعبين</div>
+                <div style="font-size:18px;font-weight:800;color:#78350f;">${data.monthlyRows.length + data.dailyRows.length} لاعب</div>
+              </div>
+            </div>
+
+            <h4 style="font-size:14px;font-weight:800;color:#1e3a8a;margin:0 0 8px;">📘 أولاً: جدول النظام الشهري (محصّل: ${data.mCol} ج.م | متبقي: ${data.mPen} ج.م)</h4>
+            <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:18px;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:right;">
+                <thead>
+                  <tr style="background:#1e3a8a;color:#fff;">
+                    <th style="padding:8px 10px;">اسم اللاعب</th>
+                    <th style="padding:8px 10px;">المركز</th>
+                    <th style="padding:8px 10px;text-align:center;">المحصّل</th>
+                    <th style="padding:8px 10px;text-align:center;">المتبقي</th>
+                    <th style="padding:8px 10px;text-align:center;">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>${renderRows(data.monthlyRows, false)}</tbody>
+              </table>
+            </div>
+
+            <h4 style="font-size:14px;font-weight:800;color:#92400e;margin:0 0 8px;">📙 ثانياً: جدول النظام اليومي (محصّل: ${data.dCol} ج.م | متبقي: ${data.dPen} ج.م)</h4>
+            <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:12px;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:right;">
+                <thead>
+                  <tr style="background:#92400e;color:#fff;">
+                    <th style="padding:8px 10px;">اسم اللاعب</th>
+                    <th style="padding:8px 10px;">المركز</th>
+                    <th style="padding:8px 10px;text-align:center;">حصص متأخرة</th>
+                    <th style="padding:8px 10px;text-align:center;">المحصّل</th>
+                    <th style="padding:8px 10px;text-align:center;">المتبقي</th>
+                    <th style="padding:8px 10px;text-align:center;">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>${renderRows(data.dailyRows, true)}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInvoicePreview() {
+      const container = document.getElementById('invoicePreviewContainer');
+      if (!container) return;
+      container.innerHTML = buildInvoiceHtml(getInvoiceData());
+    }
+
+    function generateInvoiceCanvas() {
+      const data = getInvoiceData();
+      const rowH = 34;
+      const w = 960;
+      const mCount = Math.max(1, data.monthlyRows.length);
+      const dCount = Math.max(1, data.dailyRows.length);
+      const h = 320 + (mCount * rowH) + (dCount * rowH) + 120;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      // Background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Header
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, w, 92);
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 28px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('⭐ Stars Academy', w - 30, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Cairo, Arial, sans-serif';
+      ctx.fillText('المدير الفني: زياد عرفة — فاتورة وتقرير الاشتراكات', w - 30, 72);
+      ctx.textAlign = 'left';
+      ctx.fillText(`التاريخ: ${data.date}`, 30, 44);
+      ctx.fillText('شهر 12 (ديسمبر)', 30, 72);
+
+      // Summary cards
+      const cardW = (w - 80) / 3;
+      const cards = [
+        { label: 'إجمالي المحصّل', val: `${data.totalCol} ج.م`, bg: '#f0fdf4', fg: '#15803d' },
+        { label: 'إجمالي المتبقي', val: `${data.totalPen} ج.م`, bg: '#fff1f2', fg: '#be123c' },
+        { label: 'إجمالي اللاعبين', val: `${data.monthlyRows.length + data.dailyRows.length} لاعب`, bg: '#fffbeb', fg: '#92400e' }
+      ];
+      cards.forEach((c, i) => {
+        const x = w - 30 - cardW - i * (cardW + 10);
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(x, 112, cardW, 66);
+        ctx.fillStyle = c.fg;
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+        ctx.fillText(c.label, x + cardW / 2, 136);
+        ctx.font = 'bold 22px Cairo, Arial, sans-serif';
+        ctx.fillText(c.val, x + cardW / 2, 165);
+      });
+
+      let y = 212;
+      const drawTable = (title, headerColor, rows, isDaily) => {
+        ctx.fillStyle = headerColor;
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 18px Cairo, Arial, sans-serif';
+        ctx.fillText(title, w - 30, y);
+        y += 14;
+
+        ctx.fillStyle = headerColor;
+        ctx.fillRect(30, y, w - 60, 34);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('اسم اللاعب', w - 45, y + 22);
+        ctx.fillText('المركز', w - 290, y + 22);
+        ctx.textAlign = 'center';
+        if (isDaily) ctx.fillText('حصص متأخرة', 450, y + 22);
+        ctx.fillText('المحصّل', 320, y + 22);
+        ctx.fillText('المتبقي', 205, y + 22);
+        ctx.fillText('الحالة', 95, y + 22);
+        y += 34;
+
+        if (!rows.length) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(30, y, w - 60, rowH);
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          ctx.fillText('لا يوجد لاعبون', w / 2, y + 22);
+          y += rowH;
+        } else {
+          rows.forEach((r, idx) => {
+            ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+            ctx.fillRect(30, y, w - 60, rowH);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.strokeRect(30, y, w - 60, rowH);
+            ctx.font = 'bold 13px Cairo, Arial, sans-serif';
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'right';
+            ctx.fillText(r.name, w - 45, y + 22);
+            ctx.fillStyle = '#475569';
+            ctx.fillText(r.position, w - 290, y + 22);
+            ctx.textAlign = 'center';
+            if (isDaily) ctx.fillText(String(r.unpaidSessions), 450, y + 22);
+            ctx.fillStyle = '#15803d';
+            ctx.fillText(`${r.collected} ج.م`, 320, y + 22);
+            ctx.fillStyle = r.pending > 0 ? '#be123c' : '#64748b';
+            ctx.fillText(`${r.pending} ج.م`, 205, y + 22);
+            ctx.fillStyle = r.pending > 0 ? '#be123c' : '#15803d';
+            ctx.fillText(r.status, 95, y + 22);
+            y += rowH;
+          });
+        }
+        y += 38;
+      };
+
+      drawTable(`📘 أولاً: النظام الشهري (محصّل: ${data.mCol} ج.م | متبقي: ${data.mPen} ج.م)`, '#1e3a8a', data.monthlyRows, false);
+      drawTable(`📙 ثانياً: النظام اليومي (محصّل: ${data.dCol} ج.م | متبقي: ${data.dPen} ج.م)`, '#92400e', data.dailyRows, true);
+
+      return canvas;
+    }
+
+    function shareInvoiceImage() {
+      const canvas = generateInvoiceCanvas();
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'stars-academy-invoice.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'فاتورة اشتراكات Stars Academy',
+              text: 'تقرير الاشتراكات لمجلس الإدارة — المدير الفني: زياد عرفة'
+            });
+            showToast('تمت مشاركة الفاتورة بنجاح', false);
+            return;
+          } catch (e) {}
+        }
+        // Fallback: download image file
+        downloadBlob(blob, 'stars-academy-invoice.png');
+        showToast('تم تحميل الفاتورة كصورة — أرسلها لمجلس الإدارة عبر واتساب', false);
+      }, 'image/png');
+    }
+
+    function printInvoicePDF() {
+      const html = buildInvoiceHtml(getInvoiceData());
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('يرجى السماح بفتح النوافذ المنبثقة للطباعة', false);
+        return;
       }
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>فاتورة Stars Academy</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"/></head><body style="margin:0;padding:16px;">${html}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    function sendWhatsAppTextReport() {
+      const data = getInvoiceData();
+      const mLines = data.monthlyRows.map(r => `• ${r.name} | ${r.status} | متبقي: ${r.pending} ج.م`);
+      const dLines = data.dailyRows.map(r => `• ${r.name} | ${r.status} | حصص متأخرة: ${r.unpaidSessions} | متبقي: ${r.pending} ج.م`);
+      const text = [
+        `🏆 *Stars Academy — فاتورة الاشتراكات*`,
+        `👨‍🏫 المدير الفني: زياد عرفة | 📅 ${data.date}`,
+        `✅ إجمالي المحصّل: ${data.totalCol} ج.م | 🚨 إجمالي المتبقي: ${data.totalPen} ج.م`,
+        ``,
+        `📘 *النظام الشهري:*`,
+        mLines.length ? mLines.join('\n') : '• لا يوجد',
+        ``,
+        `📙 *النظام اليومي:*`,
+        dLines.length ? dLines.join('\n') : '• لا يوجد'
+      ].join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     }
 
     function toggleFieldMode() {
@@ -1366,7 +1484,7 @@
     }
 
     function switchTab(tab) {
-      ['exercises', 'attendance', 'players', 'matches'].forEach(t => {
+      ['exercises', 'attendance', 'players', 'matches', 'matchlist', 'tournaments'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const btn = document.getElementById('tabBtn-' + t);
         if (sec) sec.classList.toggle('hidden', t !== tab);
@@ -1376,6 +1494,8 @@
             : 'tab-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition text-slate-600 hover:bg-slate-100';
         }
       });
+      if (tab === 'matchlist') renderMatchList();
+      if (tab === 'tournaments') renderTournamentSection();
     }
 
     function toggleFavFilter() {
@@ -1522,41 +1642,38 @@
         const ratingBadge = ex.rating === 'passed'
           ? `<span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-extrabold">✔ ناجح</span>`
           : ex.rating === 'retry'
-          ? `<span class="text-xs bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full font-extrabold">↻ محتاج إعادة</span>`
-          : `<span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-full font-bold">بدون تقييم</span>`;
+            ? `<span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-extrabold">↻ إعادة</span>`
+            : '';
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3 hover:border-pitch-500 transition">
-            <div onclick="openSessionView('${ex.id}')" class="cursor-pointer space-y-2.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs bg-pitch-700 text-white px-2.5 py-0.5 rounded-full font-extrabold">يوم ${escapeHtml(ex.day || '—')}</span>
-                    <h4 class="font-extrabold text-slate-900 text-lg">${escapeHtml(ex.name)}</h4>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-extrabold bg-pitch-100 text-pitch-800 px-2.5 py-0.5 rounded-full">يوم ${escapeHtml(ex.day || '—')}</span>
+                    <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">⏱ ${totalDur} د</span>
                     ${ratingBadge}
                   </div>
-                  <div class="text-xs text-slate-500 mt-1 font-bold">⏱ إجمالي المدة: ${totalDur} دقيقة</div>
+                  <h4 class="font-extrabold text-slate-900 text-base mt-1.5">${escapeHtml(ex.name)}</h4>
                 </div>
-                <button onclick="event.stopPropagation(); toggleFavorite('${ex.id}')" class="text-xl leading-none p-1" title="مفضلة">
-                  ${ex.favorite ? '⭐' : '☆'}
-                </button>
+                <button onclick="toggleFavorite('${ex.id}')" class="text-xl leading-none">${ex.favorite ? '⭐' : '☆'}</button>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
-                <div class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg text-center">💪 بدني: ${ex.physical?.duration || 0} د</div>
-                <div class="bg-blue-50 text-blue-800 px-2 py-1 rounded-lg text-center">🧠 تكتيكي: ${ex.tactical?.duration || 0} د</div>
-                <div class="bg-amber-50 text-amber-900 px-2 py-1 rounded-lg text-center">🎯 انضباط: ${ex.discipline?.duration || 0} د</div>
+              <div class="text-xs text-slate-600 space-y-1">
+                ${ex.physical?.details ? `<p><strong class="text-emerald-800">💪 بدني:</strong> ${escapeHtml(ex.physical.details)}</p>` : ''}
+                ${ex.tactical?.details ? `<p><strong class="text-blue-800">🧠 تكتيكي:</strong> ${escapeHtml(ex.tactical.details)}</p>` : ''}
+                ${ex.discipline?.details ? `<p><strong class="text-amber-800">🎯 انضباط:</strong> ${escapeHtml(ex.discipline.details)}</p>` : ''}
               </div>
-              ${ex.images && ex.images.length ? `<div class="text-[11px] font-bold text-slate-600">🖼️ يحتوي على ${ex.images.length} صورة توضيحية</div>` : ''}
+              ${ex.tacticalImage ? `<div class="rounded-xl overflow-hidden border border-emerald-200 bg-emerald-800"><img src="${ex.tacticalImage}" alt="رسم تكتيكي" class="w-full h-32 object-cover" /></div>` : ''}
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <button onclick="openSessionView('${ex.id}')" class="text-xs px-3.5 py-1.5 rounded-xl bg-pitch-700 hover:bg-pitch-800 text-white font-extrabold">
-                فتح التمرين كامل
-              </button>
-              <div class="flex items-center gap-1.5">
-                <button onclick="duplicateExercise('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">تكرار</button>
-                <button onclick="openExerciseModal('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 font-bold text-blue-700">تعديل</button>
-                <button onclick="deleteExercise('${ex.id}')" class="text-xs px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-bold text-rose-700">حذف</button>
+              <button onclick="openSessionView('${ex.id}')" class="bg-pitch-700 hover:bg-pitch-800 text-white text-xs px-3 py-1.5 rounded-xl font-extrabold">▶ فتح في الملعب</button>
+              <div class="flex items-center gap-1">
+                <button onclick="rateExercise('${ex.id}','passed')" class="text-xs px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 font-bold text-emerald-700">✔</button>
+                <button onclick="rateExercise('${ex.id}','retry')" class="text-xs px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 font-bold text-amber-700">↻</button>
+                <button onclick="duplicateExercise('${ex.id}')" class="text-xs px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">تكرار</button>
+                <button onclick="openExerciseModal('${ex.id}')" class="text-xs px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 font-bold text-blue-700">تعديل</button>
+                <button onclick="deleteExercise('${ex.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 font-bold text-rose-700">حذف</button>
               </div>
             </div>
           </div>
@@ -1753,9 +1870,9 @@
           if (tbTool === 'move') {
             tbDraggingIdx = findNearestTbItem(pos.x, pos.y);
             if (tbDraggingIdx !== -1) pushTbHistory();
-          } else if (tbTool === 'arrow') {
+          } else if (tbTool === 'arrow' || tbTool === 'solidArrow') {
             pushTbHistory();
-            tbDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+            tbDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y, dashed: tbTool === 'arrow' };
             drawTacticalBoard();
           } else {
             pushTbHistory();
@@ -1849,14 +1966,14 @@
       return bestIdx;
     }
 
-    function drawArrowOnCtx(ctx, x1, y1, x2, y2, color) {
+    function drawArrowOnCtx(ctx, x1, y1, x2, y2, color, dashed = true) {
       const headLen = 12;
       const angle = Math.atan2(y2 - y1, x2 - x1);
       ctx.save();
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
       ctx.lineWidth = 3;
-      ctx.setLineDash([7, 5]);
+      ctx.setLineDash(dashed ? [7, 5] : []);
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
@@ -1915,9 +2032,9 @@
       ctx.strokeRect(w - pad - bw, (h - bh) / 2, bw, bh);
 
       // Draw saved arrows
-      tbLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047'));
+      tbLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047', l.dashed !== false));
       if (tbDrawingLine) {
-        drawArrowOnCtx(ctx, tbDrawingLine.x1 * w, tbDrawingLine.y1 * h, tbDrawingLine.x2 * w, tbDrawingLine.y2 * h, '#fde047');
+        drawArrowOnCtx(ctx, tbDrawingLine.x1 * w, tbDrawingLine.y1 * h, tbDrawingLine.x2 * w, tbDrawingLine.y2 * h, '#fde047', tbDrawingLine.dashed !== false);
       }
 
       // Draw items (players, cones, balls)
@@ -2273,7 +2390,7 @@
         document.getElementById('playerModalTitle').textContent = 'إضافة لاعب';
         document.getElementById('plId').value = '';
         document.getElementById('plName').value = '';
-        document.getElementById('plPosition').value = '';
+        document.getElementById('plPosition').value = 'الوسط';
         document.getElementById('plAge').value = 12;
         document.getElementById('plBillingType').value = 'monthly';
         document.getElementById('plAmount').value = 400;
@@ -2508,8 +2625,9 @@
         setVal('mtTeamAName', m.teamAName || 'الفريق الأزرق');
         setVal('mtTeamBName', m.teamBName || 'الفريق الأحمر');
         setVal('mtNotes', m.notes || '');
-        tempLineupA = Array.isArray(m.lineupA) ? JSON.parse(JSON.stringify(m.lineupA)) : createEmptyLineup('لاعب أزرق');
-        tempLineupB = Array.isArray(m.lineupB) ? JSON.parse(JSON.stringify(m.lineupB)) : createEmptyLineup('لاعب أحمر');
+        currentMatchSize = Number(m.matchSize) === 5 ? 5 : (Array.isArray(m.lineupA) && m.lineupA.length === 5 ? 5 : 11);
+        tempLineupA = Array.isArray(m.lineupA) ? JSON.parse(JSON.stringify(m.lineupA)) : createEmptyLineup('لاعب أزرق', currentMatchSize);
+        tempLineupB = Array.isArray(m.lineupB) ? JSON.parse(JSON.stringify(m.lineupB)) : createEmptyLineup('لاعب أحمر', currentMatchSize);
         mtItems = Array.isArray(m.boardData?.items) ? JSON.parse(JSON.stringify(m.boardData.items)) : [];
         mtLines = Array.isArray(m.boardData?.lines) ? JSON.parse(JSON.stringify(m.boardData.lines)) : [];
       } else {
@@ -2523,8 +2641,9 @@
         setVal('mtTeamAName', 'الفريق الأزرق');
         setVal('mtTeamBName', 'الفريق الأحمر');
         setVal('mtNotes', '');
-        tempLineupA = createEmptyLineup('لاعب أزرق');
-        tempLineupB = createEmptyLineup('لاعب أحمر');
+        currentMatchSize = 11;
+        tempLineupA = createEmptyLineup('لاعب أزرق', 11);
+        tempLineupB = createEmptyLineup('لاعب أحمر', 11);
         mtItems = [];
         mtLines = [];
       }
@@ -2533,10 +2652,17 @@
     }
 
     function renderMatchLineups() {
+      const titleA = document.getElementById('mtLineupATitle');
+      const titleB = document.getElementById('mtLineupBTitle');
+      const label = currentMatchSize === 5 ? '5 لاعبين — خماسي' : '11 لاعبًا';
+      if (titleA) titleA.textContent = `🔵 تشكيلة الفريق الأول (${label})`;
+      if (titleB) titleB.textContent = `🔴 تشكيلة الفريق الثاني (${label})`;
+
       const renderTeam = (elId, lineup, teamKey) => {
         const el = document.getElementById(elId);
         if (!el) return;
-        el.innerHTML = lineup.map((p, idx) => `
+        const visible = lineup.slice(0, currentMatchSize);
+        el.innerHTML = visible.map((p, idx) => `
           <div class="flex items-center gap-1.5 bg-white rounded-xl border border-slate-200 p-1.5">
             <span class="w-6 h-6 rounded-lg ${teamKey === 'A' ? 'bg-blue-600' : 'bg-rose-600'} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${p.num}</span>
             <input type="text" value="${escapeHtml(p.name)}" onchange="updateMatchPlayer('${teamKey}', ${idx}, 'name', this.value)" placeholder="اسم اللاعب" class="flex-1 min-w-0 text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-pitch-600" />
@@ -2559,21 +2685,47 @@
       if (arr[idx]) arr[idx][field] = val;
     }
 
-    function loadDefaultMatchFormation() {
-      mtItems = [
-        // Team A (Blue) - left half
-        { type: 'blue', x: 0.08, y: 0.50 },
-        { type: 'blue', x: 0.18, y: 0.20 }, { type: 'blue', x: 0.18, y: 0.40 }, { type: 'blue', x: 0.18, y: 0.60 }, { type: 'blue', x: 0.18, y: 0.80 },
-        { type: 'blue', x: 0.30, y: 0.28 }, { type: 'blue', x: 0.30, y: 0.50 }, { type: 'blue', x: 0.30, y: 0.72 },
-        { type: 'blue', x: 0.42, y: 0.25 }, { type: 'blue', x: 0.44, y: 0.50 }, { type: 'blue', x: 0.42, y: 0.75 },
-        // Team B (Red) - right half
-        { type: 'red', x: 0.92, y: 0.50 },
-        { type: 'red', x: 0.82, y: 0.20 }, { type: 'red', x: 0.82, y: 0.40 }, { type: 'red', x: 0.82, y: 0.60 }, { type: 'red', x: 0.82, y: 0.80 },
-        { type: 'red', x: 0.70, y: 0.28 }, { type: 'red', x: 0.70, y: 0.50 }, { type: 'red', x: 0.70, y: 0.72 },
-        { type: 'red', x: 0.58, y: 0.25 }, { type: 'red', x: 0.56, y: 0.50 }, { type: 'red', x: 0.58, y: 0.75 },
-        { type: 'ball', x: 0.50, y: 0.50 }
-      ];
+    function loadDefaultMatchFormation(size = 11) {
+      currentMatchSize = size === 5 ? 5 : 11;
+      // Ensure arrays have enough slots while keeping existing names/ratings
+      while (tempLineupA.length < currentMatchSize) {
+        const num = tempLineupA.length + 1;
+        tempLineupA.push({ num, name: `لاعب أزرق ${num}`, rating: '' });
+      }
+      while (tempLineupB.length < currentMatchSize) {
+        const num = tempLineupB.length + 1;
+        tempLineupB.push({ num, name: `لاعب أحمر ${num}`, rating: '' });
+      }
+
+      if (currentMatchSize === 5) {
+        mtItems = [
+          // Team A (Blue) - 5-a-side
+          { type: 'blue', x: 0.10, y: 0.50 },
+          { type: 'blue', x: 0.24, y: 0.28 }, { type: 'blue', x: 0.24, y: 0.72 },
+          { type: 'blue', x: 0.38, y: 0.35 }, { type: 'blue', x: 0.38, y: 0.65 },
+          // Team B (Red) - 5-a-side
+          { type: 'red', x: 0.90, y: 0.50 },
+          { type: 'red', x: 0.76, y: 0.28 }, { type: 'red', x: 0.76, y: 0.72 },
+          { type: 'red', x: 0.62, y: 0.35 }, { type: 'red', x: 0.62, y: 0.65 },
+          { type: 'ball', x: 0.50, y: 0.50 }
+        ];
+      } else {
+        mtItems = [
+          // Team A (Blue) - left half
+          { type: 'blue', x: 0.08, y: 0.50 },
+          { type: 'blue', x: 0.18, y: 0.20 }, { type: 'blue', x: 0.18, y: 0.40 }, { type: 'blue', x: 0.18, y: 0.60 }, { type: 'blue', x: 0.18, y: 0.80 },
+          { type: 'blue', x: 0.30, y: 0.28 }, { type: 'blue', x: 0.30, y: 0.50 }, { type: 'blue', x: 0.30, y: 0.72 },
+          { type: 'blue', x: 0.42, y: 0.25 }, { type: 'blue', x: 0.44, y: 0.50 }, { type: 'blue', x: 0.42, y: 0.75 },
+          // Team B (Red) - right half
+          { type: 'red', x: 0.92, y: 0.50 },
+          { type: 'red', x: 0.82, y: 0.20 }, { type: 'red', x: 0.82, y: 0.40 }, { type: 'red', x: 0.82, y: 0.60 }, { type: 'red', x: 0.82, y: 0.80 },
+          { type: 'red', x: 0.70, y: 0.28 }, { type: 'red', x: 0.70, y: 0.50 }, { type: 'red', x: 0.70, y: 0.72 },
+          { type: 'red', x: 0.58, y: 0.25 }, { type: 'red', x: 0.56, y: 0.50 }, { type: 'red', x: 0.58, y: 0.75 },
+          { type: 'ball', x: 0.50, y: 0.50 }
+        ];
+      }
       mtLines = [];
+      renderMatchLineups();
       drawMatchBoard();
     }
 
@@ -2625,8 +2777,8 @@
               if (d < dist) { dist = d; best = i; }
             });
             mtDraggingIdx = best;
-          } else if (mtTool === 'arrow') {
-            mtDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+          } else if (mtTool === 'arrow' || mtTool === 'solidArrow') {
+            mtDrawingLine = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y, dashed: mtTool === 'arrow' };
             drawMatchBoard();
           } else {
             mtItems.push({ type: mtTool, x: pos.x, y: pos.y });
@@ -2690,8 +2842,8 @@
       ctx.strokeRect(pad, (h - bh) / 2, bw, bh);
       ctx.strokeRect(w - pad - bw, (h - bh) / 2, bw, bh);
 
-      mtLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047'));
-      if (mtDrawingLine) drawArrowOnCtx(ctx, mtDrawingLine.x1 * w, mtDrawingLine.y1 * h, mtDrawingLine.x2 * w, mtDrawingLine.y2 * h, '#fde047');
+      mtLines.forEach(l => drawArrowOnCtx(ctx, l.x1 * w, l.y1 * h, l.x2 * w, l.y2 * h, '#fde047', l.dashed !== false));
+      if (mtDrawingLine) drawArrowOnCtx(ctx, mtDrawingLine.x1 * w, mtDrawingLine.y1 * h, mtDrawingLine.x2 * w, mtDrawingLine.y2 * h, '#fde047', mtDrawingLine.dashed !== false);
 
       mtItems.forEach(it => {
         const x = it.x * w, y = it.y * h;
@@ -2723,8 +2875,9 @@
         teamAName: document.getElementById('mtTeamAName').value.trim() || 'الفريق الأزرق',
         teamBName: document.getElementById('mtTeamBName').value.trim() || 'الفريق الأحمر',
         notes: document.getElementById('mtNotes').value.trim(),
-        lineupA: JSON.parse(JSON.stringify(tempLineupA)),
-        lineupB: JSON.parse(JSON.stringify(tempLineupB)),
+        matchSize: currentMatchSize,
+        lineupA: JSON.parse(JSON.stringify(tempLineupA.slice(0, currentMatchSize))),
+        lineupB: JSON.parse(JSON.stringify(tempLineupB.slice(0, currentMatchSize))),
         boardData: { items: JSON.parse(JSON.stringify(mtItems)), lines: JSON.parse(JSON.stringify(mtLines)) },
         boardImage
       };
@@ -2754,16 +2907,766 @@
       renderAttendance();
       renderPlayers();
       renderMatches();
+      renderMatchList();
+      renderTournamentSection();
       renderFieldSession();
       updateTimerDisplay();
     }
 
+    // ==========================================
+    // MATCH LIST (SQUAD SELECTION & WHATSAPP)
+    // ==========================================
+    let matchListSelectedIds = new Set();
+
+    const POSITION_GROUPS = [
+      { key: 'حراسة المرمى', label: '🧤 حراسة المرمى', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
+      { key: 'الدفاع', label: '🛡️ الدفاع', badgeCls: 'bg-blue-100 text-blue-900 border-blue-200' },
+      { key: 'الوسط', label: '⚙️ الوسط', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-200' },
+      { key: 'الهجوم', label: '⚡ الهجوم', badgeCls: 'bg-rose-100 text-rose-900 border-rose-200' },
+      { key: 'أخرى', label: '📌 مراكز أخرى', badgeCls: 'bg-slate-100 text-slate-800 border-slate-200' }
+    ];
+
+    function normalizePositionGroup(pos) {
+      const p = String(pos || '').trim();
+      if (p.includes('حارس') || p.includes('مرمى')) return 'حراسة المرمى';
+      if (p.includes('دفاع') || p.includes('مدافع') || p.includes('باك')) return 'الدفاع';
+      if (p.includes('وسط') || p.includes('ارتكاز') || p.includes('صانع')) return 'الوسط';
+      if (p.includes('هجوم') || p.includes('مهاجم') || p.includes('جناح')) return 'الهجوم';
+      return 'أخرى';
+    }
+
+    function toggleMatchListPlayer(id) {
+      if (matchListSelectedIds.has(id)) {
+        matchListSelectedIds.delete(id);
+      } else {
+        matchListSelectedIds.add(id);
+      }
+      renderMatchList();
+    }
+
+    function selectAllMatchList() {
+      state.players.forEach(p => matchListSelectedIds.add(p.id));
+      renderMatchList();
+    }
+
+    function clearMatchList() {
+      matchListSelectedIds.clear();
+      renderMatchList();
+    }
+
+    function renderMatchList() {
+      const container = document.getElementById('matchListPlayers');
+      const countEl = document.getElementById('mlSelectedCount');
+      if (countEl) countEl.textContent = `المختارون: ${matchListSelectedIds.size} لاعب`;
+      if (!container) return;
+
+      const q = (document.getElementById('mlSearch')?.value || '').trim().toLowerCase();
+      const filtered = state.players.filter(p => !q || `${p.name} ${p.position || ''}`.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-slate-500 font-bold border border-slate-200">لا يوجد لاعبون مطابقون.</div>`;
+        return;
+      }
+
+      const grouped = new Map(POSITION_GROUPS.map(g => [g.key, []]));
+      filtered.forEach(p => grouped.get(normalizePositionGroup(p.position)).push(p));
+
+      container.innerHTML = POSITION_GROUPS.map(g => {
+        const players = grouped.get(g.key) || [];
+        if (!players.length) return '';
+        return `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <h4 class="font-extrabold text-sm text-slate-900">${g.label}</h4>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${g.badgeCls}">${players.length} لاعب</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${players.map(p => {
+                const selected = matchListSelectedIds.has(p.id);
+                return `
+                  <button type="button" onclick="toggleMatchListPlayer('${p.id}')" class="text-right rounded-2xl border p-3 transition flex items-center justify-between gap-2 ${selected ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-400 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                    <div>
+                      <div class="font-extrabold text-sm text-slate-900">${escapeHtml(p.name)}</div>
+                      <div class="text-xs font-bold text-slate-500">${escapeHtml(p.position || g.key)} • ${p.age} سنة</div>
+                    </div>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${selected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">
+                      ${selected ? '✓' : '+'}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getMatchListMeta() {
+      const selected = state.players.filter(p => matchListSelectedIds.has(p.id));
+      return {
+        title: (document.getElementById('mlTitle')?.value || 'قائمة المباراة').trim(),
+        date: document.getElementById('mlDate')?.value || '2026-12-20',
+        time: (document.getElementById('mlTime')?.value || '').trim(),
+        players: selected
+      };
+    }
+
+    function buildMatchListHtml(meta) {
+      const grouped = new Map(POSITION_GROUPS.map(g => [g.key, []]));
+      meta.players.forEach(p => grouped.get(normalizePositionGroup(p.position)).push(p));
+
+      let serial = 0;
+      const sectionsHtml = POSITION_GROUPS.map(g => {
+        const players = grouped.get(g.key) || [];
+        if (!players.length) return '';
+        const rows = players.map((p, i) => {
+          serial++;
+          return `
+            <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
+              <td style="padding:7px 10px;text-align:center;font-weight:800;color:#14532d;width:46px;">${serial}</td>
+              <td style="padding:7px 10px;font-weight:800;color:#0f172a;">${escapeHtml(p.name)}</td>
+              <td style="padding:7px 10px;text-align:center;color:#475569;font-weight:700;width:80px;">${p.age} سنة</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="background:#15803d;color:#fff;padding:7px 12px;border-radius:10px 10px 0 0;font-size:13px;font-weight:800;display:flex;justify-content:space-between;">
+              <span>${g.label}</span>
+              <span>${players.length} لاعب</span>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:right;border:1px solid #cbd5e1;">
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div dir="rtl" style="font-family:'Cairo',sans-serif;color:#0f172a;background:#fff;">
+          <div style="background:#14532d;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:#fcd34d;">⭐ Stars Academy</div>
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(meta.title)}</div>
+            </div>
+            <div style="text-align:left;font-size:12px;font-weight:700;">
+              <div>📅 ${escapeHtml(meta.date)}</div>
+              ${meta.time ? `<div>⏰ ${escapeHtml(meta.time)}</div>` : ''}
+            </div>
+          </div>
+          <div style="padding:16px 20px;">
+            ${sectionsHtml}
+            <div style="margin-top:10px;text-align:center;font-size:12px;font-weight:800;color:#14532d;">
+              إجمالي القائمة: ${meta.players.length} لاعب — بالتوفيق يا أبطال! 💪
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMatchListShareModal() {
+      const meta = getMatchListMeta();
+      if (!meta.players.length) {
+        showToast('اختر لاعبًا واحدًا على الأقل أولاً', false);
+        return;
+      }
+      document.getElementById('matchListPreviewContainer').innerHTML = buildMatchListHtml(meta);
+      document.getElementById('matchListModal').classList.remove('hidden');
+    }
+
+    function shareMatchListImage() {
+      const meta = getMatchListMeta();
+      if (!meta.players.length) return;
+      const w = 780, rowH = 36;
+      const h = 190 + meta.players.length * rowH;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, w, 86);
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 26px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('⭐ Stars Academy', w - 24, 38);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Cairo, Arial, sans-serif';
+      ctx.fillText(meta.title, w - 24, 68);
+      ctx.textAlign = 'left';
+      ctx.fillText(`📅 ${meta.date}`, 24, 38);
+      if (meta.time) ctx.fillText(`⏰ ${meta.time}`, 24, 68);
+
+      let y = 110;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(24, y, w - 48, 34);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('#', w - 55, y + 22);
+      ctx.textAlign = 'right';
+      ctx.fillText('اسم اللاعب', w - 95, y + 22);
+      ctx.textAlign = 'center';
+      ctx.fillText('المركز', 230, y + 22);
+      ctx.fillText('السن', 95, y + 22);
+      y += 34;
+
+      meta.players.forEach((p, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+        ctx.fillRect(24, y, w - 48, rowH);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(24, y, w - 48, rowH);
+        ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+        ctx.fillStyle = '#14532d';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(idx + 1), w - 55, y + 23);
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'right';
+        ctx.fillText(p.name, w - 95, y + 23);
+        ctx.fillStyle = '#475569';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.position || '—', 230, y + 23);
+        ctx.fillText(String(p.age), 95, y + 23);
+        y += rowH;
+      });
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'match-list.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: meta.title, text: `Stars Academy — ${meta.title}` });
+            return;
+          } catch (e) {}
+        }
+        downloadBlob(blob, 'match-list.png');
+        showToast('تم تحميل القائمة كصورة — أرسلها على جروب الواتساب', false);
+      }, 'image/png');
+    }
+
+    function printMatchListPDF() {
+      const html = buildMatchListHtml(getMatchListMeta());
+      const win = window.open('', '_blank');
+      if (!win) return;
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>قائمة المباراة</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"/></head><body style="margin:0;padding:16px;">${html}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    function sendMatchListWhatsAppText() {
+      const meta = getMatchListMeta();
+      const grouped = new Map(POSITION_GROUPS.map(g => [g.key, []]));
+      meta.players.forEach(p => grouped.get(normalizePositionGroup(p.position)).push(p));
+
+      const sections = [];
+      POSITION_GROUPS.forEach(g => {
+        const players = grouped.get(g.key) || [];
+        if (!players.length) return;
+        const lines = players.map((p, i) => `${i + 1}. ${p.name}`);
+        sections.push(`*${g.label} (${players.length}):*\n${lines.join('\n')}`);
+      });
+
+      const text = [
+        `⭐ *Stars Academy — ${meta.title}*`,
+        `📅 ${meta.date}${meta.time ? ` | ⏰ ${meta.time}` : ''}`,
+        ``,
+        sections.join('\n\n'),
+        ``,
+        `الإجمالي: ${meta.players.length} لاعب — بالتوفيق يا أبطال! 💪`
+      ].join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    // ==========================================
+    // TOURNAMENTS (RANDOM 6v6 TEAM GENERATOR)
+    // ==========================================
+    let tnSelectedIds = new Set();
+    let lastGeneratedTeams = [];
+
+    function toggleTournamentPlayer(id) {
+      if (tnSelectedIds.has(id)) tnSelectedIds.delete(id);
+      else tnSelectedIds.add(id);
+      renderTournamentSection();
+    }
+
+    function selectAllTournamentPlayers() {
+      state.players.forEach(p => tnSelectedIds.add(p.id));
+      renderTournamentSection();
+    }
+
+    function clearTournamentPlayers() {
+      tnSelectedIds.clear();
+      lastGeneratedTeams = [];
+      renderTournamentSection();
+      renderTournamentResults();
+    }
+
+    function renderTournamentSection() {
+      const grid = document.getElementById('tnPlayersGrid');
+      const countEl = document.getElementById('tnSelectedCount');
+      if (countEl) countEl.textContent = String(tnSelectedIds.size);
+      if (!grid) return;
+      if (!state.players.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-3">لا يوجد لاعبون في الأكاديمية بعد.</div>`;
+        return;
+      }
+      grid.innerHTML = state.players.map(p => {
+        const selected = tnSelectedIds.has(p.id);
+        return `
+          <button type="button" onclick="toggleTournamentPlayer('${p.id}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold text-right transition flex items-center justify-between gap-1 ${selected ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">
+            <span class="truncate">${escapeHtml(p.name)}</span>
+            <span>${selected ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTournamentResults() {
+      const teamsContainer = document.getElementById('tnTeamsContainer');
+      const fixturesContainer = document.getElementById('tnFixturesContainer');
+      if (!teamsContainer || !fixturesContainer) return;
+
+      if (!Array.isArray(lastGeneratedTeams) || !lastGeneratedTeams.length) {
+        teamsContainer.innerHTML = '';
+        fixturesContainer.innerHTML = '';
+        fixturesContainer.classList.add('hidden');
+        return;
+      }
+
+      teamsContainer.innerHTML = lastGeneratedTeams.map((t, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="${idx % 2 === 0 ? 'bg-blue-900' : 'bg-pitch-900'} text-white px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-extrabold">
+            <span>👕 ${escapeHtml(t.name)}</span>
+            <span>${t.players.length} لاعبين</span>
+          </div>
+          <div class="p-3 space-y-1.5">
+            ${t.players.map((p, i) => `
+              <div class="flex items-center justify-between text-xs bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                <span class="font-extrabold text-slate-800">${i + 1}. ${escapeHtml(p.name)}</span>
+                <span class="font-bold text-slate-500">${escapeHtml(p.position || '—')}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const fixtures = getTournamentFixtures();
+      const formatLabel = getTournamentFormat() === 'cup' ? '🏆 نظام كأس (خروج المغلوب)' : '⚽ نظام دوري';
+      fixturesContainer.classList.remove('hidden');
+      fixturesContainer.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="font-extrabold text-sm text-amber-900">⚽ جدول مباريات البطولة — ${formatLabel} (${fixtures.length} مواجهة)</h4>
+          <button type="button" onclick="shareTournamentWhatsApp()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl font-extrabold">
+            📲 معاينة ومشاركة الجدول
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${fixtures.map(f => `
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs font-extrabold text-slate-900 flex items-center justify-between gap-2">
+              <span class="text-amber-800">#${f.num}</span>
+              <span class="text-center flex-1">${escapeHtml(f.teamA)} 🆚 ${escapeHtml(f.teamB)}</span>
+              ${f.round ? `<span class="text-[10px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full">${escapeHtml(f.round)}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function generateRandomTournament() {
+      const selected = state.players.filter(p => tnSelectedIds.has(p.id));
+      if (selected.length < 2) {
+        showToast('اختر لاعبين على الأقل لتقسيم الفرق عشوائيًا', false);
+        return;
+      }
+
+      const numTeamsInput = Number(document.getElementById('tnNumTeams')?.value) || 0;
+      const teamSizeInput = Number(document.getElementById('tnTeamSize')?.value) || 6;
+      const teamCount = numTeamsInput >= 2
+        ? Math.min(numTeamsInput, selected.length)
+        : Math.max(2, Math.ceil(selected.length / Math.max(2, teamSizeInput)));
+
+      const shuffled = [...selected].sort(() => Math.random() - 0.5);
+      lastGeneratedTeams = Array.from({ length: teamCount }, (_, i) => ({
+        name: `فريق ${i + 1}`,
+        players: []
+      }));
+
+      shuffled.forEach((player, idx) => {
+        lastGeneratedTeams[idx % teamCount].players.push(player);
+      });
+
+      renderTournamentResults();
+    }
+
+    function getTournamentFormat() {
+      return document.getElementById('tnFormat')?.value === 'cup' ? 'cup' : 'league';
+    }
+
+    function getTournamentExtras() {
+      return {
+        rules: (document.getElementById('tnRules')?.value || '').trim(),
+        prizes: (document.getElementById('tnPrizes')?.value || '').trim()
+      };
+    }
+
+    function getCupRoundName(teamCount) {
+      if (teamCount <= 2) return 'النهائي';
+      if (teamCount <= 4) return 'نصف النهائي';
+      if (teamCount <= 8) return 'ربع النهائي';
+      if (teamCount <= 16) return 'دور الـ 16';
+      return `دور (${teamCount})`;
+    }
+
+    function getTournamentFixtures() {
+      const fixtures = [];
+      if (!lastGeneratedTeams.length) return fixtures;
+
+      if (getTournamentFormat() === 'cup') {
+        let pool = lastGeneratedTeams.map(t => t.name);
+        let roundIdx = 1;
+        while (pool.length > 1) {
+          const roundName = getCupRoundName(pool.length);
+          const nextPool = [];
+          for (let i = 0; i < pool.length; i += 2) {
+            const teamA = pool[i];
+            const teamB = pool[i + 1];
+            if (!teamB) {
+              fixtures.push({
+                num: fixtures.length + 1,
+                teamA,
+                teamB: 'تأهل مباشر (BYE)',
+                round: roundName
+              });
+              nextPool.push(teamA);
+            } else {
+              fixtures.push({
+                num: fixtures.length + 1,
+                teamA,
+                teamB,
+                round: roundName
+              });
+              nextPool.push(`الفائز من #${fixtures.length}`);
+            }
+          }
+          pool = nextPool;
+          roundIdx++;
+          if (roundIdx > 8) break;
+        }
+        return fixtures;
+      }
+
+      for (let i = 0; i < lastGeneratedTeams.length; i++) {
+        for (let j = i + 1; j < lastGeneratedTeams.length; j++) {
+          fixtures.push({
+            num: fixtures.length + 1,
+            teamA: lastGeneratedTeams[i].name,
+            teamB: lastGeneratedTeams[j].name,
+            round: 'دوري'
+          });
+        }
+      }
+      return fixtures;
+    }
+
+    function buildTournamentHtml() {
+      const fixtures = getTournamentFixtures();
+      const formatLabel = getTournamentFormat() === 'cup' ? 'نظام كأس (خروج المغلوب)' : 'نظام دوري';
+      const { rules, prizes } = getTournamentExtras();
+      const teamCards = lastGeneratedTeams.map((t, idx) => `
+        <div style="border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff;">
+          <div style="background:${idx % 2 === 0 ? '#1e3a8a' : '#14532d'};color:#fff;padding:8px 12px;font-weight:800;font-size:13px;display:flex;justify-content:space-between;">
+            <span>👕 ${escapeHtml(t.name)}</span>
+            <span>${t.players.length} لاعبين</span>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:right;">
+            <tbody>
+              ${t.players.map((p, i) => `
+                <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:6px 10px;width:36px;text-align:center;font-weight:800;color:#64748b;">${i + 1}</td>
+                  <td style="padding:6px 10px;font-weight:800;color:#0f172a;">${escapeHtml(p.name)}</td>
+                  <td style="padding:6px 10px;color:#475569;text-align:left;">${escapeHtml(p.position || '—')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      const fixtureRows = fixtures.map(f => `
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:8px 10px;text-align:center;font-weight:800;color:#92400e;">${f.num}</td>
+          <td style="padding:8px 10px;font-weight:800;color:#0f172a;text-align:center;">${escapeHtml(f.teamA)} 🆚 ${escapeHtml(f.teamB)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div dir="rtl" style="font-family:'Cairo',sans-serif;color:#0f172a;background:#fff;">
+          <div style="background:#14532d;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:#fcd34d;">🏆 Stars Academy — جدول البطولة</div>
+              <div style="font-size:12px;font-weight:700;">المدير الفني: زياد عرفة • ${formatLabel} • عدد الفرق: ${lastGeneratedTeams.length}</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;">📅 ${new Date().toLocaleDateString('ar-EG')}</div>
+          </div>
+          <div style="padding:16px 20px;space-y:16px;">
+            <h4 style="font-size:14px;font-weight:800;color:#1e3a8a;margin:0 0 8px;">👕 الفرق وقوائم اللاعبين</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:18px;">
+              ${teamCards}
+            </div>
+            <h4 style="font-size:14px;font-weight:800;color:#92400e;margin:0 0 8px;">⚽ جدول مباريات البطولة (${formatLabel})</h4>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid #cbd5e1;">
+              <thead>
+                <tr style="background:#92400e;color:#fff;">
+                  <th style="padding:8px 10px;text-align:center;width:60px;">#</th>
+                  <th style="padding:8px 10px;text-align:center;width:130px;">الدور</th>
+                  <th style="padding:8px 10px;text-align:center;">المواجهة</th>
+                </tr>
+              </thead>
+              <tbody>${fixtures.map(f => `
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:8px 10px;text-align:center;font-weight:800;color:#92400e;">${f.num}</td>
+                  <td style="padding:8px 10px;text-align:center;font-weight:700;color:#475569;">${escapeHtml(f.round || '')}</td>
+                  <td style="padding:8px 10px;font-weight:800;color:#0f172a;text-align:center;">${escapeHtml(f.teamA)} 🆚 ${escapeHtml(f.teamB)}</td>
+                </tr>
+              `).join('') || '<tr><td colspan="3" style="padding:10px;text-align:center;">لا توجد مواجهات</td></tr>'}</tbody>
+            </table>
+            ${(rules || prizes) ? `
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;">
+                ${rules ? `
+                  <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#f8fafc;">
+                    <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px;">⚖️ قوانين البطولة</div>
+                    <div style="font-size:12px;font-weight:700;color:#334155;white-space:pre-line;line-height:1.6;">${escapeHtml(rules)}</div>
+                  </div>
+                ` : ''}
+                ${prizes ? `
+                  <div style="border:1px solid #fde68a;border-radius:12px;padding:10px 12px;background:#fffbeb;">
+                    <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:4px;">🏅 جوائز البطولة</div>
+                    <div style="font-size:12px;font-weight:700;color:#78350f;white-space:pre-line;line-height:1.6;">${escapeHtml(prizes)}</div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function shareTournamentWhatsApp() {
+      if (!lastGeneratedTeams.length) {
+        showToast('قسّم الفرق عشوائيًا أولاً', false);
+        return;
+      }
+      const container = document.getElementById('tournamentPreviewContainer');
+      if (container) container.innerHTML = buildTournamentHtml();
+      document.getElementById('tournamentModal').classList.remove('hidden');
+    }
+
+    function shareTournamentImage() {
+      if (!lastGeneratedTeams.length) return;
+      const fixtures = getTournamentFixtures();
+      const { rules, prizes } = getTournamentExtras();
+      const rulesLines = rules ? rules.split('\n').filter(Boolean) : [];
+      const prizesLines = prizes ? prizes.split('\n').filter(Boolean) : [];
+      const extrasH = (rulesLines.length || prizesLines.length)
+        ? 56 + Math.max(rulesLines.length, prizesLines.length, 1) * 22
+        : 0;
+      const w = 920;
+      const cols = 2;
+      const rowsPerTeam = Math.max(3, ...lastGeneratedTeams.map(t => t.players.length));
+      const teamBlockH = 44 + rowsPerTeam * 28 + 18;
+      const teamRows = Math.ceil(lastGeneratedTeams.length / cols);
+      const fixH = 60 + Math.max(1, fixtures.length) * 34;
+      const h = 120 + teamRows * teamBlockH + fixH + extrasH + 40;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, w, 86);
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 26px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('🏆 Stars Academy — جدول البطولة', w - 24, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 15px Cairo, Arial, sans-serif';
+      ctx.fillText(`المدير الفني: زياد عرفة • ${lastGeneratedTeams.length} فرق`, w - 24, 70);
+
+      const cardW = (w - 64) / cols;
+      let startY = 108;
+
+      lastGeneratedTeams.forEach((t, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = w - 24 - cardW - col * (cardW + 16);
+        const y = startY + row * teamBlockH;
+
+        ctx.fillStyle = idx % 2 === 0 ? '#1e3a8a' : '#14532d';
+        ctx.fillRect(x, y, cardW, 34);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`👕 ${t.name} (${t.players.length})`, x + cardW - 12, y + 22);
+
+        t.players.forEach((p, i) => {
+          const py = y + 34 + i * 28;
+          ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f8fafc';
+          ctx.fillRect(x, py, cardW, 28);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeRect(x, py, cardW, 28);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 13px Cairo, Arial, sans-serif';
+          ctx.fillText(`${i + 1}. ${p.name}`, x + cardW - 12, py + 19);
+        });
+      });
+
+      let fy = startY + teamRows * teamBlockH + 10;
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(24, fy, w - 48, 34);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 15px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⚽ جدول مباريات البطولة', w / 2, fy + 22);
+      fy += 34;
+
+      fixtures.forEach((f, i) => {
+        ctx.fillStyle = i % 2 === 0 ? '#fffbeb' : '#ffffff';
+        ctx.fillRect(24, fy, w - 48, 34);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(24, fy, w - 48, 34);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+        ctx.fillText(`${f.num}. ${f.teamA}  🆚  ${f.teamB}`, w / 2, fy + 22);
+        fy += 34;
+      });
+
+      if (rulesLines.length || prizesLines.length) {
+        fy += 14;
+        const boxW = (w - 64) / 2;
+        if (rulesLines.length) {
+          const rx = w - 24 - boxW;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(rx, fy, boxW, 38 + rulesLines.length * 22);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(rx, fy, boxW, 38 + rulesLines.length * 22);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('⚖️ قوانين البطولة', rx + boxW - 12, fy + 24);
+          ctx.font = 'bold 12px Cairo, Arial, sans-serif';
+          ctx.fillStyle = '#334155';
+          rulesLines.forEach((line, li) => ctx.fillText(line, rx + boxW - 12, fy + 48 + li * 22));
+        }
+        if (prizesLines.length) {
+          const px = 24;
+          ctx.fillStyle = '#fffbeb';
+          ctx.fillRect(px, fy, boxW, 38 + prizesLines.length * 22);
+          ctx.strokeStyle = '#fde68a';
+          ctx.strokeRect(px, fy, boxW, 38 + prizesLines.length * 22);
+          ctx.fillStyle = '#92400e';
+          ctx.font = 'bold 14px Cairo, Arial, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('🏅 جوائز البطولة', px + boxW - 12, fy + 24);
+          ctx.font = 'bold 12px Cairo, Arial, sans-serif';
+          ctx.fillStyle = '#78350f';
+          prizesLines.forEach((line, li) => ctx.fillText(line, px + boxW - 12, fy + 48 + li * 22));
+        }
+      }
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'stars-academy-tournament.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'جدول البطولة — Stars Academy' });
+            return;
+          } catch (e) {}
+        }
+        downloadBlob(blob, 'stars-academy-tournament.png');
+        showToast('تم تحميل جدول البطولة كصورة — أرسله عبر واتساب', false);
+      }, 'image/png');
+    }
+
+    function printTournamentPDF() {
+      const html = buildTournamentHtml();
+      const win = window.open('', '_blank');
+      if (!win) return;
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>جدول البطولة</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"/></head><body style="margin:0;padding:16px;">${html}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    function sendTournamentWhatsAppText() {
+      const fixtures = getTournamentFixtures();
+      const formatLabel = getTournamentFormat() === 'cup' ? 'نظام كأس (خروج المغلوب)' : 'نظام دوري';
+      const { rules, prizes } = getTournamentExtras();
+      const teamsText = lastGeneratedTeams.map(t =>
+        `👕 *${t.name}* (${t.players.length}):\n` + t.players.map((p, i) => `  ${i + 1}. ${p.name}`).join('\n')
+      ).join('\n\n');
+      const fixText = fixtures.map(f => `${f.num}. [${f.round || ''}] ${f.teamA} 🆚 ${f.teamB}`).join('\n');
+      const extrasParts = [];
+      if (rules) extrasParts.push(`⚖️ *قوانين البطولة:*\n${rules}`);
+      if (prizes) extrasParts.push(`🏅 *جوائز البطولة:*\n${prizes}`);
+      const extrasBlock = extrasParts.length ? `\n\n${extrasParts.join('\n\n')}` : '';
+      const text = `🏆 *Stars Academy — جدول البطولة (${formatLabel})*\n\n${teamsText}\n\n⚽ *مباريات البطولة:*\n${fixText}${extrasBlock}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
-      if (cloudConfig.url) {
+      initOfflineSupport();
+      if (navigator.onLine && cloudConfig.url) {
         pullFromCloud();
       }
     });
+
+    function initOfflineSupport() {
+      window.addEventListener('online', () => {
+        updateCloudBadge();
+        showToast('تم الاتصال بالإنترنت 🌐 جاري المزامنة...', false);
+        if (cloudConfig && cloudConfig.url && cloudConfig.autoSync) {
+          pushToCloud(true);
+        }
+      });
+      window.addEventListener('offline', () => {
+        updateCloudBadge();
+        showToast('أنت الآن في وضع الأوفلاين 📴 كل تعديلاتك تُحفظ على الجهاز', false);
+      });
+
+      // Register a lightweight inline Service Worker for offline caching
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'stars-academy-offline-v1';
+          self.addEventListener('install', (e) => {
+            e.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href.split('#')[0]]))
+                .catch(() => {})
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request)
+                .then((res) => {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+                  return res;
+                })
+                .catch(() => caches.match(e.request).then((cached) => cached || caches.match(self.location.href.split('#')[0])))
+            );
+          });
+        `;
+        try {
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (err) {}
+      }
+    }
   </script>
 </body>
 </html>
